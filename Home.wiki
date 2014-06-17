@@ -1,0 +1,28 @@
+== Development Environment ==
+
+Go to the [[devsetup|Setting up a Development Environment]] page. 
+
+== Binaries ==
+
+[[http://build.dimagi.com:250/guestAuth/repository/download/bt40/.lastSuccessful/commcare-odk.apk|Latest Build of CommCare ODK]]
+
+
+== Using CommCare ==
+
+**[[CommCare20Specs|New CommCare 2.0 Specifications]]**
+See the specs for the new CommCare configuration files.
+
+**[[CommCareExternalConfig|CommCare suites]]**
+Suites define the menus, navigation, display, etc. for CommCare. (everything except the forms themselves).
+
+**[[CommCareProfile|The CommCare Profile File]]** Specifies an application's properties along with what suites should be included in a CommCare App.
+
+**CommCare's Persistance API (data that lives beyond/outside of xforms)**: [[http://bitbucket.org/javarosa/javarosa/wiki/casexml|CaseXML1.0]]
+[[http://bitbucket.org/commcare/commcare/wiki/casexml20|CaseXML2.0]]
+This describes how to store data and pass it between forms over time.
+
+**[[http://bitbucket.org/javarosa/javarosa/wiki/buildxforms|XForms]]** (from the JavaRosa wiki)
+
+**[[Skeleton|Skeleton XML]]** These skeleton files can be dropped into your 'resources' folder to configure a barebones CommCare application. Think 'hello world'.
+
+**[[HTTPAPIs|HTTP API's]]** These API's provide a way to access posted Case data from the commcarehq server
