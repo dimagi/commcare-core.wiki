@@ -4,7 +4,7 @@ In order to both encrypt data on local devices, but also permit for a remote ser
 
 == Request and Response ==
 
-A remote client should begin the process by performing a GET to an authenticated url provided by the server. The server should receive and authenticate that request as specified by the [[https://bitbucket.org/javarosa/javarosa/wiki/OpenRosaRequest|OpenRosa Request API]]. 
+A remote client should begin the process by performing a GET to an authenticated url provided by the server. The server should receive and authenticate that request as specified by the [[OpenRosa Request API|https://bitbucket.org/javarosa/javarosa/wiki/OpenRosaRequest]]. 
 
 The URI should accept a parameter {{{last_issued}}}, which (if provided) specifies that the client needs keys as of a certain period. If this flag is present, the server should provide both the key which was used in the {{{last_issued}}} period as well as the current key. This is important if, say, a user's remote password is changed after a key auth change, and the user needs to be able to retrieve offline data which was encrypted by an old key before transferring storage to a new DB.
 
