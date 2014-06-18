@@ -1,5 +1,5 @@
  = LedgerDB External Instance Definition = 
-The LedgerDB External Instance defines an [[https://bitbucket.org/javarosa/javarosa/wiki/externalinstances|artificial instance interface ]] for XForms in CommCare as a mechanism to access ledgers
+The LedgerDB External Instance defines an [[artificial instance interface|https://bitbucket.org/javarosa/javarosa/wiki/externalinstances]] for XForms in CommCare as a mechanism to access ledgers
 
  == LedgerDB Instance Structure ==
 
@@ -28,4 +28,4 @@ The LedgerDB instance connector has the following structure
  == LedgerDB URI ==
 The URI to acquire a reference to the Ledger database is:
 
- ==== {{{jr://instance/ledgerdb}}} ====
+{{{jr://instance/ledgerdb}}}
