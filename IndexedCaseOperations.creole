@@ -1,4 +1,4 @@
-Using [[casexml20|Case XML]] transactions, you can assign {{{index}}}es to your case. When a case indexes another, CommCare ensures that when cases are synced, the **indexed** case is always present as long as the **indexing** case should be. For instance: even if a case representing a parent is closed, its data will be on a phone if cases which represent the children (and index the parent) are open and assigned to the user. 
+Using [[Case XML|casexml20]] transactions, you can assign {{{index}}}es to your case. When a case indexes another, CommCare ensures that when cases are synced, the **indexed** case is always present as long as the **indexing** case should be. For instance: even if a case representing a parent is closed, its data will be on a phone if cases which represent the children (and index the parent) are open and assigned to the user. 
 
 For ease of description when describing relationships, the word **subcase** refers to a case which has an {{{<index>}}} to a **parent** case.
 
