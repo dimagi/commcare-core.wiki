@@ -4,15 +4,15 @@ New in CommCare 2.5 is the notion attaching binary data to cases. The complex pa
 
 == Background ==
 
- * [[casexml20|Case transaction specification for creating attachments]]
- * [[casedb|Referencing attachments in a local commcare environment]]
- * [[SyncAndRestoreAPI|Normal HTTP Sync/Restore API for clients/servers]]
+ * [[Case transaction specification for creating attachments|casexml20]]
+ * [[Referencing attachments in a local commcare environment|casedb]]
+ * [[Normal HTTP Sync/Restore API for clients/servers|SyncAndRestoreAPI]]
 
 == Workflow ==
 
 === Submission ===
 
-The standard process for creating a case attachment is that a client device will fill out an XForm which has a piece of external multimedia (like a photograph of a person or object) included. The client submits this form to the server using the [[https://bitbucket.org/javarosa/javarosa/wiki/FormSubmissionAPI|standard form transmission API]] for including additional files. 
+The standard process for creating a case attachment is that a client device will fill out an XForm which has a piece of external multimedia (like a photograph of a person or object) included. The client submits this form to the server using the [[standard form transmission API|https://bitbucket.org/javarosa/javarosa/wiki/FormSubmissionAPI]] for including additional files. 
 
 In addition, the form will include a payload inside of a case specifying that one of these additional files should become an attachment for the case using a block like
 
@@ -34,7 +34,7 @@ The client will process the attached file and retain a local copy going forward.
 
 === Sync ===
 
-When clients restore data utilizing the [[SyncAndRestoreAPI|Sync API]], they will often be incapable of receiving a response which contains all of the attachments in one payload. As such, they should make the attachments available for retrieval asynchronously.
+When clients restore data utilizing the [[Sync API|SyncAndRestoreAPI]], they will often be incapable of receiving a response which contains all of the attachments in one payload. As such, they should make the attachments available for retrieval asynchronously.
 
 The following is a sample response from the server from another client receiving the updated case from the earlier transaction
 
