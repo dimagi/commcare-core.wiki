@@ -8,33 +8,26 @@ All new code submitted to the CommCare/CommCare ODK/OpenDataKit.collect project 
 
 1. A developer clones http://bitbucket.org/commcare/commcare or http://bitbucket.org/commcare/commcare-odk or http://bitbucket.org/commcare/opendatakit.collect and makes changes to the code base.
 
-# cloning trunk
-hg clone http://bitbucket.org/commcare/commcare;
+* cloning trunk: {{{hg clone http://bitbucket.org/commcare/commcare;}}}
 
-# editing files
-vi MyClass.java;
+* editing files: {{{vi MyClass.java;}}}
 
-# adding useful message
-hg commit -m "Changing MyClass";
+* adding useful message: {{{hg commit -m "Changing MyClass";}}}
 
 2. Once the developer finished development, they must prepare the code for review. If there are new files, you must merge and commit the changes. If there are conflicts, they must be resolved.
 
-# ensuring latest files from trunk  
-hg pull http://bitbucket.org/commcare/commcare;
+* ensuring latest files from trunk: {{{hg pull http://bitbucket.org/commcare/commcare;}}}
                                                
-# if there are new files, merge and commit changes
-hg merge tip;
-hg commit -m "Merging new files";
+* if there are new files, merge and commit changes: {{{hg merge tip; hg commit -m "Merging new files";}}}
 
-# if there are conflicts, edit the files and resolve
-vi MyClass.java;
-hg resolve -m MyClass.java;
-hg commit -m "Resolving conflicts";
+* if there are conflicts, edit the files and resolve:
+{{{vi MyClass.java;}}}
+{{{hg resolve -m MyClass.java;}}}
+{{{hg commit -m "Resolving conflicts";}}}
 
 3. Push the patch to http://bitbucket.org/commcare/commcare. It must be a singular revision on the 'default' branch and you must try to create a remote head. For reasons explained below, your code will be automatically rejected if you do not follow these rules.
 
-# assuming repo is up to date, create remote head and push only one revision
-hg push -f -r default http://bitbucket.org/commcare/commcare
+Assuming repo is up to date, create remote head and push only one revision: {{{hg push -f -r default http://bitbucket.org/commcare/commcare}}}
 
     Ensure you are up to date. You must merge with the latest code from trunk before submission. 
 
