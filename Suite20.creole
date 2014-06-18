@@ -44,7 +44,7 @@ All of the datatypes described here will have a couple of concrete implementatio
 
  ==== XPath, Instances, and Data Declarations ====
 
-Many definitions inside of a suite call for the use of XPath to access data. Since there is no "main" instance, in the context of an CommCare application as there would be in an XForm, these XPath expressions are almost always evaluated against the abstract instances listed in [[CommCare20Specs|the CommCare 2.0 spec]], or a relative context defined elsewhere.
+Many definitions inside of a suite call for the use of XPath to access data. Since there is no "main" instance, in the context of an CommCare application as there would be in an XForm, these XPath expressions are almost always evaluated against the abstract instances listed in [[the CommCare 2.0 spec|CommCare20Specs]], or a relative context defined elsewhere.
 
 
  ==== XML Definitions ====
@@ -255,7 +255,7 @@ Session Stack operations are //optional// for CommCare implementations.
 
 Stack operations were introduced in CommCare 2.9.
 
-For an outline of using Stack operations, see [[SessionStack|the documentation page]].
+For an outline of using Stack operations, see [[the documentation page|SessionStack]].
 
 {{{
 #!xml
@@ -293,14 +293,14 @@ Action definitions provide a mechanism for manipulating the user's workflow and 
 
  ==== Fixtures ====
 
-Fixtures which are not user specific can be included straight in the suite file. The format for the fixture declaration can be found [[fixtures|in the fixture documentation]].
+Fixtures which are not user specific can be included straight in the suite file. The format for the fixture declaration can be found [[in the fixture documentation|fixtures]].
 
 
  === Life Cycle ===
 
 Since CommCare applications will depend on many suites, managing resources and suite definitions is vital. This section defines how CommCare will install, manage, and use Suites.
 
-Information about this process is contained [[CommCareExternalConfigUsage|In the Usage Guide]]
+Information about this process is contained [[In the Usage Guide|CommCareExternalConfigUsage]]
 
  === Examples ===
 
