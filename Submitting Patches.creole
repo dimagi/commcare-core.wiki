@@ -4,6 +4,8 @@ In order to submit patches, contributors must sign an agreement, in which they g
 
 All new code submitted to the CommCare/CommCare ODK/OpenDataKit.collect project must be code reviewed and approved by the project's core committers. The process is as follows. (Note that this is written for the commcare repository, but the process is the same for the commcare-odk and opendatakit.collect repositories).
 
+**Outdated, should be updated to reflect git**
+
 1. A developer clones http://bitbucket.org/commcare/commcare or http://bitbucket.org/commcare/commcare-odk or http://bitbucket.org/commcare/opendatakit.collect and makes changes to the code base.
 
 # cloning trunk
