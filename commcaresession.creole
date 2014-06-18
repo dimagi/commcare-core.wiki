@@ -1,5 +1,5 @@
  = CommCare Session External Instance Definition = 
-The CommCare Session External Instance defines an [[https://bitbucket.org/javarosa/javarosa/wiki/externalinstances|artificial instance interface ]] to access data regarding a current CommCare 'session' (the process of selecting information that a form is filled out for). The Session values are selected by user input in the order specified in the [[CommCareExternalConfig|CommCare Configuration files]].
+The CommCare Session External Instance defines an [[artificial instance interface|https://bitbucket.org/javarosa/javarosa/wiki/externalinstances]] to access data regarding a current CommCare 'session' (the process of selecting information that a form is filled out for). The Session values are selected by user input in the order specified in the [[CommCare Configuration files|CommCareExternalConfig]].
 
  == CommCare Session Instance Structure ==
 
