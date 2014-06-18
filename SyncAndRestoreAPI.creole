@@ -5,7 +5,7 @@
 
 There are two modes with which a remote device will interact with a server's Case database, **restore** mode, and **sync** mode. **restore** mode presumes that the server will only need to push back a full set of a user's previous case submissions (if a phone is lost, and needs to be replaced, for instance). **sync** mode presumes that the server is potentially pushing down cases to users which they had not seen before, reassigned from other users, or created from an external system. Essentially, **restore** mode is identical to sync mode, merely only performing the base case synchronization from scratch.
 
-Case data is submitted from devices to the server via [[https://bitbucket.org/javarosa/javarosa/wiki/FormSubmissionAPI|JavaRosa Form HTTP submissions]] of XForms containing [[casexml20|Case XML]] transactions. Servers are expected to parse these blocks as outlined in the specification and maintain a repository of the cases which are maintained there. 
+Case data is submitted from devices to the server via [[JavaRosa Form HTTP submissions|https://bitbucket.org/javarosa/javarosa/wiki/FormSubmissionAPI]] of XForms containing [[Case XML|casexml20]] transactions. Servers are expected to parse these blocks as outlined in the specification and maintain a repository of the cases which are maintained there. 
 
 === User Scope ===
 
@@ -103,7 +103,7 @@ The payload to be returned by the server to tag the current sync with a sync tok
 </sync>
 }}}
 
-Special care should be taken when processing case attachments [[CaseAttachmentAPI|as outlined on the appropriate API page]]
+Special care should be taken when processing case attachments [[as outlined on the appropriate API page|CaseAttachmentAPI]]
 
 ==== (optional) Hash State Confirmation ====
 A device can additionally request a confirmation from a server about the what the current set **c_u_l** should be when it is requesting a sync. It does so by producing a digest of the current live cases on the phone and submitting it to be verified on the server.
@@ -142,4 +142,4 @@ Compatible servers should provide a URL which can be be queried with a GET reque
 |state|**s_t_N** - the state token for the phone's current state | Yes - Defaults to not checking the state|
 |version|Case XML Spec version (**1.0**, **2.0**, etc)|Yes - Defaults to **1.0**|
 
-The server should respond with an XML payload as specified in the [[https://bitbucket.org/javarosa/javarosa/wiki/OpenRosaRequest|OpenRosaRequest API]] with the appropriate transactions for the sync action. 
+The server should respond with an XML payload as specified in the [[OpenRosaRequest API|https://bitbucket.org/javarosa/javarosa/wiki/OpenRosaRequest]] with the appropriate transactions for the sync action. 
