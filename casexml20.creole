@@ -42,7 +42,7 @@ The {{{<case>}}} element schema is defined as
 
 There are four main actions which can be performed against a case. Create, Update, Close, and Index. Each action is represented by an element block contained within a {{{<case>}}}.
 
- === {{{<create>}}} ===
+{{{<create>}}}
 
 The {{{<create>}}} element instructs the platform to create a new abstract case with the information provided. The {{{<create>}}} is only valid when the case_id specified is not in use for any existing cases. No generic (non-required) data can be registered with the case in the creation subelement, but must be added with the {{{<update>}}} element instead. 
 
@@ -59,7 +59,7 @@ The XML Schema for the create element is defined as
 }}}
 
 
- === {{{<update>}}} ===
+{{{<update>}}}
 
 The {{{<update>}}} element instructs the platform to either add or modify generic information about a case. The required data for a case can be modified with a directly named element, and all other datum are specified as generic key/value pairs. All non required data should be manipulated through the use of this element.
 
@@ -77,7 +77,7 @@ The XML Schema for the create element is defined as
 
 }}}
 
- === {{{<close>}}} ===
+{{{<close>}}}
 
 The {{{<close>}}} element instructs the platform to close the case which is identified. The behavior of a "closed" case can vary by platform, including removing the case entirely (if resources are limited) or by simply indexing it away in future actions.
 
@@ -93,11 +93,11 @@ The XML schema for this element is defined as
 
 }}}
 
- === {{{<index>}}} ===
+{{{<index>}}}
 
 The {{{<index>}}} element contains key references to other case elements. Each index defined should refer to a case using its GUID and type id. These references are maintained and stored separately from other case data to allow them to be indexed for improved performance.
 
-The relationship of an index to its parent affects the construction of the liveness graph used to identify what cases are in a user's scope. More information about that mechanism is available on the [[SyncAndRestoreAPI|Sync/Restore API Page]]
+The relationship of an index to its parent affects the construction of the liveness graph used to identify what cases are in a user's scope. More information about that mechanism is available on the [[Sync/Restore API Page|SyncAndRestoreAPI]]
 
 The XML schema for this element is defined as
 
@@ -114,7 +114,7 @@ The XML schema for this element is defined as
 
 }}}
 
- === {{{<attachment>}}} ===
+{{{<attachment>}}}
 
 The {{{<attachment>}}} element contains pointers to binary data which should be included with this case. The semantics of processing this data are somewhat more complex than with the other elements, since this data is not necessarily included in the same physical payload as the case transaction.
 
