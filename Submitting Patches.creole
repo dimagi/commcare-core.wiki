@@ -21,9 +21,11 @@ All new code submitted to the CommCare/CommCare ODK/OpenDataKit.collect project 
 * if there are new files, merge and commit changes: {{{hg merge tip; hg commit -m "Merging new files";}}}
 
 * if there are conflicts, edit the files and resolve:
-{{{vi MyClass.java;}}}
-{{{hg resolve -m MyClass.java;}}}
-{{{hg commit -m "Resolving conflicts";}}}
+{{{
+vi MyClass.java;
+hg resolve -m MyClass.java;
+hg commit -m "Resolving conflicts";
+}}}
 
 3. Push the patch to http://bitbucket.org/commcare/commcare. It must be a singular revision on the 'default' branch and you must try to create a remote head. For reasons explained below, your code will be automatically rejected if you do not follow these rules.
 
