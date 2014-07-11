@@ -405,7 +405,7 @@ One common complex usage of cases is to be able to create new cases which are li
         <case_name>illness</case_name>
     </create>
     <update>
-        <followup_date>11/17/09</household_id>
+        <followup_date>11/17/09</followup_date>
     </update>
     <index>
         <household_case case_type="houshold_rollout_ONICAF">3F2504E04F8911D39A0C0305E82C3301</household_case>
