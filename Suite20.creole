@@ -215,11 +215,15 @@ These resources would be available at their respective URIs:
 
 **Technical Note: ** Detail screens are called to display elements of a nodeset. Inside of a detail, all xpath expressions are evaluated in the context of the entry element which referenced it. 
 
+Details may contain a list of child details instead of a list of fields. If so, the child details follow the format below, except that they do not require an id. Details may not contain both child details and fields.
+
 {{{
 #!xml
 
 <detail id="">
-    <title><text/></title>            
+    <title form="">                                          <!----------- Exactly One. Form is optional and is only relevant if this detail has child details. In that case, form may be "image" or omitted. -->
+        <text/>                                              <!----------- May be a JavaRosa url if form is "image". -->
+    </title>            
     <variables>                                              <!----------- At Most One. Selects values from each item being iterated through to work around context shifts and prevent duplicating logic. Computed in order (so variables can exist based on the variables before them in the block) -->
         <* function=""/>                                     <!----------- 1 or More. Element name will be the name of the variable. function is required and provides an xpath calculation whose output is the value of the variable -->
     </variables>
