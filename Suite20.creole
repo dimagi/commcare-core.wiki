@@ -213,9 +213,9 @@ These resources would be available at their respective URIs:
 
  ==== Detail ====
 
-**Technical Note: ** Detail screens are called to display elements of a nodeset. Inside of a detail, all xpath expressions are evaluated in the context of the entry element which referenced it. 
+Details may contain either a list of fields or a list of child details. The example below shows a detail containing a list of fields. If a detail contains child details, each child detail will follow the format below, except that child deteails do not require an id. Details may not contain both child details and fields.
 
-Details may contain a list of child details instead of a list of fields. If so, the child details follow the format below, except that they do not require an id. Details may not contain both child details and fields.
+**Technical Note: ** Detail screens are called to display elements of a nodeset. Inside of a detail, all xpath expressions are evaluated in the context of the entry element which referenced it. 
 
 {{{
 #!xml
