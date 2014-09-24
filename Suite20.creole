@@ -238,7 +238,7 @@ These resources would be available at their respective URIs:
 
 }}}
 
-Nested details: Details may contain either a list of fields or a list of child details. The example above shows a detail containing a list of fields. The example below shows a detail containing child details. If a detail contains child details, each child detail will follow the format below, except that child details do not require an id. Details may not contain both child details and fields.
+Nested details: Details may contain either a list of fields or a list of child details (not both fields and child details). The example above shows a detail containing a list of fields. The example below shows a detail containing child details. Child details each follow the same format as above, except that they do not require an id and they may not contain child details themselves, only fields.
 
 {{{
 #!xml
