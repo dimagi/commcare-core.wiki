@@ -34,7 +34,7 @@ Suites contain definitions for the following high level data types:
 
  ==== The Session ====
 
-The basic workflow through a CommCare application is that a user navigates through <menus> to an <entry> or <view> action which launches an XForm (loaded from a <resource>). <entry>'s and <view>'s can specify that certain data is needed before the form can be launched (the ID of Pregnant Mother's case, for instance), and specific what <detail> definitions should be used to view that data. The XForm to be entered, along with the data requested comprises a CommCare Session.
+The basic workflow through a CommCare application is that a user navigates through <menus> to an <entry> or <view> action which launches an XForm (loaded from a <resource>). <entry>'s and <view>'s can specify that certain data is needed before the form can be launched (the ID of Pregnant Mother's case, for instance), and specify what <detail> definitions should be used to view that data. The XForm to be entered, along with the data requested comprises a CommCare Session.
 
 CommCare prioritizes the most relevant piece of information to be determined by the user at any given time. For example: If a user selects that they want to enter a menu which contains three entry events which all require a pregnant mother's ID, CommCare will have the user select the pregnant mother and place that information into the Session before requesting that the user select a form.
 
@@ -213,8 +213,6 @@ These resources would be available at their respective URIs:
 
  ==== Detail ====
 
-Details may contain either a list of fields or a list of child details. The example below shows a detail containing a list of fields. If a detail contains child details, each child detail will follow the format below, except that child deteails do not require an id. Details may not contain both child details and fields.
-
 **Technical Note: ** Detail screens are called to display elements of a nodeset. Inside of a detail, all xpath expressions are evaluated in the context of the entry element which referenced it. 
 
 {{{
@@ -240,7 +238,30 @@ Details may contain either a list of fields or a list of child details. The exam
 
 }}}
 
+Nested details: Details may contain either a list of fields or a list of child details. The example above shows a detail containing a list of fields. The example below shows a detail containing child details. If a detail contains child details, each child detail will follow the format below, except that child details do not require an id. Details may not contain both child details and fields.
 
+{{{
+#!xml
+
+<detail id="">
+    <title><text/></title>
+    <detail>
+        <title><text/></title>
+        <field>
+            <header form="" width=""><text/></header>
+            <template form=""  width=""><text/></template>
+        </field>
+    </detail>
+    <detail>
+        <title><text/></title>
+        <field>
+            <header form="" width=""><text/></header>
+            <template form=""  width=""><text/></template>
+        </field>
+    </detail>
+</detail>
+
+}}}
 
  ==== Menu ====
 {{{
