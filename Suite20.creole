@@ -220,7 +220,7 @@ These resources would be available at their respective URIs:
 
 <detail id="">
     <title form="">                                          <!----------- Exactly One. Form is optional and is only relevant if this detail has child details. In that case, form may be "image" or omitted. -->
-        <text/>                                              <!----------- May be a JavaRosa url if form is "image". -->
+        <text/>                                              <!----------- Alternatively, may be a display block, as defined by entry element, to include audio and/or an image. -->
     </title>            
     <variables>                                              <!----------- At Most One. Selects values from each item being iterated through to work around context shifts and prevent duplicating logic. Computed in order (so variables can exist based on the variables before them in the block) -->
         <* function=""/>                                     <!----------- 1 or More. Element name will be the name of the variable. function is required and provides an xpath calculation whose output is the value of the variable -->
