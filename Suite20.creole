@@ -182,7 +182,8 @@ These resources would be available at their respective URIs:
 <entry>                   
     <form/>                 <!----------- Exactly One. Namespace of the form to be used for data entry -->
     <command id="">         <!----------- Exactly One. ID is for menus. -->
-        <text/>             <!----------- Exactly One. Well formed text as defined above. -->
+        <text/>             <!----------- At Most One. Well formed text as defined above.  One of <text> or <display> must be present -->
+        <display/>          <!----------- At Most One. A Display unit element. One of <text> or <display> must be present -->
     </command>
     <instance id="" src=""/><!----------- 0 or More: instances which will be referenced by the session while selecting data -->
     <session>               <!----------- At Most One. Data which must be collected or determined before a form can be entered -->
@@ -208,6 +209,20 @@ These resources would be available at their respective URIs:
         </assert>
     </assertions>
 </entry>
+
+}}}
+
+
+ ==== Display ====
+
+A **Display** element is essentially a holder for both a text element and a media component that is used in entry's and menu blocks
+
+{{{
+#!xml
+     <display>
+	      <text/>                                 <!-- Exactly One - The text to be displayed for this element -->
+	      <media image="" audio=""/>              <!-- At Most One - The jr:// URI's for media to display along with this item. Images and Audio are supported.-->
+      </display>
 
 }}}
 
