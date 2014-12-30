@@ -54,9 +54,9 @@ Although a case can have multiple named indices to another case, it can only hav
 
 === Sync Contract ===
 
-Both the server and remote devices should have a consistent set of cases which are relevant to the user. In order to determine what cases to send over or manipulate, first the set of relevant cases for a user is defined, then it is identified which need to be communicated.
+Both the server and remote devices should have a consistent set of cases which are relevant to the user. In order to determine what cases to send over or manipulate, first the set of relevant cases for a user is defined, then it is identified which need to be communicated. 
 
-The first time that a device requests a sync from the server, the server identifies the full set of data to be transmitted to the phone as such:
+The first time that a device requests a sync from the server, the server identifies the full set of data to be transmitted to the phone using the following process. After any manipulations of case data, clients should ensure that the scope of data seen by the user is consistent with the outcome of this process.
 
 The set of all owned cases for a user **c_u_o** is defined. Then all of the subcases identified by the indices of cases in **c_u_o** are recursively added to the set to identify the full universe of cases which are in the user's scope **c_u**.
 
