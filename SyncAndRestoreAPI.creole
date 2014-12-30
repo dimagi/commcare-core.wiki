@@ -58,12 +58,12 @@ Both the server and remote devices should have a consistent set of cases which a
 
 The first time that a device requests a sync from the server, the server identifies the full set of data to be transmitted to the phone using the following process. After any manipulations of case data, clients should ensure that the scope of data seen by the user is consistent with the outcome of this process.
 
-The set of all owned cases for a user **c_u_o** is defined. Then all of the subcases identified by the indices of cases in **c_u_o** are recursively added to the set to identify the full universe of cases which are in the user's scope **c_u**.
+The set of all owned cases for a user **c_u_o** is defined, this includes all cases whose owner is the user's ID, or any cases which are owned by groups that the user is a member of. Then all of the indexed cases identified by the indices of cases in **c_u_o** are recursively added to the set (regardless of owner) to identify the full universe of cases which are in the user's scope **c_u**.
 
 Once **c_u** is established, it is pared down to contain only **live** cases. **live** cases are determined from the following process:
 
 # Traverse all cases. Cases which are closed, or have an index of type **extension** should be marked **dead**, all other cases should be marked as **live**
-# Traverse all cases starting at the leaves upward. Any case which is **live** and indexes a parent which is **dead** should mark the parent as **live**
+# Traverse all cases starting at the leaves upward. Any case which is **live** and has a **child** index to a parent which is **dead** should mark the parent as **live**
 # Traverse all cases starting at the roots. Any case which is **live** and is the target of an index of type **extension** should mark the indexing case as **live**
 
 The set **c_u** is transformed by identifying and removing all cases which are not **live** into **c_u_l**. 
