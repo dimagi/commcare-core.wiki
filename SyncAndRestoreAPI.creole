@@ -83,7 +83,7 @@ When the next synchronization action occurs, the user will submit **u_t_N** (the
 
 +
 
-**c_l_d_N** (The set of cases that were changed only be the user in transactions tagged by **u_t_N**)
+**c_l_d_N** (The set of cases that were changed only by the user in transactions tagged by **u_t_N**)
 
 ]
 
