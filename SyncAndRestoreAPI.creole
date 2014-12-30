@@ -46,7 +46,7 @@ Case indices are the second component of identifying a user's scope. A case inde
 
 If, conversely, a case has an //extension// index to another case, this signifies that the extension case **E** is only meaningful in the context of the host case **H**, and that the absence of the host case should also result in the absence of the extension case. If case **H** is not relevant in the user's scope, **E** will be removed.
 
-Although a case can have multiple named indices to another case, it can only have one relationship with that case in order for a reasonably deterministic sync to take place. The //child// index relationship takes precedence to the //extension// relationship, so if case **C_1** has a //child// index to case **C_2** **I_C_12** and has an //extension// index to that case **I_E_12** the retention table for Case **C_2** is:
+Although a case can have multiple named indices to another case, it can only have one relationship with that case in order for a reasonably deterministic sync to take place. The //child// index relationship takes precedence to the //extension// relationship, so if case **C_1** has a //child// index to case **C_2** [**I_C_12**] and has an //extension// index to that case [**I_E_12**] the retention table for Case **C_2** is:
 
 |          | C_1 Alive                    | C_1 Dead |
 |C_2 Alive | retained(C_1, C_2)           | retained(C_1, C_2) |
