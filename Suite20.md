@@ -1,10 +1,10 @@
- = CommCare 2.0 Suite Definition=
+# CommCare 2.0 Suite Definition
 
 This document outlines the structure for CommCare 2.0 suite files, which define the core structure of a CommCare application. Suites are responsible for providing the details about what external files (xforms, locale, etc) are included in an application, as well as the structure of an application's menus, what data needs to be chosen before a form is entered, and how to select it.
 
- === Abstract Data Type Definitions ===
+### Abstract Data Type Definitions
 
- ==== Resources ====
+#### Resources
 
 XForms, Locale Files, and the Suite Registration files that are used for externalization all share common traits.
 
@@ -17,7 +17,7 @@ These files will be considered resources in the external framework. Resources ar
 
 Resource file definitions are contained inside of suites, providing a unique resource identifier along with a set of possible locations for the file in increasing levels of locality (cache, local, remote).
 
- ==== Suites ====
+#### Suites
 
 A suite defines a set of resources and application behavior which is dependent on those resources. At a high level a suite generally resembles something akin to "BRAC Household Visit", containing the XForms for manipulating a household visit case, the menu options availabe in the suite menu 
 
@@ -32,26 +32,26 @@ Suites contain definitions for the following high level data types:
 * Fixtures
 
 
- ==== The Session ====
+#### The Session
 
 The basic workflow through a CommCare application is that a user navigates through <menus> to an <entry> or <view> action which launches an XForm (loaded from a <resource>). <entry>'s and <view>'s can specify that certain data is needed before the form can be launched (the ID of Pregnant Mother's case, for instance), and specify what <detail> definitions should be used to view that data. The XForm to be entered, along with the data requested comprises a CommCare Session.
 
 CommCare prioritizes the most relevant piece of information to be determined by the user at any given time. For example: If a user selects that they want to enter a menu which contains three entry events which all require a pregnant mother's ID, CommCare will have the user select the pregnant mother and place that information into the Session before requesting that the user select a form.
 
- === Implementation Details ===
+### Implementation Details
 
 All of the datatypes described here will have a couple of concrete implementations. The most concrete implementation consists of the XML definition files which describe a suite. In addition to this implementation, there will be an internal definition for each datatype on the phone's RMS, along with the representation of the various resources (Locale files, etc). Maintaining an atomic definition for a module is one of the primary concerns of the system.
 
- ==== XPath, Instances, and Data Declarations ====
+#### XPath, Instances, and Data Declarations
 
 Many definitions inside of a suite call for the use of XPath to access data. Since there is no "main" instance, in the context of an CommCare application as there would be in an XForm, these XPath expressions are almost always evaluated against the abstract instances listed in [[the CommCare 2.0 spec|CommCare20Specs]], or a relative context defined elsewhere.
 
 
- ==== XML Definitions ====
+#### XML Definitions
 
 The general definition of the datatypes in XML are as follows:
 
- ==== Text ====
+#### Text
 
 Text nodes are used in multiple definitions to label text for an element. This is a surprisingly difficult operation, since the following are all use cases that need to be covered 
 
@@ -61,8 +61,7 @@ Text nodes are used in multiple definitions to label text for an element. This i
 
 Since all of these elements need to be supported, there is a fairly rich text definition capability which utilizes the XPath query language. The essential definition follows this format
 
-{{{
-#!xml
+```xml
 
 <text>                     <!----------- Exactly one. Will be present wherever text can be defined. Contains a sequential list of string elements to be concatenated to form the text body.-->
     <xpath function="">   <!------------ 0 or More. An xpath function whose result is a string. References a data model if used in a context where one exists. -->
@@ -74,11 +73,10 @@ Since all of these elements need to be supported, there is a fairly rich text de
     </locale>
 </text>
 
-}}}
+```
 
- ==== Suite ====
-{{{
-#!xml
+#### Suite
+```xml
 
 <suite version="">
 
@@ -91,14 +89,13 @@ Since all of these elements need to be supported, there is a fairly rich text de
 <fixture/>                     <!----------- 0 or More -->
 
 </suite>
-}}}
+```
 
- ==== Resource ====
+#### Resource
 
-Resource definitions are declarative. This means that upon completely installing a suite, the resource definition //will be true//. This mechanism allows for suites to define that remote resources should be cached or locally stored.
+Resource definitions are declarative. This means that upon completely installing a suite, the resource definition *will be true*. This mechanism allows for suites to define that remote resources should be cached or locally stored.
 
-{{{
-#!xml
+```xml
 
 <resource id="" version="" descriptor=""> <!----------- A resource which needs to be present and managed for this suite to be functional. 
                                                         Version should be a monotonically increasing integer, type should be one of the set of (xform, locale, suite). 
@@ -107,12 +104,11 @@ Resource definitions are declarative. This means that upon completely installing
     </location>
 </resource>
 
-}}}
+```
 
 Individual resource types use this definition to describe themselves
 
-{{{
-#!xml
+```xml
 
 <xform>
     <resource/>
@@ -126,15 +122,14 @@ Individual resource types use this definition to describe themselves
     <resource/>
 </suite>
 
-}}}
+```
 
- ==== Media ====
+#### Media
 **NOTE:** Still only partially compliant
 
-Media resources are used to describe the location of media files which need to be present in the local context in order to properly function. These files are accessed using javarosa URI's in the format {{{jr://media/}}}. Each media declaration block defines a set of resource files against a relative local root. 
+Media resources are used to describe the location of media files which need to be present in the local context in order to properly function. These files are accessed using javarosa URI's in the format `jr://media/`. Each media declaration block defines a set of resource files against a relative local root. 
 
-{{{
-#!xml
+```xml
 
 <media path="">                          <!----------- path is an optional attribute -->
     <resource id="" version="">          <!----------- 1 or more -->
@@ -143,12 +138,11 @@ Media resources are used to describe the location of media files which need to b
     </resource>
 </media>
 
-}}}
+```
 
 The path defines a step on the URI so that the same filename can be used for different media files. For instance
 
-{{{
-#!xml
+```xml
 
 <media path="en">
     <resource id="intro" version="1">
@@ -167,17 +161,16 @@ The path defines a step on the URI so that the same filename can be used for dif
         <location authority="remote">./afrikaans/confirm.mp3</location>
     </resource>
 </media>
-}}}
+```
 
 These resources would be available at their respective URIs:
-* {{{jr://media/en/intro.mp3}}}
-* {{{jr://media/en/confirm.mp3}}}
-* {{{jr://media/ak/intro.mp3}}}
-* {{{jr://media/ak/confirm.mp3}}}
+* `jr://media/en/intro.mp3`
+* `jr://media/en/confirm.mp3`
+* `jr://media/ak/intro.mp3`
+* `jr://media/ak/confirm.mp3`
 
- ==== Entry ====
-{{{
-#!xml
+#### Entry
+```xml
 
 <entry>                   
     <form/>                 <!----------- Exactly One. Namespace of the form to be used for data entry -->
@@ -210,28 +203,26 @@ These resources would be available at their respective URIs:
     </assertions>
 </entry>
 
-}}}
+```
 
 
- ==== Display ====
+#### Display
 
 A **Display** element is essentially a holder for both a text element and a media component that is used in entry's and menu blocks
 
-{{{
-#!xml
+```xml
      <display>
 	      <text/>                                 <!-- Exactly One - The text to be displayed for this element -->
 	      <media image="" audio=""/>              <!-- At Most One - The jr:// URI's for media to display along with this item. Images and Audio are supported.-->
       </display>
 
-}}}
+```
 
- ==== Detail ====
+#### Detail
 
-**Technical Note: ** Detail screens are called to display elements of a nodeset. Inside of a detail, all xpath expressions are evaluated in the context of the entry element which referenced it. 
+**Technical Note:** Detail screens are called to display elements of a nodeset. Inside of a detail, all xpath expressions are evaluated in the context of the entry element which referenced it. 
 
-{{{
-#!xml
+```xml
 
 <detail id="">
     <title form="">                                          <!----------- Exactly One. Form is optional and is only relevant if this detail has child details. In that case, form may be "image" or omitted. -->
@@ -251,12 +242,11 @@ A **Display** element is essentially a holder for both a text element and a medi
     </field>
 </detail>
 
-}}}
+```
 
 Nested details: Details may contain either a list of fields or a list of child details (not both fields and child details). The example above shows a detail containing a list of fields. The example below shows a detail containing child details. Child details each follow the same format as above, except that they do not require an id and they may not contain child details themselves, only fields.
 
-{{{
-#!xml
+```xml
 
 <detail id="">
     <title><text/></title>
@@ -276,29 +266,27 @@ Nested details: Details may contain either a list of fields or a list of child d
     </detail>
 </detail>
 
-}}}
+```
 
- ==== Menu ====
-{{{
-#!xml
+#### Menu
+```xml
 
 <menu id="" root="">                       <!----------- id is a unique ID for this menu. if set to "root", the menu will attempt to be present at the root level. -->
     <text/>                                <!----------- 1. A well structured text for this menu. -->
     <command id="" relevant=""/>           <!----------- 0 or more. A list of commands which should be displayed on this menu. The commands will be presented in the order that they are defined here. Relevant is an xpath expression which evaluates whether the menu item should be displayed. It should be based on the session. -->
 </menu>
 
-}}}
+```
 
- ==== Stack ====
+#### Stack
 
-Session Stack operations are //optional// for CommCare implementations.
+Session Stack operations are *optional* for CommCare implementations.
 
 Stack operations were introduced in CommCare 2.9.
 
 For an outline of using Stack operations, see [[the documentation page|SessionStack]].
 
-{{{
-#!xml
+```xml
 
 <stack>                            <!----------- stack is a wrapper for executing a potential set of stack operations -->
     <create id="" if="">           <!----------- 0 or More : Creates and pushes a frame onto the stack. This operation will only be run if the if condition (if one is present) evaluates to true, and if no frame exists with the provided id. The elements will be added to the frame in order (if relevant). -->
@@ -314,44 +302,43 @@ For an outline of using Stack operations, see [[the documentation page|SessionSt
     <clear frame="" if=""/>        <!----------- 0 or More. Removes a frame from the stack if it exists.
                                                  @frame - The ID of the frame to be removed. -->
 </stack>
-}}}
+```
 
 
 
- ==== Action ====
+#### Action
 
-** Since CommCare 2.13 **
+*Since CommCare 2.13*
 
 Action definitions provide a mechanism for manipulating the user's workflow and stack directly based on user input.
 
-{{{
+```
     <action>
         <display/>  <!-- Standard display block as defined in entry elements -->
         <stack/>    <!-- Stack manipulations that should be fired upon the user choosing the action -->
     </action>
-}}}
+```
 
- ==== Fixtures ====
+#### Fixtures
 
 Fixtures which are not user specific can be included straight in the suite file. The format for the fixture declaration can be found [[in the fixture documentation|fixtures]].
 
 
- === Life Cycle ===
+### Life Cycle
 
 Since CommCare applications will depend on many suites, managing resources and suite definitions is vital. This section defines how CommCare will install, manage, and use Suites.
 
 Information about this process is contained [[In the Usage Guide|CommCareExternalConfigUsage]]
 
- === Examples ===
+### Examples
 
 This section contains sample definitions for CommCare applications in this framework.
 
- ==== Household Visit ====
+#### Household Visit
 
 This is a sample pregnancy application with referrals, and cross references to different case types. Interesting or complex aspects of the suite are commented.
 
-{{{
-#!xml
+```xml
 
 <suite version="1">
 
@@ -578,4 +565,4 @@ This is a sample pregnancy application with referrals, and cross references to d
     </menu>
 </suite>
 
-}}}
+```
