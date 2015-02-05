@@ -2,9 +2,9 @@
 
 In order for CommCare applications to be truly scalable, three basic conditions need to exist.
 
- # CommCare needs to be available as a single binary download for all deployments
- # CommCare's site specific configurations need to be available in a modular external format (suites)
- # CommCare's suite definitions need to be up-datable per deployment, and the CommCare binary needs to be able to update independent of the suite definitions.
+1. CommCare needs to be available as a single binary download for all deployments
+1. CommCare's site specific configurations need to be available in a modular external format (suites)
+1. CommCare's suite definitions need to be up-datable per deployment, and the CommCare binary needs to be able to update independent of the suite definitions.
 
 This document outlines a proposal which provides the structure necessary for the configuration of a commcare application that is independent of modifications to the binary, along with some of the associated framework which will need to exist for that configuration to be workable.
 
