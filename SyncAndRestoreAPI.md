@@ -47,9 +47,11 @@ If, conversely, a case has an *extension* index to another case, this signifies 
 
 Although a case can have multiple named indices to another case, it can only have one relationship with that case in order for a reasonably deterministic sync to take place. The *child// index relationship takes precedence to the //extension// relationship, so if case **C_1** has a //child// index to case **C_2** [**I_C_12**] and has an //extension* index to that case [**I_E_12**] the retention table for those cases is
 
-|          | C_1 Alive                    | C_1 Dead | | C_2 Alive |
-retained(C_1, C_2)           | retained(C_1, C_2) | | C_2 Dead  |
-retained(C_1) released(C_2)  | released (C_1, C_2) |
+|  |  |  |
+| - | - | - |
+|          | C_1 Alive                    | C_1 Dead |
+|C_2 Alive | retained(C_1, C_2)           | retained(C_1, C_2) |
+|C_2 Dead  | retained(C_1) released(C_2)  | released (C_1, C_2) |
 
 ### Sync Contract
 
@@ -73,8 +75,9 @@ The initial sync to the device consists of the `<registration/>` for the user wh
 
 If the phone will continue synchronizing with the server, each form that it sends will include the HTTP header
 
-|**Header**|**Values**|
-|X-CommCareHQ-LastSyncToken|**u_t_N** - the last sync token received when this form was completed.|
+| Header | Values |
+| - | - |
+| X-CommCareHQ-LastSyncToken | **u_t_N** - the last sync token received when this form was completed. |
 
 When the next synchronization action occurs, the user will submit **u_t_N** (the last sync token received from a successful sync). This signals that the server should only send down transactions **c_l_N+1** defined by
 
