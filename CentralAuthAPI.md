@@ -6,7 +6,13 @@ In order to both encrypt data on local devices, but also permit for a remote ser
 
 A remote client should begin the process by performing a GET to an authenticated url provided by the server. The server should receive and authenticate that request as specified by the [[OpenRosa Request API|https://bitbucket.org/javarosa/javarosa/wiki/OpenRosaRequest]]. 
 
-The URI should accept a parameter `last_issued```, which (if provided) specifies that the client needs keys as of a certain period. If this flag is present, the server should provide both the key which was used in the ```xml
+The URI should accept a parameter `last_issued`, which (if provided) specifies that the client needs keys as of a certain period. If this flag is present, the server should provide both the key which was used in the `last_issued` period as well as the current key. This is important if, say, a user's remote password is changed after a key auth change, and the user needs to be able to retrieve offline data which was encrypted by an old key before transferring storage to a new DB.
+
+The client should ensure that the GET is performed across an SSL channel, and reject redirection.
+
+Upon successfully authenticating the remote user, the server should provide a response in the following payload format to the OR envelope:
+
+```xml
 
 <auth_keys domain="" issued="">          <!-- Exactly one. The block of auth key records.-->
                                          <!-- @domain: Exactly one. The client should only accept keys from domains that match the request -->
@@ -26,7 +32,7 @@ The URI should accept a parameter `last_issued```, which (if provided) specifies
 
 Upon a first request for authentication keys, the server should generate the necessary keys (AES only at this point) and provide them to the client. Subsequent requests should return the same key until the date specified in the "expires" date. After this point the server can re-issue the same key, or issue a new key, with updated dates of trust.
 
-The server may retract a key at any point. If it does so it should create a new key, and serve it with the appropriate `valid``` and {{{expires` timestamps. It should also still be prepared to serve up the old key in addition for any phones requesting authentication keys which were valid during that period.
+The server may retract a key at any point. If it does so it should create a new key, and serve it with the appropriate `valid` and `expires` timestamps. It should also still be prepared to serve up the old key in addition for any phones requesting authentication keys which were valid during that period.
 
 The client should always perform a new key request if it is unable to authenticate a user, since the users password may have changed remotely. If that is the case, the server will provide all appropriate keys for the user, and once they are received, the client can expunge any saved keys encrypted under the old password.
 

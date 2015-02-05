@@ -21,7 +21,7 @@ All new code submitted to the CommCare/CommCare ODK/OpenDataKit.collect project 
 * if there are new files, merge and commit changes: `hg merge tip; hg commit -m "Merging new files";`
 
 * if there are conflicts, edit the files and resolve:
-{{{
+```
 vi MyClass.java;
 hg resolve -m MyClass.java;
 hg commit -m "Resolving conflicts";

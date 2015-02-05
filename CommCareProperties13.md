@@ -72,7 +72,7 @@ The following is a list of properties commonly available in CommCare clients, al
 * Property: `loose_media`
 * Values: `yes,no`
 * Default: `no`
-* Description: When loose media mode is set to `yes```, CommCare will search for alternative media formats for any media that it cannot play. If CommCare attempts to play a file at {{{jr://file/media/prompt_one.mp3``` and mp3 files are not supported, the {{{media``` directory will be searched for other files named {{{prompt_one``` with alternative extensions which may be supported, for instance {{{prompt_one.wav`, and play that instead.
+* Description: When loose media mode is set to `yes`, CommCare will search for alternative media formats for any media that it cannot play. If CommCare attempts to play a file at `jr://file/media/prompt_one.mp3` and mp3 files are not supported, the `media` directory will be searched for other files named `prompt_one` with alternative extensions which may be supported, for instance `prompt_one.wav`, and play that instead.
 * Since: 1.3
 
 
@@ -145,7 +145,7 @@ These features will always be set to a specific value if the CommCare Sense Feat
 * Description: If automatic is enabled, forms will attempt to send on their own without intervention from the user. If manual is enabled, the user must manually decide when to attempt to send forms.
 * Default: `cc-su-man`
 * Sense-Value: `cc-su-auto`
-* Overriden-By: If `server-tether``` is set to {{{sync`, automatic cannot be used.
+* Overriden-By: If `server-tether` is set to `sync`, automatic cannot be used.
 * Since: 1.1
 
 ** Extra Key Action ** - What the 'Extra Key' (# on Nokia Phones) does when pressed in Chatterbox
@@ -153,7 +153,7 @@ These features will always be set to a specific value if the CommCare Sense Feat
 * Values: `cycle,audio`
 * Default: `cycle`
 * Sense-Value: `audio`
-* Description: `cycle``` cycles through available languages. {{{audio``` plays the question's audio if available. NOTE: If {{{audio` is selected, a question's audio will not be played by default when the question is displayed. 
+* Description: `cycle` cycles through available languages. `audio` plays the question's audio if available. NOTE: If `audio` is selected, a question's audio will not be played by default when the question is displayed. 
 * Since: 1.1
 
 ** User Login Mode ** - The style of user login for the device, manual or automatic.
@@ -161,7 +161,7 @@ These features will always be set to a specific value if the CommCare Sense Feat
 * Values: `cc-u-normal,cc-u-auto`
 * Default: `cc-u-normal`
 * Sense-Value: `cc-u-auto`
-* Description: `cc-u-normal``` is the normal CommCare user mode (users log in each time with their username and password. {{{cc-u-auto` enables auto-login mode. In auto-login mode, once a user (not the 'admin' or 'demo' users) has logged in, the application will start up with that user already logged in. 
+* Description: `cc-u-normal` is the normal CommCare user mode (users log in each time with their username and password. `cc-u-auto` enables auto-login mode. In auto-login mode, once a user (not the 'admin' or 'demo' users) has logged in, the application will start up with that user already logged in. 
 * Since: 1.3
 
 

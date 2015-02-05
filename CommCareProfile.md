@@ -52,6 +52,53 @@ The XML definition of a profile document is as follows
 
 ```xml
 
+<profile version="" update="" requiredMajor="" requiredMinor=""> 
+    <!-- version provides a standard version integer. update provides a URI for an application to check for the next version of this profile. requiredMajor and requiredMinor are optional, but specify a minimum version of the CommCare specification that the application needs to support. IE, 1, and 3 respectively would require CommCare 1.3's specification to be met on the application -->
+    <property key="" value="" force=""/>      <!-- 0 or More : JR Properties. 'force' is one of "true"/"false" and if not present is assumed to be "false". Set 'force' to "true" to override any settings already on the phone. -->
+    <!-- Roots are not currently supported in CommCare's specification -->
+    <!--root prefix="" readonly="">           <!-- 0 or More : Resource ID for jr://id/. readonly is one of "true"/"false", and is assumed "true" if not present-->
+        <!-- Can only have 1 child -->
+        <!--resource path=""/>                <!-- 0 or 1 : Java Resource -->
+        <!--filesystem path=""/>              <!-- 0 or 1 : Filesystem Access -->
+    <!--/root-->
+    <features>                                <!-- 0 or 1: Features which should be included/excluded from the application -->
+        <checkoff active="">                  <!-- 0 or 1: Whether From Checkoff is enabled. active is one of "true"/"false". If not present, defaults to false -->
+        </checkoff>
+        <!-- Reminders are not currently supported in CommCare's specification --> 
+        <!--reminders active="">               <!-- 0 or 1: Whether Referral Reminders are enabled. active is one of "true"/"false". If not present, defaults to false -->
+            <!--time/>                         <!-- 1: # of days delay before reminder pops up -->
+        <!--/reminders-->
+        <package active="">                   <!-- 0 or 1: Whether custom suite management app is enabled. active is one of "true"/"false". If not present, defaults to false -->
+            <location/>
+        </package>
+        <user active="">                      <!-- 0 or 1 : Whether users should be used in the binary. Defaults to true-->
+            <registration/>                   <!-- 0 or 1 : The XMLNS of an xform which will be used to collect user details. Must be installed by a suite -->
+            <logo/>                           <!-- 0 or 1 : A jr:// reference to an image which should be displayed on the login page -->
+        </user >
+    </features>
+    <suite>                                   <!-- 0 or More: Suites which should be installed and their version -->
+            <resource/>                       <!-- 1 or More: Location/authority of the resource for the suite definition -->
+    </suite>
+</profile>
+
+```
+
+
+### Properties Corpus
+
+CommCare has a number of settings which can be used to customize the user experience once the application is running. These are set by the properties in the profile file when they are available in a CommCare client. Properties which are not available in an environment will be ignored.
+
+A list of these properties is provided at:
+
+* [[CommCare 1.0.X|CommCareProperties]]
+* [[CommCare 1.1.X|CommCareProperties11]]
+
+### Example
+
+An Example Profile is provided from CommCare Pathfinder
+
+```xml
+
 <profile version="1" update="jr://resource/profile.xml" requiredMajor="1" requiredMinor="0">
     
     <property key="purge-freq" value="7" force="true"/>

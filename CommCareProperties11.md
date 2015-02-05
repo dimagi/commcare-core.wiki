@@ -109,14 +109,14 @@ These features will always be set to a specific value if the CommCare Sense Feat
 * Description: If automatic is enabled, forms will attempt to send on their own without intervention from the user. If manual is enabled, the user must manually decide when to attempt to send forms.
 * Default: `cc-su-man`
 * Sense-Value: `cc-su-auto`
-* Overriden-By: If `server-tether``` is set to {{{sync`, automatic cannot be used.
+* Overriden-By: If `server-tether` is set to `sync`, automatic cannot be used.
 
 ** Extra Key Action ** - What the 'Extra Key' (# on Nokia Phones) does when pressed in Chatterbox
 * Property: `extra_key_action`
 * Values: `cycle,audio`
 * Default: `cycle`
 * Sense-Value: `audio`
-* Description: `cycle``` cycles through available languages. {{{audio``` plays the question's audio if available. NOTE: If {{{audio` is selected, a question's audio will not be played by default when the question is displayed. 
+* Description: `cycle` cycles through available languages. `audio` plays the question's audio if available. NOTE: If `audio` is selected, a question's audio will not be played by default when the question is displayed. 
 
 
 ## Non-User

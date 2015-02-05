@@ -21,6 +21,26 @@ In addition, the form will include a payload inside of a case specifying that on
 ...
 <case xmlns="http:*commcarehq.org/case/transaction/v2" case_id="83789c75-9587-4df0-bf4a-8c81e6b64c0b" user_id="f8025f339922d82a9abb2a340b0a4ce3" date_modified="2013-03-07T15:00:37.026-05" xmlns:n0="http:*commcarehq.org/case/transaction/v2">
     <attachment>
+        <photo src="1362686433763.jpg" from="local"/>
+    </attachment>
+</case>
+...
+```
+
+The src for this attachment should correspond to the name of the included Multipart envelope submitted to the server, since the `from` attribute specifies a local file.
+
+The client will process the attached file and retain a local copy going forward. Additionally, the server should retain a copy of the submitted attachment and associate it with the case by the named ID.
+
+### Sync
+
+When clients restore data utilizing the [[Sync API|SyncAndRestoreAPI]], they will often be incapable of receiving a response which contains all of the attachments in one payload. As such, they should make the attachments available for retrieval asynchronously.
+
+The following is a sample response from the server from another client receiving the updated case from the earlier transaction
+
+```xml
+...
+<case xmlns="http:*commcarehq.org/case/transaction/v2" case_id="83789c75-9587-4df0-bf4a-8c81e6b64c0b" user_id="f8025f339922d82a9abb2a340b0a4ce3" date_modified="2013-03-07T15:00:37.026-05" xmlns:n0="http:*commcarehq.org/case/transaction/v2">
+    <attachment>
         <photo src="http://www.submittedserver.com/case/attachment/83789c75-9587-4df0-bf4a-8c81e6b64c0b/photo.jpg" from="remote" />
     </attachment>
 </case>
@@ -40,8 +60,9 @@ Not all devices are capable of receiving and utilizing attachments of the same r
 
 For practical consideration, the server need not honor these constraints precisely. For instance, the server could maintain a "small", "medium", and "full" size of submitted images which are scaled uniformly, and return the resource which most closely matches the constraints provided.
 
-|**Parameter**|**Values**|**Notes**|
-|max_size| The largest size (in bytes) for the attachment | |
-|max_image_width| The largest width in pixels for an an image attachment ||
-|max_image_height| The largest width in pixels for an an image attachment ||
+| Parameter | Values | Notes |
+| --------- | ------ | ----- |
+| max_size | The largest size (in bytes) for the attachment | |
+| max_image_width | The largest width in pixels for an an image attachment | |
+| max_image_height | The largest width in pixels for an an image attachment | |
 

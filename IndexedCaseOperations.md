@@ -12,6 +12,29 @@ This is a list of XPath and data structures which cover common operations for in
 
 ### Retrieving a parent case's ID
 
+```
+instance('casedb')/casedb/case[@case_id = /data/subcaseid]/index/myparent
+```
+
+
+### Referencing a parent case's data
+
+```
+instance('casedb')/casedb/case
+[@case_id = instance('casedb')/casedb/case[@case_id = /data/subcaseid]/index/myparent]
+/parentproperty
+```
+
+## Given a parent case's ID
+
+### Count number of Children
+
+```
+count(instance('casedb')/casedb/case[index/myparent = /data/parentcaseid])
+```
+
+### Create a select question to choose a child case
+
 ```xml
 
 <select1 ref="/data/child_chosen">
@@ -36,11 +59,11 @@ One of the most common patterns for using case indices is establishing link betw
 
 In some programs, there is a large base of cases which won't all be assigned to individual users in the steady state, but individual cases may need to be assigned temporarily to a user, or multiple users. One example of this is a clinic with a large number of patients which needs to assign a case to a mobile user temporarily to follow up on care.
 
-In this relationship the subcase is a unique case which gets created and has its `owner_id``` set to the user who will receive the case, that case has an {{{index` which is set to the case that is to be assigned. When the user syncs, they receive the subcase, and then parent case (and anything which it indexes) as if it was assigned to them.
+In this relationship the subcase is a unique case which gets created and has its `owner_id` set to the user who will receive the case, that case has an `index` which is set to the case that is to be assigned. When the user syncs, they receive the subcase, and then parent case (and anything which it indexes) as if it was assigned to them.
 
 For example: If a clinic wants to assign a case representing a newborn to a mobile worker **A**, and they sync, their phone will receive:
 
-{{{
+```
  referral_case   -(indexes)>  newborn_case   -(indexes)>  mother_case
  (owned by A)               (not owned by A)           (not owned by A)
 ```
