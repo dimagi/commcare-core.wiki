@@ -94,8 +94,8 @@ Or
 <!-- Per-Product Ledger Transfer -->
 
  <transfer xmlns="http://commtrack.org/section_report" src="" dest="" type="" date="">
-                                                    <!-- src - At Most One (Exactly One if dest is not defined): the GUID of the the entity whose ledger model should have its its entry values on the specified section subtracted by the described quantities  -->         
-                                                    <!-- dest- At Most One (Exactly One if src is not defined): the GUID of the the entity whose ledger model should have its its entry values on the specified section subtracted by the described quantities -->
+                                                    <!-- src - At Most One (Exactly One if dest is not defined): the GUID of the the entity whose ledger model should have its its entry values on the specified section subtracted by the described quantities. Can be omitted if dest is defined, but must contain a value if the attribute is present  -->         
+                                                    <!-- dest- At Most One (Exactly One if src is not defined): the GUID of the the entity whose ledger model should have its its entry values on the specified section subtracted by the described quantities. Can be omitted if src is defined, but must contain a value if the attribute is present-->
                                                     <!-- date - Exactly One: The date and time when this transfer occurred-->
                                                     <!-- type- At Most One: An arbitrary string which describes what action is being represented by this transfer (like "loss", "receipt", etc). Can be used to provide the id of a structured action in a fixture. -->
     <entry id="">
