@@ -271,7 +271,7 @@ Nested details: Details may contain either a list of fields or a list of child d
 #### Menu
 ```xml
 
-<menu id="" root="">                       <!----------- id is a unique ID for this menu. if set to "root", the menu will attempt to be present at the root level. -->
+<menu id="" root="" relevant="">           <!----------- id is a unique ID for this menu. if set to "root", the menu will attempt to be present at the root level. Relevant is an xpath expression which evaluates whether the menu item should be displayed. It should be based on the session. -->
     <text/>                                <!----------- 1. A well structured text for this menu. -->
     <command id="" relevant=""/>           <!----------- 0 or more. A list of commands which should be displayed on this menu. The commands will be presented in the order that they are defined here. Relevant is an xpath expression which evaluates whether the menu item should be displayed. It should be based on the session. -->
 </menu>
