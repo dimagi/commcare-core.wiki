@@ -26,7 +26,7 @@ Suites (being resources) are parsed and persisted in a processed form on a devic
 Suites contain definitions for the following high level data types:
 * [Resources](#resource) 
 * [Entries](#entry)
-* [Views](#view)
+* [Displays](#display)
 * [Details](#detail)
 * [Menus](#menu)
 * [Fixtures](#fixture)
@@ -84,7 +84,7 @@ Since all of these elements need to be supported, there is a fairly rich text de
 <media/>                       <!----------- 0 or More -->
 <entry/>                       <!----------- 0 or More -->
 <detail/>                      <!----------- 0 or More -->
-<view/>                        <!----------- 0 or More -->
+<display/>                     <!----------- 0 or More -->
 <menu/>                        <!----------- 0 or More -->
 <fixture/>                     <!----------- 0 or More -->
 
