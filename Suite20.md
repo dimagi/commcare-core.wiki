@@ -29,7 +29,7 @@ Suites contain definitions for the following high level data types:
 * [Displays](#display)
 * [Details](#detail)
 * [Menus](#menu)
-* [Fixtures](#fixture)
+* [Fixtures](#fixtures)
 
 
 #### The Session
