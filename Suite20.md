@@ -24,12 +24,12 @@ A suite defines a set of resources and application behavior which is dependent o
 Suites (being resources) are parsed and persisted in a processed form on a device, a uniquely identified suite absolutely defines an abstract datatype rather than a particular file, although a suite should generally be uniquely and fully described by an XML definition. 
 
 Suites contain definitions for the following high level data types:
-* Resources 
-* Entries
-* Views
-* Details
+* [Resources](#resource) 
+* [Entries](#entry)
+* [Views](#view)
+* [Details](#detail)
 * [Menus](#menu)
-* Fixtures
+* [Fixtures](#fixture)
 
 
 #### The Session
