@@ -28,7 +28,7 @@ Suites contain definitions for the following high level data types:
 * Entries
 * Views
 * Details
-* Menus
+* [Menus](#menu)
 * Fixtures
 
 
