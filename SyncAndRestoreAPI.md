@@ -59,49 +59,49 @@ Both the server and remote devices should have a consistent set of cases which a
 
 The first time that a device requests a sync from the server, the server identifies the full set of data to be transmitted to the phone using the following process. After any manipulations of case data, clients should ensure that the scope of data seen by the user is consistent with the outcome of this process.
 
-The set of all owned cases for a user **c_u_o** is defined, this includes all cases whose owner is the user's ID, or any cases which are owned by groups that the user is a member of. Then all of the indexed cases identified by the indices of cases in **c_u_o** are recursively added to the set (regardless of owner) to identify the full universe of cases which are in the user's scope **c_u**. 
+The set of all owned cases for a user **c<sub>u<sub>o</sub></sub>** is defined, this includes all cases whose owner is the user's ID, or any cases which are owned by groups that the user is a member of. Then all of the indexed cases identified by the indices of cases in **c<sub>u<sub>o</sub></sub>** are recursively added to the set (regardless of owner) to identify the full universe of cases which are in the user's scope **c<sub>u</sub>**. 
 
 This forms a set of directed graphs with two kinds of special nodes. **Root** nodes, which are defined as nodes which themselves maintain no outgoing indices, and **Leaf** nodes, which are nodes which have no incoming indices. The algorithm itself assumes that the generated graph(s) will be acyclical.
 
-Once **c_u** is established, it is pared down to contain only **live** cases. **live** cases are determined from the following process. Note that a case can only bear one mark at a time and the result of a pass should only be able to set the mark to one value.
+Once **c<sub>u</sub>** is established, it is pared down to contain only **live** cases. **live** cases are determined from the following process. Note that a case can only bear one mark at a time and the result of a pass should only be able to set the mark to one value.
 
 1. Traverse all cases. if it is closed it should be marked **dead**, otherwise if a case has an *extension* index it should be marked **abandoned**, if neither condition applies, it should be marked as **live**
 1. Traverse all cases starting at the leaves, moving breadth first. Any case which is **live** should mark any nodes that it indexes as **live**
 1. Traverse all cases in reverse starting at the roots, depth first. Any case which is **live** and is the target of an index of type **extension** should mark the indexing case as **live** if its current mark is **abandoned**.
 
-The set **c_u** is transformed by identifying and removing all cases which are not **live** into **c_u_l**. 
+The set **c<sub>u</sub>** is transformed by identifying and removing all cases which are not **live** into **c<sub>u<sub>l</sub></sub>**. 
 
-The initial sync to the device consists of the `<registration/>` for the user who is requesting the data restore, `<case/>` transactions for all cases in **c_u_l**, the `<fixture/>` for the groups the user is in if relevant, and a `<sync/>` payload as defined below, containing **u_t_0**, the starting sync token.
+The initial sync to the device consists of the `<registration/>` for the user who is requesting the data restore, `<case/>` transactions for all cases in **c<sub>u<sub>l</sub></sub>**, the `<fixture/>` for the groups the user is in if relevant, and a `<sync/>` payload as defined below, containing **u<sub>t<sub>0</sub></sub>**, the starting sync token.
 
 If the phone will continue synchronizing with the server, each form that it sends will include the HTTP header
 
 | Header | Values |
 | ------ | ------ |
-| X-CommCareHQ-LastSyncToken | **u_t_N** - the last sync token received when this form was completed. |
+| X-CommCareHQ-LastSyncToken | **u<sub>t<sub>N</sub></sub>** - the last sync token received when this form was completed. |
 
-When the next synchronization action occurs, the user will submit **u_t_N** (the last sync token received from a successful sync). This signals that the server should only send down transactions **c_l_N+1** defined by
+When the next synchronization action occurs, the user will submit **u<sub>t<sub>N</sub></sub>** (the last sync token received from a successful sync). This signals that the server should only send down transactions **c<sub>l<sub>N+1</sub></sub>** defined by
 
 [
 
-**c_l_N** (The set of cases that the user should have after the last sync, N)
+**c<sub>l<sub>N</sub></sub>** (The set of cases that the user should have after the last sync, N)
 
 +
 
-**c_l_d_N** (The set of cases that were changed only by the user in transactions tagged by **u_t_N**)
+**c<sub>l<sub>d_N</sub></sub>** (The set of cases that were changed only by the user in transactions tagged by **u<sub>t<sub>N</sub></sub>**)
 
 ]
 
 +
 
-**c_l_N+1** (The set of cases which were modified by the server and need to be updated on the phone)
+**c<sub>l<sub>N+1</sub></sub>** (The set of cases which were modified by the server and need to be updated on the phone)
 
 ->
 
-**c_u_l** (The current set of cases consider to be authoritative)
+**c<sub>u<sub>l</sub></sub>** (The current set of cases consider to be authoritative)
 
 As well as any modifications to the user registration, or the group fixtures. 
 
-If the phone fails to process a sync action (WLOG referred to as **u_t_N+1**), often due to a failed download of the restore payload, when it attempts to sync in the future, it will include the last successful token (**u_t_N**), and will continue to use that token in submissions up until another sync action. A CommCare server must be prepared to generate a new payload (**c_l_N+1_2**) and a new token (**u_t_N+1_2**) for a previously existing token (**u_t_N**) until it identifies a submission or sync action with the new token submitted. If the existing token (**u_t_N**) is submitted again, it can be presumed that any new token (**u_t_N+1_n**) can be discarded, along with any state associated with it.
+If the phone fails to process a sync action (WLOG referred to as **u<sub>t<sub>N+1</sub></sub>**), often due to a failed download of the restore payload, when it attempts to sync in the future, it will include the last successful token (**u<sub>t<sub>N</sub></sub>**), and will continue to use that token in submissions up until another sync action. A CommCare server must be prepared to generate a new payload (**c<sub>l<sub>N+1_2</sub></sub>**) and a new token (**u<sub>t<sub>N+1_2</sub></sub>**) for a previously existing token (**u<sub>t<sub>N</sub></sub>**) until it identifies a submission or sync action with the new token submitted. If the existing token (**u<sub>t<sub>N</sub></sub>**) is submitted again, it can be presumed that any new token (**u<sub>t<sub>N+1_n</sub></sub>**) can be discarded, along with any state associated with it.
 
 #### Sync Payload
 The payload to be returned by the server to tag the current sync with a sync token should be the following, occurring at the top of the envelope before any case, fixture, or user registration transactions.
@@ -115,14 +115,14 @@ The payload to be returned by the server to tag the current sync with a sync tok
 Special care should be taken when processing case attachments [[as outlined on the appropriate API page|CaseAttachmentAPI]]
 
 #### (optional) Hash State Confirmation
-A device can additionally request a confirmation from a server about the what the current set **c_u_l** should be when it is requesting a sync. It does so by producing a digest of the current live cases on the phone and submitting it to be verified on the server.
+A device can additionally request a confirmation from a server about the what the current set **c<sub>u<sub>l</sub></sub>** should be when it is requesting a sync. It does so by producing a digest of the current live cases on the phone and submitting it to be verified on the server.
 
-The digest is computed by first establishing a consistent set **c_u_l** on the device by purging any cases from the phone which are not live. 
+The digest is computed by first establishing a consistent set **c<sub>u<sub>l</sub></sub>** on the device by purging any cases from the phone which are not live. 
 
 The set of cases on the device should now consist of the join of the two sets
 
-**c_l_N** (Case set after the last sync)
-**c_l_d_N** (Case transactions from the device since the last sync)
+**c<sub>l<sub>N</sub></sub>** (Case set after the last sync)
+**c<sub>l<sub>d_N</sub></sub>** (Case transactions from the device since the last sync)
 
 The devices will then iterate through the cases to generate the digest 
 
@@ -132,7 +132,7 @@ for all case c:
    digest = digest ⊕MD5(c.caseid)
 ```
 
-The server can then recreate the set (**c_l_N**, **c_l_d_N**) and the associated digest and verify that the state is the same before producing and sending the next set of transactions and state tokens. 
+The server can then recreate the set (**c<sub>l<sub>N</sub></sub>**, **c<sub>l<sub>d_N</sub></sub>**) and the associated digest and verify that the state is the same before producing and sending the next set of transactions and state tokens. 
 
 The digest should be submitted with the "CommCare State Hash" prefix: 
 
@@ -148,8 +148,8 @@ Compatible servers should provide a URL which can be be queried with a GET reque
 
 | Parameter | Values | Optional? |
 | --------- | ------ | --------- |
-| since | **u_t_N** - the last sync token received | Yes - Defaults to sync from scratch |
-| state | **s_t_N** - the state token for the phone's current state | Yes - Defaults to not checking the state |
+| since | **u<sub>t<sub>N</sub></sub>** - the last sync token received | Yes - Defaults to sync from scratch |
+| state | **s<sub>t<sub>N</sub></sub>** - the state token for the phone's current state | Yes - Defaults to not checking the state |
 | version | Case XML Spec version (**1.0**, **2.0**, etc) | Yes - Defaults to **1.0** |
 
 The server should respond with an XML payload as specified in the [[OpenRosaRequest API|https://bitbucket.org/javarosa/javarosa/wiki/OpenRosaRequest]] with the appropriate transactions for the sync action. 
