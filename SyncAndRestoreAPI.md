@@ -66,7 +66,7 @@ This forms a set of directed graphs with two kinds of special nodes. **Root** no
 Once **c_u** is established, it is pared down to contain only **live** cases. **live** cases are determined from the following process. Note that a case can only bear one mark at a time and the result of a pass should only be able to set the mark to one value.
 
 1. Traverse all cases. if it is closed it should be marked **dead**, otherwise if a case has an *extension* index it should be marked **abandoned**, if neither condition applies, it should be marked as **live**
-1. Traverse all cases starting at the leaves, moving breadth first. Any case which is **live** should mark and nodes that it indexes as **live**
+1. Traverse all cases starting at the leaves, moving breadth first. Any case which is **live** should mark any nodes that it indexes as **live**
 1. Traverse all cases in reverse starting at the roots, depth first. Any case which is **live** and is the target of an index of type **extension** should mark the indexing case as **live** if its current mark is **abandoned**.
 
 The set **c_u** is transformed by identifying and removing all cases which are not **live** into **c_u_l**. 
