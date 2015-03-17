@@ -45,13 +45,13 @@ Case indices are the second component of identifying a user's scope. A case inde
 
 If, conversely, a case has an *extension* index to another case, this signifies that the extension case **E** is only meaningful in the context of the host case **H**, and that the absence of the host case should also result in the absence of the extension case. If case **H** is not relevant in the user's scope, **E** will be removed.
 
-Although a case can have multiple named indices to another case, it can only have one relationship with that case in order for a reasonably deterministic sync to take place. The *child* index relationship takes precedence to the *extension* relationship, so if case **C_1** has a *child* index to case **C_2** [**I_C_12**] and has an *extension* index to that case [**I_E_12**] the retention table for those cases is
+Although a case can have multiple named indices to another case, it can only have one relationship with that case in order for a reasonably deterministic sync to take place. The *child* index relationship takes precedence to the *extension* relationship, so if case **C<sub>1</sub>** has a *child* index to case **C<sub>2</sub>** [**I<sub>C<sub>12</sub></sub>**] and has an *extension* index to that case [**I<sub>E<sub>12</sub></sub>**] the retention table for those cases is
 
 | | | |
 | --- | --- | --- |
-|           | C_1 Alive                    | C_1 Dead |
-| C_2 Alive | retained(C_1, C_2)           | retained(C_1, C_2) |
-| C_2 Dead  | retained(C_1) released(C_2)  | released (C_1, C_2) |
+|           | C<sub>1</sub> Alive                    | C<sub>1</sub> Dead |
+| C<sub>2</sub> Alive | retained(C<sub>1</sub>, C<sub>2</sub>)           | retained(C<sub>1</sub>, C<sub>2</sub>) |
+| C<sub>2</sub> Dead  | retained(C<sub>1</sub>) released(C<sub>2</sub>)  | released (C<sub>1</sub>, C<sub>2</sub>) |
 
 ### Sync Contract
 
