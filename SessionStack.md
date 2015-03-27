@@ -2,7 +2,7 @@
 
 CommCare applications are structured around a user beginning at some home state and eventually filling out an XForm. The configuration files define the choices that a user can make in between these points, in the form of static menus the user can choose (commands) from and dynamic lists of other entities (datum).
 
-CommCare keeps track of a users progress through the application in the form of a Session object. The Session maintains a list of the user's choices, and can be used to determine what the next interactive component should be. Navigating through the application it should be possible to largely define the user's state as a result of this session. 
+CommCare keeps track of a user's progress through the application in the form of a Session object. The Session maintains a list of the user's choices, and can be used to determine what the next interactive component should be. Navigating through the application it should be possible to largely define the user's state as a result of this session. 
 
 A Session's lifecycle persists until either the user completes a form, and it is processed and saved, or until the user abandons it manually, at which point they will return to the home state and can begin a new session.
 
