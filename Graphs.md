@@ -1,3 +1,5 @@
+# Graphs
+
 In a [[suite|Suite20]], an individual detail field may be in the form of a graph.
 
 ## Overarching Placement
@@ -29,3 +31,9 @@ Note that the template's "form" attribute must be set to "graph," and the graph 
     </field>
   </detail>
 ```
+
+## Graph
+
+A graph should contain a <series> element for every series to be drawn.
+It may contain a configuration element to define the graph's look and feel.
+It may contain any number of annotations, which are strings to be drawn at specific points on the graph.
