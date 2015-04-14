@@ -39,3 +39,34 @@ A graph should contain a <series> element for every series to be drawn.
 It may contain a configuration element to define the graph's look and feel.
 
 It may contain any number of annotations, which are strings to be drawn at specific points on the graph.
+
+```xml
+          <graph>
+			  <series type="line">
+			      <!-- May contain 0..* series. See below. -->
+			  </series>
+			  <configuration>
+			      <!-- May contain a single configuration. See below. -->
+			  </configuration>
+			  <annotation>
+			      <!-- May contain 0..* annotations. See below. -->
+			  </annotation>
+		  </graph>
+```
+
+A series is primarily defined by a nodeset, x function, and y function. The x and y functions will be applied against each node in the nodeset to generate points on the graph. Nodesets are likely either case data or fixture data.
+
+Any series contained in a bubble graph must also have a radius function, which will determine the size of each bubble.
+
+A series may contain a `<configuration>` block to customize its look and feel.
+
+```xml
+			  <series nodeset="instance('casedb')/casedb/case[index/parent=current()/@case_id]">
+			      <configuration>
+			          <!-- see below -->
+			      </configuration>
+			      <x function="hours" />
+			      <y function="contraction_frequency" />
+			      <radius function="contraction_length" />
+			  </series>
+```
