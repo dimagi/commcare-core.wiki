@@ -233,7 +233,7 @@ A **Display** element is essentially a holder for both a text element and a medi
     </variables>
     <action/>                                                <!----------- At Most One. (see spec below) An action defines a full stack operation that can be completed from inside of the detail screen. This can be used to perform tasks like registration in the same workflow as select. -->
     <field sort="" relevant="">                              <!----------- 1 or More. sort is one of (default) and specifies the default sort order and is obsolete, the sort element should be used instead. relevant (introduced in 2.14) is an optional xpath calculation. If provided, this field will be ignored whenever it evaluates to false.-->
-        <header form="" width=""><text/></header>            <!----------- Exactly One. The header to be used to describe the field. Form is an optional hint which is one of (image, audio) which provides a hint for whether rich media should be displayed based on <text> returning a URI. Width is an optional hint for how much of the screen should be consumed by this field in percent with or without a % sign.-->
+        <header form="" width=""><text/></header>            <!----------- Exactly One. The header to be used to describe the field. Form is an optional hint which provides a hint for whether rich media should be displayed based on <text> returning a URI. Width is an optional hint for how much of the screen should be consumed by this field in percent with or without a % sign.-->
         <template form=""  width=""><text/></template>       <!----------- Same as above -->
         <sort order="" direction="" type=""><text/></sort>   <!----------- Since 2.2 - Specify the sort parameters for the field. The text will be used to sort relative to other entries (useful for integers/dates whose pretty-print does not sort alphanumerically), if it is not present, the template form is used. 
                                                                            @order is an optional integer which specifies the priority of the sort. "1" will be used to sort by default. 
@@ -244,7 +244,8 @@ A **Display** element is essentially a holder for both a text element and a medi
 
 ```
 
-Nested details: Details may contain either a list of fields or a list of child details (not both fields and child details). The example above shows a detail containing a list of fields. The example below shows a detail containing child details. Child details each follow the same format as above, except that they do not require an id and they may not contain child details themselves, only fields.
+**Form:** The form for a header or template may be either `image` or `audio`. Templates may also have the form `graph`, which them requires specifying a [[graph configuration|graphs]].
+**Nested details:** Details may contain either a list of fields or a list of child details (not both fields and child details). The example above shows a detail containing a list of fields. The example below shows a detail containing child details. Child details each follow the same format as above, except that they do not require an id and they may not contain child details themselves, only fields.
 
 ```xml
 
