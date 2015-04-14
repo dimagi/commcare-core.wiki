@@ -8,7 +8,7 @@ Note that the template's "form" attribute must be set to "graph," and the graph 
 * "xy" may be configured to display as a line or scatter chart
 * "time" for xy charts where the x axis uses date or datetime values
 * "bubble" for [bubble charts](http://en.wikipedia.org/wiki/Bubble_chart)
-`  <detail id="m0_case_long">
+```  <detail id="m0_case_long">
     <title>
       <text>
         <locale id="case_lists.m0.title"/>
@@ -26,4 +26,4 @@ Note that the template's "form" attribute must be set to "graph," and the graph 
 		  </graph>
 	  </template>
     </field>
-  </detail>`
+  </detail>```
