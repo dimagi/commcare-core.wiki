@@ -101,7 +101,37 @@ Supported properties:
 ```
 
 ### Configuration (graph)
-TODO
+
+Graph configuration elements have the same format as series configuration elements, just with different available properties. The properties beginning with "secondary-y" refer to a second y axis, which may have its own min, max, and labels, and which will be drawn on the right side of the graph.
+
+Supported properties:
+* Axis min and max
+   * x-min (Note that for xy or bubble graphs, this should be a number, while for time graphs, it should be a string like "2014-12-31" or "2014-12-31 14:15:16")
+x-max (same formatting as x-max)
+y-min
+y-max
+secondary-y-min
+secondary-y-max
+Axis titles
+x-title
+y-title
+secondary-y-title
+Axis labels: default is to let the graphing code invent reasonable labels based on the min and max.
+x-labels
+y-labels
+secondary-y-labels
+Each of these accepts three types of values: a single number, a JSON array, or a JSON object:
+<text id="y-labels"><value>3</value></text>
+This will draw approximately 3 evenly-spaced labels on the axis.
+<text id="y-labels"><value>[1, 3, 5]</value></text>
+This will draw the labels "1", "3", and "5" at those points on the y axis.
+<text id="y-labels"><value>{ "0": "freezing", "100": "boiling" }</value></text>
+This will draw the text "freezing" and "boiling" at the 0 and 100 mark on the y axis, respectively.
+x-labels-time-format: Format for displaying time-based labels. This must be a string recognizable to SimpleDateFormat. Defaults to "yyyy-MM-dd." Relevant only for time graphs, and only if x-labels is a single number (or x-labels is unspecified).
+show-grid: defaults to true
+show-axes: defaults to true
+zoom: defaults to false. If true, this allows user to pinch zoom and drag to pan. It also enables buttons to zoom in and out. If false, there's no zooming or panning ability.
+var-*: You can define suite variables, as described in the CommCare 2.0 suite definition. A key like "var-foo" will define the variable $foo, which will then be available within the graph. Note that configuration elements are evaluated in order, so if you wish to use a variable in other configuration elements, they need to be defined after the variable.
 
 ### Annotations
 
