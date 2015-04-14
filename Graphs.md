@@ -74,3 +74,29 @@ A series may contain a `<configuration>` block to customize its look and feel.
 ```
 
 #### Configuration (series)
+TODO
+
+### Configuration (graph)
+TODO
+
+### Annotations
+
+Annotations are text snippets that are drawn at user-specified points on the graph. An annotation requires an x coordinate, y coordinate, and value. These use the same `<text>` element as elsewhere in [[suite.xml|Suite20]], so they support localized text, XPath expressions, etc.
+
+```xml
+<annotation>
+  <x>
+    <text>
+      <value>5</value>
+    </text>
+  </x>
+  <y>
+    <text>
+      <value>7</value>
+    </text>
+  </y>
+  <text>
+    <value>Alert</value>
+  </text>
+</annotation>
+```
