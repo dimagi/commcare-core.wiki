@@ -24,7 +24,7 @@ Note that the template's "form" attribute must be set to "graph," and the graph 
       </text>
     </header>
     <template form="graph">
-      <graph type="line">
+      <graph type="xy">
         <!-- see below -->
       </graph>
     </template>
