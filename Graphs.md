@@ -78,6 +78,7 @@ A series may contain a `<configuration>` block to customize its look and feel.
 The configuration block consists of a set of properties. Each is a text element, as used elsewhere in the [[suite|Suite20]], so it can be localized text, an XPath expression, etc. An id identifies each property.
 
 Supported properties:
+* bar-sort: Bar graphs only. One of "ascending", "descending". If set, sort bars in this fashion.
 * fill-above: If set, area above this line will be filled with the given color, which is expected to be a #aarrggbb or #rrggbb string.
 * fill-below: As above, but below the line. (On the alert/action graph at the top of the page, this is how the red and yellow areas are created.)
 * line-color: Color of line. Defaults to black. Note that setting this to #00xxxxxx will make the line disappear altogether.
