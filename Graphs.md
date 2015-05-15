@@ -10,6 +10,7 @@ Note that the template's "form" attribute must be set to "graph," and the graph 
 * "xy" may be configured to display as a line or scatter chart
 * "time" for xy charts where the x axis uses date or datetime values
 * "bubble" for [bubble charts](http://en.wikipedia.org/wiki/Bubble_chart)
+* "bar" for bar charts. Bar charts expect the x function to return a string, which will be used to label the bar. While bar charts support multiple series, each series should use the same nodeset and x function.
 ```xml
 <detail id="m0_case_long">
   <title>
@@ -78,7 +79,7 @@ A series may contain a `<configuration>` block to customize its look and feel.
 The configuration block consists of a set of properties. Each is a text element, as used elsewhere in the [[suite|Suite20]], so it can be localized text, an XPath expression, etc. An id identifies each property.
 
 Supported properties:
-* bar-sort: Bar graphs only. One of "ascending", "descending". If set, sort bars in this fashion.
+* bar-sort: Bar graphs only. One of "ascending", "descending". If set, sort bars in this fashion. Note that this should only be used with single-series graphs.
 * fill-above: If set, area above this line will be filled with the given color, which is expected to be a #aarrggbb or #rrggbb string.
 * fill-below: As above, but below the line. (On the alert/action graph at the top of the page, this is how the red and yellow areas are created.)
 * line-color: Color of line. Defaults to black. Note that setting this to #00xxxxxx will make the line disappear altogether.
