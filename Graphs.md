@@ -83,6 +83,7 @@ Supported properties:
 * fill-above: If set, area above this line will be filled with the given color, which is expected to be a #aarrggbb or #rrggbb string.
 * fill-below: As above, but below the line. (On the alert/action graph at the top of the page, this is how the red and yellow areas are created.)
 * line-color: Color of line. Defaults to black. Note that setting this to #00xxxxxx will make the line disappear altogether.
+* name: If using a legend, how to refer to this series.
 * point-style: What shape to make the series' points. One of "none", "circle", "x", "diamond", "triangle". Defaults to "circle." (Compare the two lines on the alert/action graph at the top of the page.)
 * max-radius: Bubble graphs only. Base the bubble size on this value, rather than on the data in the series. Useful when looking at multiple series or graphs and wanting them all to be on the same scale.
 * secondary-y: XY graphs only. If true, plot this data on a secondary y axis, which may have its own min, max, and labels, and will be drawn on the right side of the graph.
@@ -130,8 +131,9 @@ Supported properties:
       * <text id="y-labels"><value>{ "0": "freezing", "100": "boiling" }</value></text>
          * This will draw the text "freezing" and "boiling" at the 0 and 100 mark on the y axis, respectively.
    * x-labels-time-format: Format for displaying time-based labels. This must be a string recognizable to SimpleDateFormat. Defaults to "yyyy-MM-dd." Relevant only for time graphs, and only if x-labels is a single number (or x-labels is unspecified).
-* show-grid: defaults to true
 * show-axes: defaults to true
+* show-grid: defaults to true
+* show-legend: defaults to false
 * zoom: defaults to false. If true, this allows user to pinch zoom and drag to pan. It also enables buttons to zoom in and out. If false, there's no zooming or panning ability.
 * var-foo: You can define suite variables, as described in the [[suite definition|Suite20]]. A key like "var-foo" will define the variable $foo, which will then be available within the graph. Note that variables may *not* depend on each other, but standard configuration elements may depend on variables.
 
