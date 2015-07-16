@@ -14,7 +14,7 @@ Inside of their model, there can be multiple ledgers, each with a unique ID, so 
 
 ## Ledger XML Transactions
 
-Modifications to the ledger database occur when a valid ledger xml transaction is found while processing a form. All transactions in CommCare are processed in document order, so a transaction which occurs above another will be processed before the latter. All ledger transactions are defined in the '''http://commtrack.org/stock_report''' namespace. Currently two transactions are available, `<balance>` and `<transfer>`.
+Modifications to the ledger database occur when a valid ledger xml transaction is found while processing a form. All transactions in CommCare are processed in document order, so a transaction which occurs above another will be processed before the latter. All ledger transactions are defined in the `http://commcarehq.org/ledger/v1` namespace. Currently two transactions are available, `<balance>` and `<transfer>`.
 
 There are two ways to identify which section a transaction should be applied to. If the section-id is declared in the top-level of a transaction, all of the actions should apply to that ledger-id for any models that are referenced. If there is no section-id at the top level transaction, each modification should supply a section-id. 
 
@@ -31,7 +31,7 @@ The `<balance>` element schema is defined as either
 
 <!-- Individual Ledger Balance -->
 
- <balance xmlns="http://commtrack.org/stock_report" entity-id="" date="" section-id="">
+ <balance xmlns="http://commcarehq.org/ledger/v1" entity-id="" date="" section-id="">
                                                     <!-- entity-id - Exactly One: the GUID of the the entity associated with this ledger (only case id's for now) -->         
                                                     <!-- date - Exactly One: The date and time when this balance report occurred-->
                                                     <!-- section-id- Exactly One: The id of the section being modified for this entity. If not present, all entries must define their own section ID. If present, no entry can provide a section-id -->
@@ -48,7 +48,7 @@ or
 
 <!-- Per-Entry Ledger Balance -->
 
- <balance xmlns="http://commtrack.org/stock_report" entity-id="" date="">
+ <balance xmlns="http://commcarehq.org/ledger/v1" entity-id="" date="">
                                                     <!-- entity-id - Exactly One: the GUID of the the entity associated with this ledger (only case id's for now) -->         
                                                     <!-- date - Exactly One: The date and time when this balance report occurred-->
     <entry id="">
@@ -65,7 +65,7 @@ or
 
 The `<transfer>` element describes a delta of entry quantities between one or more ledgers. Upon processing, the entry values included will be removed from the source (if defined) and appended to the destination (if defined).
 
-Transfers do not have to define both a source and a destination. This provides a mechanism to add or remove entries in discrete quantities, which can be tagged with the '''type''' attribute to provide robust reporting. 
+Transfers do not have to define both a source and a destination. This provides a mechanism to add or remove entries in discrete quantities, which can be tagged with the `type` attribute to provide robust reporting. 
 
 The `<transfer>` element schema is defined as either
 
@@ -73,7 +73,7 @@ The `<transfer>` element schema is defined as either
 
 <!-- Individual Ledger Transfer -->
 
- <transfer xmlns="http://commtrack.org/stock_report" src="" dest="" type="" date="" section-id="">
+ <transfer xmlns="http://commcarehq.org/ledger/v1" src="" dest="" type="" date="" section-id="">
                                                     <!-- src - At Most One (Exactly One if dest is not defined): the GUID of the the entity whose ledger model should have its entry values on the specified section subtracted by the described quantities  -->         
                                                     <!-- dest- At Most One (Exactly One if src is not defined): the GUID of the the entity whose ledger model should have its entry values on the specified section subtracted by the described quantities -->
                                                     <!-- date - Exactly One: The date and time when this transfer occurred-->
