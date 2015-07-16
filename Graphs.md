@@ -136,6 +136,8 @@ Supported properties:
 * show-legend: defaults to false
 * zoom: defaults to false. If true, this allows user to pinch zoom and drag to pan. It also enables buttons to zoom in and out. If false, there's no zooming or panning ability.
 * var-foo: You can define suite variables, as described in the [[suite definition|Suite20]]. A key like "var-foo" will define the variable $foo, which will then be available within the graph. Note that variables may *not* depend on each other, but standard configuration elements may depend on variables.
+* Bar graph configuration
+   * bar-orientation: "horizontal" or "vertical", defaults to "horizontal"
 
 ### Annotations
 
