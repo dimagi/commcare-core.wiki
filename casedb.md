@@ -20,7 +20,7 @@ All CaseDB instances share the same structure, regardless of any URI filtering u
         <index>
             <* case_type="" relationship="" />  <!-- An index to another case of the given type -->
                                                 <!-- @case_type: Exactly one - the type of the indexed case -->
-                                                <!-- @relationship: Exactly one - the relationship of this case to the indexed case. See the casexml spec for details> 
+                                                <!-- @relationship: Exactly one - the relationship of this case to the indexed case. See the casexml spec for details --> 
         </index>
         <attachment>
             <*/>  <!-- A named element which provides a reference to an attachment in the local environment. This attachment may or may not be currently available (if it is being processed asynchronously, for instance, but should have a valid JR reference URI either way whose existence can be checked.-->
