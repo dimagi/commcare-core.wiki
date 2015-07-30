@@ -269,6 +269,36 @@ A **Display** element is essentially a holder for both a text element and a medi
 </detail>
 
 ```
+#### Detail - Grid View
+
+**CommCareODK Only**: An alternate Detail format is available in Case Lists that describes how to display an entity in a grid rather than in the standard row format. This spec shares much with the Detail spec described above. If any of the <grid> blocks are present in the <detail> block, CommCareODK will attempt to render the detail as a grid.
+
+```xml
+	 <detail>      						<!-- As above -->
+	     <field>
+	       <style 						
+			   horz-align='' 			<!-- @horz-align: one of left, center, or right determining where content is placed horizontally in its grid -->
+			   vert-align='' 			<!-- @vert-align: one of top, center, bottom determining where content is placed vertically in its grid -->
+			   font-size=''> 			<!-- @font-size: one of small, medium, large, xlarge determining the size of the text -->
+	       	<grid 						<!-- Describes the grid blocks this entity should take up. There are 6 rows and 12 columns by default.	-->
+				grid-height="2" 		<!-- @grid-height: how many rows vertically this grid entry should take up -->
+				grid-width="4" 			<!-- @grid-width: how many columns horizontally this grid entry should take up -->
+				grid-x="0" 				<!-- @grid-x: as described above, the zero indexed starting X location of the grid entry -->
+				grid-y="0"/> 			<!-- @grid-y: as described above, the zero indexed starting Y location of the grid entry -->
+	        </style>
+	       <header>              		<!-- As above -->
+	         <text>
+	           <locale id="m1.case_short.case_name_1.header"/>
+	         </text>
+	       </header>
+	       <template>  					<!-- As above -->
+	         <text>
+	           <xpath function="case_name"/>
+	         </text>
+	       </template>
+	     </field>
+	 </detail>
+```
 
 #### Menu
 ```xml
