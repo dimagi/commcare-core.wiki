@@ -224,7 +224,8 @@ A **Display** element is essentially a holder for both a text element and a medi
 
 ```xml
 
-<detail id="" nodeset="">                                    <!----------- nodeset is an optional XPath expression. If provided, it will be applied to the entry element, and then all fields in this detail will be evaluated in that context, rather than in the context of the entry element alone. -->
+<detail id="" 
+        nodeset="">                                    <!----------- Optional: XPath expression. If provided, it will be applied to the entry element, and then all fields in this detail will be evaluated in that context, rather than in the context of the entry element alone. -->
     <title form="">                                          <!----------- Exactly One. Form is optional and is only relevant if this detail has child details. In that case, form may be "image" or omitted. -->
         <text/>                                              <!----------- Alternatively, may be a display block, as defined by entry element, to include audio and/or an image. -->
     </title>            
