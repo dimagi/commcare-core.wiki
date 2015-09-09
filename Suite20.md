@@ -175,7 +175,7 @@ These resources would be available at their respective URIs:
 <entry>                   
     <form/>                 <!----------- Exactly One. Namespace of the form to be used for data entry -->
     <command id="">         <!----------- Exactly One. ID is for menus. -->
-        <text/>             <!----------- At Most One. Well formed text as defined above.  One of <text> or <display> must be present -->
+        <text/>             <!----------- NOTE: Deprecated, <display> blocks with no form attribute should be used instead of a <text> block. At Most One. Well formed text as defined above.  One of <text> or <display> must be present. -->
         <display/>          <!----------- At Most One. A Display unit element. One of <text> or <display> must be present -->
     </command>
     <instance id="" src=""/><!----------- 0 or More: instances which will be referenced by the session while selecting data -->
