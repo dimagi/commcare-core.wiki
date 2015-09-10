@@ -59,11 +59,13 @@ Both the server and remote devices should have a consistent set of cases which a
 
 The first time that a device requests a sync from the server, the server identifies the full set of data to be transmitted to the phone using the following process. After any manipulations of case data, clients should ensure that the scope of data seen by the user is consistent with the outcome of this process.
 
-The set of all owned cases for a user **c<sub>u<sub>o</sub></sub>** is defined as all cases, without an extension index, whose owner is the user or a group that the user is a member of. This is then expanded in the following manner to make the full universe of cases which are in the user's scope **c<sub>u</sub>**:
+The set of all owned cases for a user **c<sub>u<sub>o</sub></sub>** is defined as all cases, without an extension index, whose owner is the user or a group that the user is a member of. The full universe of cases which are in the user's scope, **c<sub>u</sub>**, is recursively defined as follows:
 
 - A case is in c<sub>u</sub> if it is in c<sub>u<sub>o</sub></sub>. *"All cases that belong to a user are in its scope."*
 - A case is in c<sub>u</sub> if a case that indexes it with a **child** relationship is in c<sub>u</sub>. *"Child cases pull their parents into scope."*
 - A case is in c<sub>u</sub> if it indexes a case in c<sub>u</sub> with an **extension** relationship. *"Cases pull their extension cases into scope."*
+
+(Practically you start with the first step and then alternate between the second two until neither of them changes the set.)
 
 This forms a set of directed graphs with two kinds of special nodes. **Root** nodes, which are defined as nodes which themselves maintain no outgoing indices, and **Leaf** nodes, which are nodes which have no incoming indices. The algorithm itself assumes that the generated graph(s) will be acyclical.
 
