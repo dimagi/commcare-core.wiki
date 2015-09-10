@@ -59,17 +59,24 @@ Both the server and remote devices should have a consistent set of cases which a
 
 The first time that a device requests a sync from the server, the server identifies the full set of data to be transmitted to the phone using the following process. After any manipulations of case data, clients should ensure that the scope of data seen by the user is consistent with the outcome of this process.
 
-The set of all owned cases for a user **c<sub>u<sub>o</sub></sub>** is defined, this includes all cases whose owner is the user's ID, or any cases which are owned by groups that the user is a member of. Then all of the indexed cases identified by the indices of cases in **c<sub>u<sub>o</sub></sub>** are recursively added to the set (regardless of owner) to identify the full universe of cases which are in the user's scope **c<sub>u</sub>**. 
+The set of all owned cases for a user **c<sub>u<sub>o</sub></sub>** is defined as all cases, without an extension index, whose owner is the user or a group that the user is a member of. This is then expanded in the following manner to make the full universe of cases which are in the user's scope **c<sub>u</sub>**:
+
+- A case is in c<sub>u</sub> if it is in c<sub>u<sub>o</sub></sub>. "All cases that belong to a user are in its scope."
+- A case is in c<sub>u</sub> if a case that indexes it with a **child** relationship is in c<sub>u</sub>. "Child cases pull their parents into scope."
+- A case is in c<sub>u</sub> if it indexes a case in c<sub>u</sub> with an **extension** relationship. "Cases pull their extension cases into scope."
 
 This forms a set of directed graphs with two kinds of special nodes. **Root** nodes, which are defined as nodes which themselves maintain no outgoing indices, and **Leaf** nodes, which are nodes which have no incoming indices. The algorithm itself assumes that the generated graph(s) will be acyclical.
 
 Once **c<sub>u</sub>** is established, it is pared down to contain only **live** cases. **live** cases are determined from the following process. Note that a case can only bear one mark at a time and the result of a pass should only be able to set the mark to one value.
 
-1. Traverse all cases. if it is closed it should be marked **dead**, otherwise if a case has an *extension* index it should be marked **abandoned**, if neither condition applies, it should be marked as **live**
-1. Traverse all cases starting at the leaves, moving breadth first. Any case which is **live** should mark any nodes that it indexes as **live**
-1. Traverse all cases in reverse starting at the roots, depth first. Any case which is **live** and is the target of an index of type **extension** should mark the indexing case as **live** if its current mark is **abandoned**.
+1. Initialize the mark for each case:
+  - Closed are marked **dead**
+  - Open cases with an **extension** index are marked **abandoned**
+  - Open cases without an **extension** index are marked **live**
+2. Traverse all cases starting at the leaves, moving breadth first. For every case marked **live** each case it indexes with a **child** relationship is marked **live**. "Children pull in their parents."
+3. Traverse all cases in reverse starting at the roots, depth first. For every case marked **live** each case that indexes it with an **extension** relationship is marked as **live** if currently marked **abandoned**. "Cases pull in their extension cases."
 
-The set **c<sub>u</sub>** is transformed by identifying and removing all cases which are not **live** into **c<sub>u<sub>l</sub></sub>**. 
+**c<sub>u<sub>l</sub></sub>** is the set of all cases (in **c<sub>u</sub>**) marked live at the end of this process. 
 
 The initial sync to the device consists of the `<registration/>` for the user who is requesting the data restore, `<case/>` transactions for all cases in **c<sub>u<sub>l</sub></sub>**, the `<fixture/>` for the groups the user is in if relevant, and a `<sync/>` payload as defined below, containing **u<sub>t<sub>0</sub></sub>**, the starting sync token.
 
