@@ -61,9 +61,9 @@ The first time that a device requests a sync from the server, the server identif
 
 The set of all owned cases for a user **c<sub>u<sub>o</sub></sub>** is defined as all cases, without an extension index, whose owner is the user or a group that the user is a member of. This is then expanded in the following manner to make the full universe of cases which are in the user's scope **c<sub>u</sub>**:
 
-- A case is in c<sub>u</sub> if it is in c<sub>u<sub>o</sub></sub>. "All cases that belong to a user are in its scope."
-- A case is in c<sub>u</sub> if a case that indexes it with a **child** relationship is in c<sub>u</sub>. "Child cases pull their parents into scope."
-- A case is in c<sub>u</sub> if it indexes a case in c<sub>u</sub> with an **extension** relationship. "Cases pull their extension cases into scope."
+- A case is in c<sub>u</sub> if it is in c<sub>u<sub>o</sub></sub>. *"All cases that belong to a user are in its scope."*
+- A case is in c<sub>u</sub> if a case that indexes it with a **child** relationship is in c<sub>u</sub>. *"Child cases pull their parents into scope."*
+- A case is in c<sub>u</sub> if it indexes a case in c<sub>u</sub> with an **extension** relationship. *"Cases pull their extension cases into scope."*
 
 This forms a set of directed graphs with two kinds of special nodes. **Root** nodes, which are defined as nodes which themselves maintain no outgoing indices, and **Leaf** nodes, which are nodes which have no incoming indices. The algorithm itself assumes that the generated graph(s) will be acyclical.
 
@@ -73,8 +73,8 @@ Once **c<sub>u</sub>** is established, it is pared down to contain only **live**
   - Closed are marked **dead**
   - Open cases with an **extension** index are marked **abandoned**
   - Open cases without an **extension** index are marked **live**
-2. Traverse all cases starting at the leaves, moving breadth first. For every case marked **live** each case it indexes with a **child** relationship is marked **live**. "Children pull in their parents."
-3. Traverse all cases in reverse starting at the roots, depth first. For every case marked **live** each case that indexes it with an **extension** relationship is marked as **live** if currently marked **abandoned**. "Cases pull in their extension cases."
+2. Traverse all cases starting at the leaves, moving breadth first. For every case marked **live** each case it indexes with a **child** relationship is marked **live**. *"Children pull in their parents."*
+3. Traverse all cases in reverse starting at the roots, depth first. For every case marked **live** each case that indexes it with an **extension** relationship is marked as **live** if currently marked **abandoned**. *"Cases pull in their extension cases."*
 
 **c<sub>u<sub>l</sub></sub>** is the set of all cases (in **c<sub>u</sub>**) marked live at the end of this process. 
 
