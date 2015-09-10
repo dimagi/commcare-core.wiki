@@ -76,7 +76,7 @@ Once **c<sub>u</sub>** is established, it is pared down to contain only **live**
   - Open cases with an **extension** index are marked **abandoned**
   - Open cases without an **extension** index are marked **live**
 2. Traverse all cases starting at the leaves, moving breadth first. For every case marked **live** each case it indexes with a **child** relationship is marked **live**. *"Children pull in their parents."*
-3. Traverse all cases in reverse starting at the roots, depth first. For every case marked **live** each case that indexes it with an **extension** relationship is marked as **live** if currently marked **abandoned**. *"Cases pull in their extension cases."*
+3. Traverse all cases in reverse starting at the roots, depth first. For every case marked **live** each case that indexes it with an **extension** relationship is marked as **live** if currently marked **abandoned**. *"Cases pull in their open extension cases."*
 
 **c<sub>u<sub>l</sub></sub>** is the set of all cases (in **c<sub>u</sub>**) marked live at the end of this process. 
 
