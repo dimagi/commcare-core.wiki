@@ -41,9 +41,11 @@ The groups an individual user is a part of should be defined on the server, and 
 
 ### Indexing Relationships
 
-Case indices are the second component of identifying a user's scope. A case index can work in two directions. If a case has *child* index from a case **C** to a case **P** this outlines that case **C** relies on the existence of case **P** to function correctly. This means that as long as case **C** is *inside* the user's current scope that case **P** will be included as well, regardless of whether case **P** is owned by the user, or even if case **P** is closed.
+Case indices are the second component of identifying a user's scope. A case index can work in two directions.
 
-If, conversely, a case has an *extension* index to another case, this signifies that the extension case **E** is only meaningful in the context of the host case **H**, and that the absence of the host case should also result in the absence of the extension case. If case **H** is not relevant in the user's scope, **E** will be removed.
+If a case has **child** index from a case **C** to a case **P** this outlines that case **C** relies on the existence of case **P** to function correctly. This means that as long as case **C** is in the user's scope that case **P** will be in scope well, regardless of whether case **P** is owned by the user, and even if case **P** is closed.
+
+If, conversely, a case has an **extension** index to another case, this signifies that the extension case **E** is only meaningful in the context of the host case **H**, and that the absence of the host case should also result in the absence of the extension case. If case **H** is not relevant in the user's scope, **E** will be removed. If **H** is in scope and **E** is open, **E** will be included as well.
 
 Although a case can have multiple named indices to another case, it can only have one relationship with that case in order for a reasonably deterministic sync to take place. The *child* index relationship takes precedence to the *extension* relationship, so if case **C<sub>1</sub>** has a *child* index to case **C<sub>2</sub>** [**I<sub>C<sub>12</sub></sub>**] and has an *extension* index to that case [**I<sub>E<sub>12</sub></sub>**] the retention table for those cases is
 
