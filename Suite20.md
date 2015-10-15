@@ -305,7 +305,8 @@ A **Display** element is essentially a holder for both a text element and a medi
 #### Menu
 ```xml
 
-<menu id="" root="" relevant="">           <!----------- id is a unique ID for this menu. if set to "root", the menu will attempt to be present at the root level. Relevant is an xpath expression which evaluates whether the menu item should be displayed. It should be based on the session. -->
+<menu id="" root="" relevant="" style="">  <!----------- id is a unique ID for this menu. if set to "root", the menu will attempt to be present at the root level. Relevant is an xpath expression which evaluates whether the menu item should be displayed. It should be based on the session. 
+                                                         @style:since 2.24 - An optional cue for how this menu thinks it should be displayed, currently implemented options are 'list' and 'grid'. If multiple menus match an ID, the app should only respect the style if it is identical to each menu-->
     <text/>                                <!----------- 1. A well structured text for this menu. -->
     <command id="" relevant=""/>           <!----------- 0 or more. A list of commands which should be displayed on this menu. The commands will be presented in the order that they are defined here. Relevant is an xpath expression which evaluates whether the menu item should be displayed. It should be based on the session. -->
 </menu>
