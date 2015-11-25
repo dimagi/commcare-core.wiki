@@ -80,7 +80,6 @@ The configuration block consists of a set of properties. Each is a text element,
 
 Supported properties:
 * bar-sort: Bar graphs only. One of "ascending", "descending". If set, sort bars in this fashion. Note that this should only be used with single-series graphs.
-* fill-above: If set, area above this line will be filled with the given color, which is expected to be a #aarrggbb or #rrggbb string.
 * fill-below: As above, but below the line. (On the alert/action graph at the top of the page, this is how the red and yellow areas are created.)
 * line-color: Color of line. Defaults to black. Note that setting this to #00xxxxxx will make the line disappear altogether.
 * name: If using a legend, how to refer to this series.
@@ -135,8 +134,6 @@ Supported properties:
 * show-grid: defaults to true
 * show-legend: defaults to false
 * stack: If true, multiple series will be displayed as stacked bars, rather than bars next to each other. Defaults to false.
-* zoom: defaults to false. If true, this allows user to pinch zoom and drag to pan. It also enables buttons to zoom in and out. If false, there's no zooming or panning ability. Even if true, zoom and pan is available only in full-screen mode (after double tapping on graph).
-* zoom-location: Corner where zoom controls will be drawn. Options are "top-left", "top-right", "bottom-left", and "bottom-right". Defaults to "bottom-right". Has no effect unless zoom is true.
 * var-foo: You can define suite variables, as described in the [[suite definition|Suite20]]. A key like "var-foo" will define the variable $foo, which will then be available within the graph. Note that variables may *not* depend on each other, but standard configuration elements may depend on variables.
 * Bar graph configuration
    * bar-orientation: "horizontal" or "vertical", defaults to "horizontal"
