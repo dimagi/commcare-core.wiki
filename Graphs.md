@@ -79,11 +79,11 @@ A series may contain a `<configuration>` block to customize its look and feel.
 The configuration block consists of a set of properties. Each is a text element, as used elsewhere in the [[suite|Suite20]], so it can be localized text, an XPath expression, etc. An id identifies each property.
 
 Supported properties:
-* bar-color: Bar graphs only. XPath expression. This expression will be applied to each bar in turn and should evaluate to a #aarrggbb or #rrggbb string. Can be used to color bars based on their values, e.g., "if(value > 100, '#990000', '#009900')"
+* bar-color: Bar graphs only. XPath expression. This expression will be applied to each bar in turn and should evaluate to a #aarrggbb or #rrggbb string. Can be used to color bars based on their values, e.g., "if(value > 100, '#990000', '#009900')". This will override the line-color setting. However, line-color is still used to set the color that appears in the legend, if a legend is shown.
 * bar-sort: Bar graphs only. One of "ascending", "descending". If set, sort bars in this fashion. Note that this should only be used with single-series graphs.
 * fill-below: If set, area below this line will be filled with the given color, which is expected to be a #aarrggbb or #rrggbb string. Any series with fill-below set will be drawn stacked (as in [stacked area graphs](https://en.wikipedia.org/wiki/Area_chart)). They will be stacked in the order they are defined, with the first-defined graph drawn on the bottom. (On the alert/action graph at the top of the page, this is how the red and yellow areas are created.)
 * is-data: True if the series should be represented in the legend and tooltip. Defaults to true.
-* line-color: Color of line. Defaults to black. Note that setting this to #00xxxxxx will make the line disappear altogether.
+* line-color: Color of line (or bars, or bubbles). Defaults to black. Note that setting this to #00xxxxxx will make the line disappear altogether.
 * max-radius: Bubble graphs only. Base the bubble size on this value, rather than on the data in the series. Useful when looking at multiple series or graphs and wanting them all to be on the same scale.
 * name: If using a legend, how to refer to this series.
 * point-style: What shape to make the series' points. One of "none", "circle", "cross", "diamond", "triangle-up", "triangle-down". Defaults to "circle." (Compare the two lines on the alert/action graph at the top of the page.)
