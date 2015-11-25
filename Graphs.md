@@ -89,6 +89,7 @@ Supported properties:
 * point-style: What shape to make the series' points. One of "none", "circle", "cross", "diamond", "triangle-up", "triangle-down". Defaults to "circle." (Compare the two lines on the alert/action graph at the top of the page.)
 * secondary-y: XY graphs only. If true, plot this data on a secondary y axis, which may have its own min, max, and labels, and will be drawn on the right side of the graph.
 * var-*: See graph configuration below. These variables will be available only to this series.
+* x-name: Label to display for x-values in tooltip. Defaults to the XPath expression used to define the series' x values.
 
 ```xml
 <configuration>
