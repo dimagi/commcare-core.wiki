@@ -132,7 +132,7 @@ Supported properties:
          * This will draw the labels "1", "3", and "5" at those points on the y axis.
       * <text id="y-labels"><value>{ "0": "freezing", "100": "boiling" }</value></text>
          * This will draw the text "freezing" and "boiling" at the 0 and 100 mark on the y axis, respectively.
-   * x-labels-time-format: Format for displaying time-based labels. This must be a string recognizable to SimpleDateFormat. Defaults to "yyyy-MM-dd." Relevant only for time graphs, and only if x-labels is a single number (or x-labels is unspecified).
+   * x-labels-time-format: Format for displaying time-based labels. This must be a string recognizable to D3 (see [https://github.com/mbostock/d3/wiki/Time-Formatting](https://github.com/mbostock/d3/wiki/Time-Formatting)). Defaults to "%Y-%m-%d." Relevant only for time graphs, and only if x-labels is a single number (or x-labels is unspecified).
 * show-axes: defaults to true
 * show-grid: defaults to true
 * show-legend: defaults to false
