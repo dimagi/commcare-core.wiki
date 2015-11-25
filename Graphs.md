@@ -80,10 +80,10 @@ The configuration block consists of a set of properties. Each is a text element,
 
 Supported properties:
 * bar-sort: Bar graphs only. One of "ascending", "descending". If set, sort bars in this fashion. Note that this should only be used with single-series graphs.
-* fill-below: As above, but below the line. (On the alert/action graph at the top of the page, this is how the red and yellow areas are created.)
+* fill-below: If set, area below this line will be filled with the given color, which is expected to be a #aarrggbb or #rrggbb string. Any series with fill-below set will be drawn stacked (as in [stacked area graphs](https://en.wikipedia.org/wiki/Area_chart)). They will be stacked in the order they are defined, with the first-defined graph drawn on the bottom. (On the alert/action graph at the top of the page, this is how the red and yellow areas are created.)
 * line-color: Color of line. Defaults to black. Note that setting this to #00xxxxxx will make the line disappear altogether.
 * name: If using a legend, how to refer to this series.
-* point-style: What shape to make the series' points. One of "none", "circle", "x", "diamond", "triangle". Defaults to "circle." (Compare the two lines on the alert/action graph at the top of the page.)
+* point-style: What shape to make the series' points. One of "none", "circle", "cross", "diamond", "triangle-up", "triangle-down". Defaults to "circle." (Compare the two lines on the alert/action graph at the top of the page.)
 * max-radius: Bubble graphs only. Base the bubble size on this value, rather than on the data in the series. Useful when looking at multiple series or graphs and wanting them all to be on the same scale.
 * secondary-y: XY graphs only. If true, plot this data on a secondary y axis, which may have its own min, max, and labels, and will be drawn on the right side of the graph.
 * var-*: See graph configuration below. These variables will be available only to this series.
