@@ -11,7 +11,7 @@ All CaseDB instances share the same structure, regardless of any URI filtering u
     <case case_id="" case_type="" owner_id="" status="">
                                <!-- case_id: The unique GUID of this case -->
                                <!-- case_type: The id of this case's type -->
-                               <!-- owner_id: The GUID of the case or group which owns this case -->
+                               <!-- owner_id: The GUID of the user or group which owns this case -->
                                <!-- status: 'open' if the case has not been closed. 'closed' if the case has -->
         <case_name/>           <!-- The name of the case-->
         <date_opened/>         <!-- The date this case was opened -->
