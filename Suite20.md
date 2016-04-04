@@ -217,8 +217,6 @@ A **Display** element is essentially a holder for both a text element and a medi
 ```
 
 ##### Deprecated Display
-A **Display** element is essentially a holder for both a text element and a media component that is used in entry's and menu blocks
-
 ```xml
      <display>
 	      <text/>                                 <!-- Exactly One - The text to be displayed for this element -->
