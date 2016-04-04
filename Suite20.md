@@ -30,6 +30,7 @@ Suites contain definitions for the following high level data types:
 * [Details](#detail)
 * [Menus](#menu)
 * [Fixtures](#fixtures)
+* [Sync Requests](#sync-request)
 
 
 #### The Session
@@ -365,6 +366,50 @@ Action definitions provide a mechanism for manipulating the user's workflow and 
 #### Fixtures
 
 Fixtures which are not user specific can be included straight in the suite file. The format for the fixture declaration can be found [[in the fixture documentation|fixtures]].
+
+
+#### Sync-Request
+
+A `sync-request` node is similar in structure to an `<entry>` node. It is used for synchronous search and case claiming.
+
+e.g.
+
+```xml
+    <sync-request>
+        <post url="">
+            <data key="" ref="some session based xpath expr"/>
+        </post>
+        <instance/>
+        <command id="...">
+            <display/>
+        </command>
+        <session>
+            <query url="some url" storage-instance="some_easy_to_reference_id">
+                <data key="some_key" ref="session-based xpath ref"/>
+                <prompt key="some_key">
+                   <display/>
+                </prompt>
+            </query>
+            <datum/>
+        </session>
+        <stack/>
+    </sync-request>
+```
+
+Tags:
+
+* post: (Exactly 1) Defines post request that modifies state on the server. Used for case claiming, where data will uniquely identify the case to be claimed.
+  * data: (0 or more) way to add key-value data to the body of the post request. Reference is contextualized in terms of the session evaluation context.
+* instance: (0 or more) Instances which will be referenced by the session while selecting data.
+* command: id parameter refers to the module whose case list features the synchronous search dialog.
+  * display: (Exactly 1) A Display unit element for text and media in entry/menu blocks. NOTE: not used for ICDS feature, since that will be accessible via a case list action, but left in for potential uses.
+* session: (0 or 1) Data which must be collected or determined before a synchronous request action can be entered.
+  * query: (0 or more) The storage-instance attribute is where the xml data instance returned is stored. Launches an activity on the Android side, to collect the param data from the user.
+    * data: (0 or more) Way to include data from session into query request
+    * prompt: (0 or more) String data; to be collected from user and attached, as url query params, to query request
+      * display: defines text to show user when asking for query param inputs
+  * datum: (0 or more) In this case used for selecting a case from the query result.
+* stack: (0 or more) Session stack operations to be performed upon completion of this request action. Stack operations are run against the current stack _before_ it is released, and the next frame (if any) is executed.
 
 
 ### Life Cycle
