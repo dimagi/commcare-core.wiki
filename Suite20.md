@@ -208,7 +208,15 @@ These resources would be available at their respective URIs:
 
 
 #### Display
+A **Display** element is essentially a holder for both a text element and a media component that is used in entry's and menu blocks
 
+```xml
+     <display>
+	      <text form="" />                        <!-- One for each value of 'form' - The text to be displayed for this element. @form should be blank / not present or one of "image", "audio" -->
+      </display>
+```
+
+##### Deprecated Display
 A **Display** element is essentially a holder for both a text element and a media component that is used in entry's and menu blocks
 
 ```xml
@@ -218,6 +226,8 @@ A **Display** element is essentially a holder for both a text element and a medi
       </display>
 
 ```
+
+
 
 #### Detail
 
