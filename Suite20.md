@@ -313,7 +313,7 @@ A **Display** element is essentially a holder for both a text element and a medi
 
 #### Detail - Adding Lookup to Case List
 
-**CommCareODK Only**: Within the case list it is possible to make external call-outs and filtering the case list based on the results passed back.
+**Support optional**: Within the case list it is possible to make external call-outs and filtering the case list based on the results passed back. Support for attaching result data to cases in the list was added in CommCare 2.28.
 
 ```xml
 <detail>
@@ -394,6 +394,8 @@ Fixtures which are not user specific can be included straight in the suite file.
 
 
 #### Sync-Request
+
+*Since CommCare 2.28*
 
 A `sync-request` node is similar in structure to an `<entry>` node. It is used for synchronous search and case claiming.
 
