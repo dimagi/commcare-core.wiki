@@ -311,6 +311,31 @@ A **Display** element is essentially a holder for both a text element and a medi
 	 </detail>
 ```
 
+#### Detail - Adding Lookup to Case List
+
+**CommCareODK Only**: Within the case list it is possible to make external call-outs and filtering the case list based on the results passed back.
+
+```xml
+<detail>
+    <lookup                                              <!-- At Most One. Describes external lookup procedure. --> 
+        type=""                                          <!-- Describes the MIME type (on Android platform) --> 
+        action=""                                        <!-- Action to perform on lookup invocation --> 
+        image=""                                         <!-- Reference to image used in displaying lookup --> 
+        name="">                                         <!-- Text used in displaying lookup --> 
+
+        <extra value="" key=""/>                         <!-- O or more. Key/value string pairs to be included in lookup --> 
+        <response key=""/>                               <!-- O or more. Key that specifies value present in lookup result --> 
+
+        <field>                                          <!-- At Most One. Used to describe how returned lookup data displayed and associated with entries --> 
+            <header width=""><text/></header>            <!-- Exactly One. The header text associated with the lookup data. Width is an optional hint for how much of the screen should be consumed by this field in percent or in pixels: "50%", "115", etc.--> 
+            <template>                                   <!-- Exactly One. -->
+                <text><xpath function=""/><text/>        <!-- The function is the expression evaluated on each entry to get the key for mapping lookup results to entries-->
+            </template>
+        </field>
+    </lookup>
+</detail>
+```
+
 #### Menu
 ```xml
 
