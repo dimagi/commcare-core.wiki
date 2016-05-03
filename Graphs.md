@@ -126,7 +126,7 @@ Supported properties:
    * secondary-y-labels
    * Each of these accepts three types of values: a single number, a JSON array, or a JSON object:
       * <text id="y-labels"><value>3</value></text>
-         * This will draw approximately 3 evenly-spaced labels on the axis.
+         * This will draw approximately 3 evenly-spaced labels on the axis. This is the most fragile way to define labels, as it's difficult to exactly predict where the labels will be drawn. The two methods below are preferable.
       * <text id="y-labels"><value>[1, 3, 5]</value></text>
          * This will draw the labels "1", "3", and "5" at those points on the y axis.
       * <text id="y-labels"><value>{ "0": "freezing", "100": "boiling" }</value></text>
