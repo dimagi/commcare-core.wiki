@@ -403,7 +403,7 @@ e.g.
 
 ```xml
     <sync-request>
-        <post url="">
+        <post url="" relevant="">
             <data key="" ref="some session based xpath expr"/>
         </post>
         <instance/>
@@ -425,7 +425,7 @@ e.g.
 
 Tags:
 
-* post: (Exactly 1) Defines post request that modifies state on the server. Used for case claiming, where data will uniquely identify the case to be claimed.
+* post: (Exactly 1) Defines post request that modifies state on the server. Used for case claiming, where data will uniquely identify the case to be claimed. The `relevant` attribute is an xpath expression that is evaluated before performing the post request. If it evaluates to false, the request is not made.
   * data: (0 or more) way to add key-value data to the body of the post request. Reference is contextualized in terms of the session evaluation context.
 * instance: (0 or more) Instances which will be referenced by the session while selecting data.
 * command: id parameter refers to the module whose case list features the synchronous search dialog.
