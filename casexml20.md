@@ -61,7 +61,7 @@ The XML Schema for the create element is defined as
 
 The `<update>` element instructs the platform to either add or modify generic information about a case. The required data for a case can be modified with a directly named element, and all other datum are specified as generic key/value pairs. All non required data should be manipulated through the use of this element.
 
-The XML Schema for the create element is defined as 
+The XML Schema for the update element is defined as 
 
 ```xml
     <update>
