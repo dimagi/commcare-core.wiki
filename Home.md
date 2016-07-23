@@ -4,7 +4,7 @@ Go to the [[Setting up a Development Environment|devsetup]] page.
 
 ## Binaries
 
-[[Latest Build of CommCare ODK|http://build.dimagi.com:250/guestAuth/repository/download/bt40/.lastSuccessful/commcare-odk.apk]]
+[[Latest Build of CommCare Android|https://github.com/dimagi/commcare-android/releases/latest]]
 
 
 ## Using CommCare
