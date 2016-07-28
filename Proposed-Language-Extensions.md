@@ -1,8 +1,8 @@
 We are looking to enable CommCare's JavaRosa XForm engine, as well as the CommCareHQ Form Builder that generates XForms, to more easily handle advanced workflows. Such workflows include extending the 'easy references' Form Builder feature to usercases, and additional cases loaded via advanced modules. 
 
-One way forward might be to introduce new binding structures to the JavaRosa engine. This document explores that idea. The nice side effect is that XForms written in this language extension should have less duplicate code and hence be much more readable to developers and advanced users.
+One way forward might be to introduce new binding structures to the JavaRosa engine. This document explores that idea. The nice side-effect is that XForms written using this language extension should have less duplicate code and hence be much more readable to developers and advanced users.
 
-In order to backport these extensions to existing CommCare versions, all extensions must be expandable to old syntax. Of course, newer CommCare engine versions can be adapted to handle the new syntax, potentially offering performance gains.
+In order to back-port these extensions to existing CommCare versions, all extensions must be expandable to old syntax. Of course, newer CommCare engine versions can be adapted to handle the new syntax, potentially offering performance gains.
 
 
 ```
