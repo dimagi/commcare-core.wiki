@@ -9,7 +9,8 @@ In order to back-port these extensions to existing CommCare versions, all extens
 EVENT ::= "xforms-ready" | "xforms-revalidate" | "xforms-insert"
 XPATH_REF ::= INSTANCE | XPATH_REF/STEP
 INSTANCE ::= instance("STRING") | /data
-FILTERED_XPATH_REF ::= INSTANCE | FILTERED_XPATH_REF/STEP | FILTERED_XPATH_REF[PRED]
+FILTERED_XPATH_REF ::= INSTANCE | FILTERED_XPATH_REF/STEP 
+                     | FILTERED_XPATH_REF[PRED]
 STEP ::= String | @String
 PRED ::= XPATH_EXPR :: Boolean | XPATH_EXPR :: Integer
 XPATH_EXPR ::= FILTERED_XPATH_REF | FUNC_EXPR(XPATH_EXPR...)
@@ -17,7 +18,8 @@ XPATH_EXPR ::= FILTERED_XPATH_REF | FUNC_EXPR(XPATH_EXPR...)
              | UNARY_OP XPATH_EXPR | XPATH_EXPR BINARY_OP XPATH_EXPR
              | let VARIABLE in XPATH_EXPR
 UNARY_OP ::= -
-BINARY_OP ::= < | <= | > | >= | = | != | and | or | mod | div | + | - | * 
+BINARY_OP ::= < | <= | > | >= | = | != 
+            | and | or | mod | div | + | - | * 
 VARIABLE ::= $STRING
 
 VIRTUAL_INSTANCE ::= jr://instance/casedb
@@ -85,7 +87,9 @@ inline contents of VIRTUAL_DEF into form
 ====>
 
 search & replace all instances of REFVAR in form with FILTERED_XPATH_REF
-NOTE: What about references that change depending on the evaluation context they are in? What is the formal definition for a reference that is 'closed' in respect to its context?
+NOTE: What about references that change depending on the evaluation context
+they are in? What is the formal definition for a reference that is 'closed' 
+in respect to its context?
 
 
 <letref
