@@ -85,6 +85,7 @@ inline contents of VIRTUAL_DEF into form
 ====>
 
 search & replace all instances of REFVAR in form with FILTERED_XPATH_REF
+NOTE: What about references that change depending on the evaluation context they are in? What is the formal definition for a reference that is 'closed' in respect to its context?
 
 
 <letref
