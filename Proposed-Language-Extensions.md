@@ -19,13 +19,15 @@ XPATH_EXPR ::= FILTERED_XPATH_REF | FUNC_EXPR(XPATH_EXPR...)
 UNARY_OP ::= -
 BINARY_OP ::= < | <= | > | >= | = | != | and | or | mod | div | + | - | * 
 VARIABLE ::= $STRING
-REFVAR ::= #STRING
 
 VIRTUAL_INSTANCE ::= jr://instance/casedb
                    | jr://instance/session
                    | jr://instance/fixture/STRING
                    | jr://instance/fixture/ledgerdb
+```
 
+```
+REFVAR ::= #STRING
 VIRTUAL_DEF ::= jr://def/STRING
 (resolves to a DEF_FILE)
 
