@@ -133,3 +133,104 @@ constraints:
 considerations:
   - what if reference variables defined in same definitions file were allowed?
 ```
+
+## Model Iteration
+
+Currently, to iterate over a model one needs a handful of `bind` and `setvalue` blocks.
+This can be replaced with a `iterate` control structure:
+
+```{xml}
+<iterate
+  model="FILTERED_XPATH_REF"
+  template="XPATH_REF"
+  relevant="XPATH_EXPR"
+  refvar="REFVAR">
+
+  <bind that can reference the refvar />
+  ...
+  <setvalue event="jr-insert" that can reference the refvar />
+  ...
+
+</iterate>
+```
+
+For example, given this data model
+```{xml}
+<child_questions ids="" count="" current_index="">
+  <item id="" index="" jr:template="">
+    <question4>
+      <display_label/>
+      <name/>
+      <question7/>
+    </question4>
+  </item>
+</child_questions>
+```
+
+the iterate extension:
+```{xml}
+<iterate
+  model="instance('casedb')/casedb/case[filter = 'b']"
+  template="/data/child_questions/item"
+  refvar="#item">
+
+  <bind nodeset="/data/child_questions/item/name" calculate="#item/case_name" />
+</iterate>
+```
+
+can be expanded to 
+
+```{xml}
+<setvalue event="xforms-ready" 
+  ref="/data/child_questions/@ids"
+  value="join(' ', instance('casedb')/casedb/case[filter = 'b']/@case_id)"/>
+<setvalue event="xforms-ready"
+  ref="/data/child_questions/@count"
+  value="count-selected(/data/child_questions/@ids)"/>
+<setvalue event="jr-insert"
+  ref="/data/child_questions/item/@index"
+  value="int(/data/child_questions/@current_index)"/>
+<setvalue event="jr-insert"
+  ref="/data/child_questions/item/@id"
+  value="selected-at(/data/child_questions/@ids,../@index)"/>
+<bind nodeset="/data/child_questions/item/name"
+  calculate="instance('casedb')/casedb/case[@case_id=current()/../@id]/case_name" />
+```
+
+I'm unsure how the 'view' aspect of xforms should be extended.
+Currently there is:
+```{xml}
+<repeat 
+  jr:count="/data/child_questions/@count"
+  jr:noAddRemove="true()"
+  nodeset="/data/child_questions/item">
+  <group ref="/data/child_questions/item/question4" appearance="field-list">
+    <trigger ref="/data/child_questions/item/question4/display_label" appearance="minimal">
+      <label ref="jr:itext('child_questions/item/question4/display_label-label')"/>
+    </trigger>
+  </group>
+</repeat>
+```
+
+This could be adapted or we could introduce a `iterate-repeat` block that binds refvars:
+```{xml}
+<iterate-repeat
+  model="FILTERED_XPATH_REF"
+  template="XPATH_REF"
+  refvar="REFVAR"/>
+  
+  <question blocks/>
+  ...
+</iterate-repeat>
+```
+to be
+```{xml}
+<iterate-repeat
+  model="instance('casedb')/casedb/case[filter = 'b']"
+  template="/data/child_questions/item"
+  refvar="#item"/>
+  
+  <question blocks/>
+  ...
+</iterate-repeat>
+```
