@@ -136,8 +136,8 @@ considerations:
 
 ## Model Iteration
 
-Currently, to iterate over a model one needs a handful of `bind` and `setvalue` blocks.
-This can be replaced with a `iterate` control structure:
+Currently, to iterate over a model, one needs a handful of `bind` and `setvalue` blocks.
+This can be replaced with an `iterate` control structure:
 
 ```{xml}
 <iterate
