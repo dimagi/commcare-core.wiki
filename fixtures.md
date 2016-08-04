@@ -7,7 +7,7 @@ Fixtures are inherently self-structured XML documents. The root element of a fix
 ## Fixture URI's
 The following URI's can be used to reference fixtures.
 
-#### jr://instance/fixture/**FIXTUREID**
+#### jr://fixture/**FIXTUREID**
 Creates an instance which references the fixture defined by **FIXTUREID**. Fixtures may be defined both for a particular user on a device as well as globally, in which case the [[current session's|commcaresession]] **userid** value is used to index the appropriate fixture.
 
 ## Providing Fixtures to a CommCare Application
