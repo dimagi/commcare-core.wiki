@@ -30,7 +30,7 @@ Suites contain definitions for the following high level data types:
 * [Details](#detail)
 * [Menus](#menu)
 * [Fixtures](#fixtures)
-* [Sync Requests](#sync-request)
+* [Remote Requests](#remote-request)
 
 
 #### The Session
@@ -393,16 +393,16 @@ Action definitions provide a mechanism for manipulating the user's workflow and 
 Fixtures which are not user specific can be included straight in the suite file. The format for the fixture declaration can be found [[in the fixture documentation|fixtures]].
 
 
-#### Sync-Request
+#### Remote-Request
 
-*Since CommCare 2.28*
+*Since CommCare 2.29*
 
-A `sync-request` node is similar in structure to an `<entry>` node. It is used for synchronous search and case claiming.
+A `remote-request` node is similar in structure to an `<entry>` node. It is used for synchronous search and case claiming.
 
 e.g.
 
 ```xml
-    <sync-request>
+    <remote-request>
         <post url="" relevant="">
             <data key="" ref="some session based xpath expr"/>
         </post>
@@ -420,7 +420,7 @@ e.g.
             <datum/>
         </session>
         <stack/>
-    </sync-request>
+    </remote-request>
 ```
 
 Tags:
