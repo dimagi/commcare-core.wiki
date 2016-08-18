@@ -23,6 +23,4 @@ New to CommCare 2.0, persistent data is now accessed via the [[JavaRosa External
 [[LedgerDB|ledgerdb]]: The read-only model for accessing the database of stock models
 
 ## XForms
-[[https://bitbucket.org/javarosa/javarosa/wiki/xform]]: Specifies the display, validation, and data structure of the JavaRosa-compliant CommCare forms
-
-[[http://www.w3.org/TR/xforms]]: The official xforms spec
+[[https://dimagi.github.io/xform-spec/]]: Specifies the display, validation, and data structure of the JavaRosa-compliant CommCare forms
