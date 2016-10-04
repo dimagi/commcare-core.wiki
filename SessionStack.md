@@ -61,3 +61,169 @@ Example:
 * The stack is now empty. The new frame (containing a form for case **B**) is placed on it.
 
 Without the stack clearing, the user would be very bewilderingly directed back to the original referral form for the first case. 
+
+
+### Mark and Rewind
+The 'register from the case list' used in conjunction with advanced modules and the 'case claim' feature require more expressive stack manipulations to be concisely implemented. Instead of manually re-copying stacks we've added the `mark` and `rewind` operations
+
+ - Add a new `mark` frame step. This step marks a point to rewind to. When it is added to a stack frame the current needed datum for that frame is computed and stored with it. Once a `rewind` targeting a `mark` is processed, that datum is set with the rewind value.
+ - Add a `rewind` frame step which has a value associated with it. When rewinds are encountered all steps in between it and the nearest mark above it will be cleared and the datum in the `mark` will be turned into a `case_id`/`SessionFrame.STATE_DATUM_VAL` entry.
+
+Here is an example of the syntax:
+```{xml}
+<stack>
+    <push>
+        <command value="'m1'"/>
+        <mark/>
+        <datum id="child_name" value="'steve'"/>
+        <rewind value="'billy'"/>
+        <!-- results in child_name getting set to 'billy' -->
+    </push>
+</stack>
+```
+
+#### Case Claim
+Say you have a form entry that requires 2 case ids:
+```{xml}
+<entry>
+  <command id="child-visit-form"/>
+  ...
+  <session>
+    <datum id="mother_id" nodeset="..." value="./@case_id" detail-select="m1_case_short" detail-confirm="m1_case_long"/>
+    <datum id="child_id" nodeset="..." value="./@case_id" detail-select="m1_case_short" detail-confirm="m1_case_long"/>
+```
+
+and associated with the `m1_case_short` case list is the case claim action:
+
+```{xml}
+<action>
+  <display>
+    <text>
+      <locale id="case_search.m1"/>
+    </text>
+  </display>
+  <stack>
+    <push>
+      <mark/>
+      <command value="'search_command.m1'"/>
+    </push>
+  </stack>
+</action>
+```
+
+The action, when triggered, runs the `search_command.m1` claim process:
+```{xml}
+<remote-request>
+  <post url="https://india.commcarehq.org/..." relevant="...">
+     ...
+  </post>
+  <command id="search_command.m1">
+    <display>
+      <text>
+        <locale id="case_search.m1"/>
+      </text>
+    </display>
+  </command>
+  <instance id="querysession" src="jr://instance/session"/>
+  <instance id="casedb" src="jr://instance/casedb"/>
+  <session>
+    <query url="https://india.commcarehq.org/a/enikshay-test/phone/search/" storage-instance="results">
+      ...
+    </query>
+    <datum id="case_id" nodeset="instance('results')/results/case[@case_type='person'][@status='open']" value="./@case_id" detail-select="m1_case_short" detail-confirm="m1_case_long"/>
+  </session>
+  <stack>
+    <push>
+      <rewind value="instance('querysession')/session/data/case_id"/>
+    </push>
+  </stack>
+</remote-request>
+```
+
+Now you start your workflow
+ - you select a mother case and realize you need to claim the child
+   your stack looks like:
+``` 
+current frame:
+  (COMMAND_ID "child-visit-form")
+  (CASE_ID mother_id "nancy")
+```
+
+ - you trigger the claim command from the child case list. This will copy the current frame onto the stack and push the claim command onto the current frame:
+``` 
+current frame:
+  (COMMAND_ID "child-visit-form")
+  (CASE_ID mother_id "nancy")
+  (MARK)
+  (COMMAND_ID "search_command.m1")
+```
+ - you find a case and claim it, this pushes the claimed case onto the current frame as the return value:
+``` 
+current frame:
+  (COMMAND_ID "child-visit-form")
+  (CASE_ID mother_id "nancy")
+  (MARK)
+  (COMMAND_ID "search_command.m1")
+  (REWIND "billy")
+```
+When the step pushes are processed the session logic immediately resolves that frame to 
+``` 
+current frame:
+  (COMMAND_ID "child-visit-form")
+  (CASE_ID mother_id "nancy")
+rewind value: "billy"
+```
+- The session then sees what the next needed datum is for the `child-visit-form` command, which is `child_id`. It notices that there is a rewind value set, and uses that for the `child_id`
+- 🎉 🎈 
+
+#### Double Management
+and associated with the `m1_case_short` case list is the case claim action:
+
+```{xml}
+<action>
+  <display>
+    <text>
+      <locale id="case_list_form.m1"/>
+    </text>
+  </display>
+  <stack>
+    <push>
+      <mark/>
+      <command value="'child-registration-form'"/>
+      <datum id="case_id_new_case_0" value="uuid()"/>
+      <datum id="child_double_management" value="true()"/>
+    </push>
+  </stack>
+</action>
+```
+
+and when you trigger the action you are taken to the `child-registration-form`, with the following entry:
+```{xml}
+<entry>
+  <form>http://openrosa.org/formdesigner/11FAC65A-F2CD-427F-A870-CF126336AAB5</form>
+  <command id="child-registration-form">
+    <text>
+      <locale id="forms.m0f0"/>
+    </text>
+  </command>
+  <instance id="casedb" src="jr://instance/casedb"/>
+  <instance id="commcaresession" src="jr://instance/session"/>
+  <session>
+    <datum id="case_id_new_case_0" function="uuid()"/>
+  </session>
+  <stack>
+    <push if="count(instance('commcaresession')/session/data/person_double_management) = 1 and 
+              count(instance('casedb')/casedb/case[@case_id=instance('commcaresession')/session/data/case_id_new_case_0]) &gt; 0">
+      <rewind value="instance('commcaresession')/session/data/case_id_new_case_0"/>
+    </push>
+    <!-- normal, non-double management form linking can occur here -->
+    <!-- NOTE: these stack operations will be skipped if a rewind occurs -->
+  </stack>
+</entry>
+```
+
+#### Other Implementation Details:
+ - A rewind that doesn't have an associated mark is skipped over
+ - If a rewind is processed, subsequent stack frame steps and operations will be disregarded.
+ - mark/rewinds can occur in `create` stack operations but will just get simplified out at the time that the `create` is processed.
+ - `rewind`s will find the nearest `mark`. Hence, you can have more than one more `mark`, in the case that you want to `rewind` more than once.
