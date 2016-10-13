@@ -123,6 +123,10 @@ Individual resource types use this definition to describe themselves
     <resource/>
 </suite>
 
+<user-restore>
+    <resource/>
+</user-restore>
+
 ```
 
 #### Media
