@@ -123,7 +123,7 @@ Individual resource types use this definition to describe themselves
     <resource/>
 </suite>
 
-<user-restore>     <!----------- (Since 2.9) -->
+<user-restore>                           <!----------- (Since 2.31) -->
     <resource/>
 </user-restore>
 
