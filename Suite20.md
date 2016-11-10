@@ -424,7 +424,7 @@ e.g.
             <display/>
         </command>
         <session>
-            <query url="some url" storage-instance="some_easy_to_reference_id">
+            <query url="some url" storage-instance="some_easy_to_reference_id" template="case">
                 <data key="some_key" ref="session-based xpath ref"/>
                 <prompt key="some_key">
                    <display/>
@@ -444,7 +444,7 @@ Tags:
 * command: id parameter refers to the module whose case list features the synchronous search dialog.
   * display: (Exactly 1) A Display unit element for text and media in entry/menu blocks. NOTE: not used for ICDS feature, since that will be accessible via a case list action, but left in for potential uses.
 * session: (0 or 1) Data which must be collected or determined before a synchronous request action can be entered.
-  * query: (0 or more) The storage-instance attribute is where the xml data instance returned is stored. Launches an activity on the Android side, to collect the param data from the user.
+  * query: (0 or more) The storage-instance attribute is where the xml data instance returned is stored. If `template="case"` is present, the resulting instance will be expected to follow the [casedb instance structure](https://github.com/dimagi/commcare-core/wiki/casedb#casedb-instance-structure). Launches an activity on the Android side, to collect the param data from the user.
     * data: (0 or more) Way to include data from session into query request
     * prompt: (0 or more) String data; to be collected from user and attached, as url query params, to query request
       * display: defines text to show user when asking for query param inputs
