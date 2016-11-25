@@ -51,5 +51,5 @@ For instance, in the Android implementation of CommCare we store serialized `Cas
 
 Classes that don't need to be migrated:
 
- * `Suite`, `Menu`, `Entry`: ... 
+ * `Suite`, `Menu`, `Entry`: these classes implement `Externalizable` but the instead of storing instances in a DB they are recreated by parsing the xml at startup. 
  * `FormDef`: When an app is installed form xml is parsed and turned into `FormDef` objects that are then serialized and stored in a database. When forms are opened, these objects are deserialized from the database, but if an error crops up, the code falls back to parsing the form xml to load the form. Hence you don't need to worry about performing migrations of `FormDef` objects, changing the model will only incur a one-time cost for users of a couple seconds.
