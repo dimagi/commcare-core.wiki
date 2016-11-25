@@ -37,13 +37,6 @@ public class BooleanData implements Externalizable {
 
 Notes about the code above: When deserializing an object the `PrototypeFactory` must create a new object instance. To achieve this the class must have an empty public constructor.
 
-### Different serialization methods
-
- * nullable
- * poly list
- * empty if null
-
-
 ## When do class modifications requires data migrations?
 If you change code for a serializable class you need to check if that change will require a data migration. 
 
