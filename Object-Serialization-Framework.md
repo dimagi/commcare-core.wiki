@@ -45,3 +45,11 @@ Notes about the code above: When deserializing an object the `PrototypeFactory` 
 
 
 ## When do class modifications requires data migrations?
+If you change code for a serializable class you need to check if that change will require a data migration. 
+
+For instance, in the Android implementation of CommCare we store serialized `Case` objects as byte blobs in a database. If you decide to add a new field to the class that you want to persist across serializations, then you will need to modify the deserialization code. This means that when you try to deserialize objects already in the database, which were serialized using the old scheme, things will break. Hence you need to add custom migration code that reads the objects out of the DB using the old scheme and writes them back in using the new scheme. An example of this can be [found here](https://github.com/dimagi/commcare-android/blob/commcare_2.31.0/app/src/org/commcare/models/database/user/UserDatabaseUpgrader.java#L210-L226)
+
+Classes that don't need to be migrated:
+
+ * `Suite`, `Menu`, `Entry`: ... 
+ * `FormDef`: When an app is installed form xml is parsed and turned into `FormDef` objects that are then serialized and stored in a database. When forms are opened, these objects are deserialized from the database, but if an error crops up, the code falls back to parsing the form xml to load the form. Hence you don't need to worry about performing migrations of `FormDef` objects, changing the model will only incur a one-time cost for users of a couple seconds.
