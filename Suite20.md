@@ -217,7 +217,7 @@ A **Display** element is essentially a holder for both a text element and a medi
 
 ```xml
      <display>
-	      <text form="" />                        <!-- One for each value of 'form' - The text to be displayed for this element. @form should be blank / not present or one of "image", "audio", or "badge" -->
+	      <text form="" />                        <!-- One for each value of 'form' - The text to be displayed for this element. @form should either be not present or one of "image", "audio", or "badge". form="badge" indicates that the text should be displayed within a module badge, and a text element of this form should not evaluate to be more than 2 characters (otherwise it will simply get cut off in order to fit). -->
       </display>
 ```
 
