@@ -217,7 +217,7 @@ A **Display** element is essentially a holder for both a text element and a medi
 
 ```xml
      <display>
-	      <text form="" />                        <!-- One for each value of 'form' - The text to be displayed for this element. @form should be blank / not present or one of "image", "audio" -->
+	      <text form="" />                        <!-- One for each value of 'form' - The text to be displayed for this element. @form should be blank / not present or one of "image", "audio", or "badge" -->
       </display>
 ```
 
