@@ -395,8 +395,8 @@ For an outline of using Stack operations, see [[the documentation page|SessionSt
 
 Action definitions provide a mechanism for manipulating the user's workflow and stack directly based on user input.
 
-```
-    <action>
+```xml
+    <action relevant="" >  <!-- relevant (introduced in 2.30) is an optional xpath expression which evaluates whether the action should be displayed. -->
         <display/>  <!-- Standard display block as defined in entry elements -->
         <stack/>    <!-- Stack manipulations that should be fired upon the user choosing the action -->
     </action>
