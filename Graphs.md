@@ -59,7 +59,7 @@ It may contain any number of annotations, which are strings to be drawn at speci
 
 A series is primarily defined by a nodeset, x function, and y function. The x and y functions will be applied against each node in the nodeset to generate points on the graph. Nodesets are likely either case data or fixture data.
 
-Any series contained in a bubble graph must also have a radius function, which will determine the size of each bubble.
+Any series contained in a bubble graph must also have a radius function, which will determine the size of each bubble. Usually, the bubble graph should also specify a `max-radius` for each series (see below).
 
 A series may contain a `<configuration>` block to customize its look and feel.
 
@@ -83,7 +83,7 @@ Supported properties:
 * fill-below: If set, area below this line will be filled with the given color, which is expected to be a #aarrggbb or #rrggbb string. Any series with fill-below set will be drawn stacked (as in [stacked area graphs](https://en.wikipedia.org/wiki/Area_chart)). They will be stacked in the order they are defined, with the first-defined graph drawn on the bottom. (On the alert/action graph at the top of the page, this is how the red and yellow areas are created.)
 * is-data: True if the series should be represented in the legend and tooltip. Defaults to true.
 * line-color: Color of line (or bars, or bubbles). Defaults to black. Note that setting this to #00xxxxxx will make the line disappear altogether.
-* max-radius: Bubble graphs only. Base the bubble size on this value, rather than on the data in the series. Useful when looking at multiple series or graphs and wanting them all to be on the same scale.
+* max-radius: Bubble graphs only. Set the maximum radius value. Useful when looking at multiple series or graphs. Without this set, the graph will calculate the radius scale for each series independently: that is, suppose you have two series on a bubble graph, A and B, which can both contain values from 1 to 5. Without `max-radius` set, the graph will decide how to scale the bubbles - that is, how many pixels wide to make them - independently. So if a particular graph only has data between 1 and 3 series A, but 1 and 5 in series B, the graph might decide that a 3 bubble is 50 pixels wide for series A, but only 30 pixels wide in series B, resulting in a misleading graph. Instead, if `max-radius` is set to 5 for both series, the graph will appropriately size the bubbles.
 * name: If using a legend, how to refer to this series.
 * point-style: What shape to make the series' points. One of "none", "circle", "cross", "diamond", "triangle-up", "triangle-down". Defaults to "circle." (Compare the two lines on the alert/action graph at the top of the page.)
 * secondary-y: XY graphs only. If true, plot this data on a secondary y axis, which may have its own min, max, and labels, and will be drawn on the right side of the graph.
