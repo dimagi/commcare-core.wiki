@@ -63,6 +63,8 @@ An example is provided here:
 ```
 
 of note
- * The <schema> block @id and <fixture> block @id must match. There should only be one schema block per fixture
+ * The <schema> block @id and <fixture> block @id must match. 
+ * There should only be one schema block per fixture
+ * The schema should come before the fixture declaration in the document order
  * The fixture should contain between 1 and N homogenous blocks inside of its root element. 
  * The blocks can have an arbitrary number of sub-elements, but only the children of the "child" (in the example `child_element_name`), including its attributes, can be included as schema indexes.
