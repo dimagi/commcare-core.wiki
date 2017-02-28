@@ -26,3 +26,43 @@ The fixture declaration XML is
     </*>
 </fixture>
 ```
+
+## Fixture Schemas
+
+**Optional for Implementations**
+
+**Since: CommCare 2.33**
+
+Some fixtures have a highly homogenous data set defined for which CommCare platforms can provide optimizations on high volume lookups, like indexing an ID attribute into a database.
+
+A CommCare Platform may or may not choose to implement any optimizations. Behavior should be identical if not, but may be less performant.
+
+To define an "indexed fixture", the app should provide two changes to the default definition. First is a `<schema>` definition to define what elements should be indexed. The second is a directive on the fixture declaration specifying that it should be indexed.
+
+An example is provided here:
+
+```xml
+
+	<schema id="id_goes_here">
+		<indices>
+			<index>CHILD_ELEMENT_REFERENCE_ONE</index>
+			<index>@CHILD_ELEMENT_ATTRIBUTE_REFERENCE</index>
+		</indices>
+	</schema>
+       <fixture id="id_goes_here" indexed="true">
+           <root_element_name>
+               <child_element_name attribute="">
+                    <!-- BODY -->
+               </child_element_name>
+               <child_element_name attribute="">
+                    <!-- BODY -->
+               </child_element_name>
+               <!--....-->
+         </root_element_name>
+       </fixture>
+```
+
+of note
+ * The <schema> block @id and <fixture> block @id must match. There should only be one schema block per fixture
+ * The fixture should contain between 1 and N homogenous blocks inside of its root element. 
+ * The blocks can have an arbitrary number of sub-elements, but only the children of the "child" (in the example `child_element_name`), including its attributes, can be included as schema indexes.
