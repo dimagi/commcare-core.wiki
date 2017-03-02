@@ -234,7 +234,7 @@ A **Display** element is essentially a holder for both a text element and a medi
 
 #### Detail
 
-**Technical Note:** Detail screens are called to display elements of a nodeset. Inside of a detail, all xpath expressions are evaluated in the context of the entry element which referenced it. 
+**Technical Note:** Detail screens are called to display elements of a nodeset. Inside of a detail, all xpath expressions are evaluated in the context of the <datum> element which referenced it. 
 
 ```xml
 
