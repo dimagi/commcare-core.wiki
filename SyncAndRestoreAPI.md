@@ -1,5 +1,6 @@
 ## Change Log
 * CommCare 2.12 - Added the concept of "extension" indices affecting syncing
+* CommCare 2.35 - Added new optional parameters `device_id`, `user_id` to the sync request to facilitate edge cases
 
 ### Server Device Communication Modes
 
@@ -159,8 +160,10 @@ Compatible servers should provide a URL which can be be queried with a GET reque
 
 | Parameter | Values | Optional? |
 | --------- | ------ | --------- |
-| since | **u<sub>t<sub>N</sub></sub>** - the last sync token received | Yes - Defaults to sync from scratch |
-| state | **s<sub>t<sub>N</sub></sub>** - the state token for the phone's current state | Yes - Defaults to not checking the state |
-| version | Case XML Spec version (**1.0**, **2.0**, etc) | Yes - Defaults to **1.0** |
+| `since` | **u<sub>t<sub>N</sub></sub>** - the last sync token received | Yes - Defaults to sync from scratch |
+| `state` | **s<sub>t<sub>N</sub></sub>** - the state token for the phone's current state | Yes - Defaults to not checking the state |
+| `version` | Case XML Spec version (**1.0**, **2.0**, etc) | Yes - Defaults to **1.0** |
+| `device_id` | unique uuid id for the "device" (IMEI, MAC) requesting a restore | yes |
+| `user_id` | The ID of the restoring user. Helpful for resolving ambiguity | yes|
 
 The server should respond with an XML payload as specified in the [[OpenRosaRequest API|https://bitbucket.org/javarosa/javarosa/wiki/OpenRosaRequest]] with the appropriate transactions for the sync action. 
