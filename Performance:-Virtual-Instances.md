@@ -37,6 +37,6 @@ In practice the general current structure for optimized virtual instances is tha
 From a performance standpoint there are three "steps" involved in a virtual instance
 1. **Connect** - This is when an instance connector is declared (IE: `<instance id="casedb" src="jr://instance/casedb"`). At this time the virtual instance is requested and brought into the session, but no storage is requested. At this stage the **root** element exists, but **children** are not loaded.
 1. **Prime** - The first time data is requested from the instance, the **root** of the instance is responsible for priming any data it needs from storage to begin servicing requests. 
-  * Generally speaking this step involves creating one **child** element per row in the database and connecting it with the data it will need to load itself. The way in which that is executed is often platform specific.
+    * Generally speaking this step involves creating one **child** element per row in the database and connecting it with the data it will need to load itself. The way in which that is executed is often platform specific.
 1. **Query** - Any time a property of a child element is requested from the DB, that child element may need to dynamically fetch data from storage to make itself ready to process requests. This generally involves building out *body* elements and then responding to requests normally. 
 
