@@ -20,7 +20,7 @@ This document will work through the way that those queries are performed, what p
 
 ## Performance Challenges
 
-There are primary performance concerns with XPath query evaluations in practice with CommCare specifically, each of which have their own relevance for optimizations
+There are primary performance concerns with the native process for XPath query evaluations in practice with CommCare specifically, each of which have their own relevance for optimizations
 
 ### The reliance on linear scans of potentially long working nodesets while evaluating queries
 
@@ -65,6 +65,9 @@ After a fairly simple index optimization, the query
 
 can eliminate required reads for the first predicate, but the remaining query will require a fetch for a potentially large, divided set of remaining case records.
 
+## Optimization Structure
 
+The primary entry point for optimizations occurs in virtual instances at the **root** level.
 
+When evaluating 
 
