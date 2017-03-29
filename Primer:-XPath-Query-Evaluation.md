@@ -48,6 +48,9 @@ against a sample body
     <city capital="yes">
       <name>Boston</name>
     </city>
+    <city capital="no">
+      <name>Cambridge</name>
+    </city>
   </state>
   <state population="500">
     <city capital="no">
@@ -111,6 +114,7 @@ To evaluate the next step `city[@capital = 'yes']`, the engine once again genera
 ```
 /data[1]/state[1]/city[1]
 /data[1]/state[1]/city[2]
+/data[1]/state[1]/city[3]
 /data[1]/state[3]/city[1]
 /data[1]/state[3]/city[2]
 ```
@@ -119,6 +123,7 @@ and once again processes the filter expressions against those candidate referenc
 ```
 /data[1]/state[1]/city[1]/@capital = 'yes' > false
 /data[1]/state[1]/city[2]/@capital = 'yes' > true
+/data[1]/state[1]/city[3]/@capital = 'no'  > false
 /data[1]/state[3]/city[1]/@capital = 'yes' > true
 /data[1]/state[3]/city[2]/@capital = 'yes' > false
 ```
