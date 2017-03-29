@@ -9,7 +9,7 @@ Important things to know that are relevant for an understanding of any performan
 ## Areas of Consideration
 
 A list of areas of the code which have had performance considerations that are relevant and covered in their own anaysis.
- * [Virtual Instances](Performance:-Virtual-Instances)
+ * [Virtual Instances](Performance---Virtual-Instances)
  * [XPath Query Evaluation](PerformanceXPathQueryEvaluation)
  * Restore / Sync Processing
  * Installation / Updates
