@@ -29,6 +29,16 @@ and converts it to a **nodeset**, which is a set of fully qualified references t
 
 Often only a single node is a member of the nodeset, in which case the result of a query is the contents of the requested node. In other cases the nodeset will have multiple elements, and are only useful as inputs to functions like `count()`, `sum()`, or `join()`.
 
+## Evaluation Context lifecycle
+
+In CommCare, XPath expressions are evaluated against an **evaluation context**, which provides a frame for evaluating a query. Among other things, the context provides
+* The relative context of a query - IE: "What should a relative query (`../some_node`) evaluate to right now?"
+* The "original" context of a query - IE: If we are in a nested query, what should `current()` evaluate to?
+* The body of instances available for evaluation
+* XPath variables (if relevant)
+
+In order to keep state isolated, the operation to "expand" a reference into a nodeset of fully qualified references is performed within an evaluation context. 
+
 ## Query Evaluation Process Example
 
 The native process for performing a query is to walk each "step" of the provided query depth-first against the live instance, and including a fully qualified reference to each element which matches.
