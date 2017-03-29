@@ -39,6 +39,8 @@ In CommCare, XPath expressions are evaluated against an **evaluation context**, 
 
 In order to keep state isolated, the operation to "expand" a reference into a nodeset of fully qualified references is performed within an evaluation context. 
 
+Any time a new context is needed (for instance, inside of a predicate expression where `../some_node` needs to refer to a new relative reference), a new derivative evaluation context is created and used to expand and evaluate the new expressions.
+
 ## Query Evaluation Process Example
 
 The native process for performing a query is to walk each "step" of the provided query depth-first against the live instance, and including a fully qualified reference to each element which matches.
