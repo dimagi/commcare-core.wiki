@@ -70,6 +70,8 @@ against a sample body
 
 we start at the root (`/`), and look for matches. Since we find one (`data`), we continue processing. 
 
+### state
+
 On the next step `state[@population > 1000]` we need to both check for children with matching names, and also evaluate a filter condition.
 
 First the engine generates a candidate set of references which match the name pattern
@@ -94,7 +96,10 @@ Once all candidate references are evaluated, we move on to the next step with ou
 /data[1]/state[1]/
 /data[1]/state[3]/
 ```
+
 We'll evaluate each remaining step in the reference (`city[@capital = 'yes']/name`) against this working set. If it any point it is empty, an empty nodeset is returned and evaluation stops.
+
+### city
 
 To evaluate the next step `city[@capital = 'yes']`, the engine once again generates a candidate set of matching references, based on the current instance.
 
@@ -119,6 +124,8 @@ returning the resulting working nodeset of
 /data[1]/state[1]/city[2]
 /data[1]/state[3]/city[1]
 ```
+
+### name
 
 Finally, the last step (`name`) is applied to each working reference, resulting in the final nodeset
 
