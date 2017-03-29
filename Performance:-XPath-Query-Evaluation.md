@@ -20,18 +20,18 @@ This document will work through the way that those queries are performed, what p
 
 ## Optimization Overview
 
-There are four primary concerns with XPath query evaluations in practice with CommCare specifically, each of which have their own optimization concerns
+There are primary performance concerns with XPath query evaluations in practice with CommCare specifically, each of which have their own relevance for optimizations
 
-1. The reliance on linear scans of potentially long working nodesets while evaluating queries
+### The reliance on linear scans of potentially long working nodesets while evaluating queries
 
-IE:
+Example:
 `instance('casedb')/casedb/case[@case_id='unique_id']/case_name`
 
 requires a full linear scan of each `<case>` element by default. 
 
-2. The ease with which nested queries can produce highly non-linear runtimes
+### The ease with which nested queries can produce highly non-linear runtimes
 
-IE:
+Example: Fetching a case's siblings
 ```
   count(instance('casedb')/casedb/case
                                         [
@@ -48,9 +48,23 @@ IE:
         )
 ```
 
-requires a full scan of the case database for **every case in the database**, despite one set being a reference to a constant.
+requires a full scan of the case database for **every case in the database** O(N^2), despite one set being a reference to a constant.
 
-3. 
-4. The high cost of transactional I/O when using Virtual Instances. Ideally large chunks of virtual instances could be read from the database at once (IE: All **patient** cases) rather than once at a time, but the scans are performed in a linear way.
+3. Redundancy in evaluations
+
+When optimizing for situations like nested queries there is a significant amount of redundancy in the processing, even if the final results are cached. 
+
+4. The high cost of transactional I/O when using Virtual Instances. 
+
+Ideally large chunks of virtual instances could be read from the database at once (IE: All **patient** cases) rather than once at a time, but the scans are performed in a linear way.
+
+Example:
+After a fairly simple index optimization, the query 
+
+`instance('casedb')/case[@case_type='patient'][patient_status = 'new']`
+
+can eliminate required reads for the first predicate, but the remaining query will require a fetch for a potentially large, divided set of remaining case records.
+
+
 
 
