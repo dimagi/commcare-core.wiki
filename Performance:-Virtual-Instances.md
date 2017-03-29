@@ -4,7 +4,7 @@ By exposing this data through an "Instance" structure, the system allows the re-
 
 To ensure performance, CommCare exposes these instance "documents" through a "virtual instance" interface which provides the ability to navigate the space of the document as if it were in memory while dynamically building it.
 
-## Sample for analysis
+## Reference Sample
 
 For the rest of this document we'll refer to this sample virtual instance, which is an example casedb instance
 
