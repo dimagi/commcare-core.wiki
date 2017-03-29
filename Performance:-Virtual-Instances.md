@@ -128,6 +128,10 @@ One important aspect covered elsewhere is that the **root** element is also resp
 * The initial request for the size and row ID set can scale quite poorly.
 * There is still a lot of wasted effort munging around the resulting TreeElements, despite them having highly homogenous structures.
 
+### Gotcha's / Cautions
+
+The in-memory lifecycle of the "body" elements is expected to be managed solely by the virtual instance. This means that if any other code retains references to those elements it will result in the memory failing to free up.
+
 ## References (Names subject to change)
 
  * `StorageBackedTreeRoot` - The common code for **root** elements as defined here
