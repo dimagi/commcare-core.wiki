@@ -18,7 +18,7 @@ The majority of performance considerations in CommCare come from XPath expressio
 
 This document will work through the way that those queries are performed, what performance considerations exist in the code, and how our optimizations work.
 
-## Optimization Overview
+## Performance Challenges
 
 There are primary performance concerns with XPath query evaluations in practice with CommCare specifically, each of which have their own relevance for optimizations
 
