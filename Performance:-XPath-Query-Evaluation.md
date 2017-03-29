@@ -18,3 +18,39 @@ The majority of performance considerations in CommCare come from XPath expressio
 
 This document will work through the way that those queries are performed, what performance considerations exist in the code, and how our optimizations work.
 
+## Optimization Overview
+
+There are four primary concerns with XPath query evaluations in practice with CommCare specifically, each of which have their own optimization concerns
+
+1. The reliance on linear scans of potentially long working nodesets while evaluating queries
+
+IE:
+`instance('casedb')/casedb/case[@case_id='unique_id']/case_name`
+
+requires a full linear scan of each `<case>` element by default. 
+
+2. The ease with which nested queries can produce highly non-linear runtimes
+
+IE:
+```
+  count(instance('casedb')/casedb/case
+                                        [
+                                        index/parent 
+                                        = 
+                                        instance('casedb')/casedb/case
+                                                                      [
+                                                                      @case_id
+                                                                      =
+                                                                      'unique_id'
+                                                                      ]
+                                                                      /index/parent
+                                        ]
+        )
+```
+
+requires a full scan of the case database for **every case in the database**, despite one set being a reference to a constant.
+
+3. 
+4. The high cost of transactional I/O when using Virtual Instances. Ideally large chunks of virtual instances could be read from the database at once (IE: All **patient** cases) rather than once at a time, but the scans are performed in a linear way.
+
+
