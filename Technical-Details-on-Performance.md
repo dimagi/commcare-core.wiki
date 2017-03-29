@@ -10,6 +10,6 @@ Important things to know that are relevant for an understanding of any performan
 
 A list of areas of the code which have had performance considerations that are relevant and covered in their own anaysis.
  * [Virtual Instances](https://github.com/dimagi/commcare-core/wiki/Performance:-Virtual-Instances)
- * [XPath Query Evaluation](PerformanceXPathQueryEvaluation)
+ * [XPath Query Evaluation](https://github.com/dimagi/commcare-core/wiki/Performance:-XPath-Query-Evaluation)
  * Restore / Sync Processing
  * Installation / Updates
