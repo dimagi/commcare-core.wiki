@@ -35,36 +35,36 @@ The native process for performing a query is to walk each "step" of the provided
 
 To evaluate the XPath expression 
 
-`/data/state[@population > 1000]/city[@capital = 'yes']/name`
+`/data/state[@population > 1000]/city[@type='city'][@capital = 'yes']/name`
 
 against a sample body
 
 ```
 <data>
   <state population="1500">
-    <city capital="no">
-      <name>Framingham</name>
+    <city capital="no" type="town">
+      <name>Woburn</name>
     </city>
-    <city capital="yes">
+    <city capital="yes" type="city">
       <name>Boston</name>
     </city>
-    <city capital="no">
+    <city capital="no" type="city">
       <name>Cambridge</name>
     </city>
   </state>
   <state population="500">
-    <city capital="no">
+    <city capital="no" type="city">
       <name>Albuquerque</name>
     </city>
-    <city capital="yes">
+    <city capital="yes" type="city">
       <name>Santa Fe</name>
     </city>
   </state>
   <state population="2000">
-    <city capital="yes">
+    <city capital="yes" type="city">
       <name>Albany</name>
     </city>
-    <city capital="no">
+    <city capital="no" type="city">
       <name>New York</name>
     </city>
   </state>
@@ -105,11 +105,11 @@ Once all candidate references are evaluated, we move on to the next step with ou
 /data[1]/state[3]/
 ```
 
-We'll evaluate each remaining step in the reference (`city[@capital = 'yes']/name`) against this working set. If it any point it is empty, an empty nodeset is returned and evaluation stops.
+We'll evaluate each remaining step in the reference (`city[@type='city'][@capital = 'yes']/name`) against this working set. If it any point it is empty, an empty nodeset is returned and evaluation stops.
 
 ### city
 
-To evaluate the next step `city[@capital = 'yes']`, the engine once again generates a candidate set of matching references, based on the current instance.
+To evaluate the next step `city[@type='city'][@capital = 'yes']`, the engine once again generates a candidate set of matching references, based on the current instance.
 
 ```
 /data[1]/state[1]/city[1]
@@ -118,13 +118,23 @@ To evaluate the next step `city[@capital = 'yes']`, the engine once again genera
 /data[1]/state[3]/city[1]
 /data[1]/state[3]/city[2]
 ```
-and once again processes the filter expressions against those candidate references
+and once again processes the filter expressions against those candidate references.
+
+Predicates are evaluated depth-first and only if the previous predicate passed for that reference.
 
 ```
-/data[1]/state[1]/city[1]/@capital = 'yes' > false
+/data[1]/state[1]/city[1]/@type = 'town' > false
+
+/data[1]/state[1]/city[2]/@type = 'city' > true
 /data[1]/state[1]/city[2]/@capital = 'yes' > true
+
+/data[1]/state[1]/city[3]/@type = 'city' > true
 /data[1]/state[1]/city[3]/@capital = 'no'  > false
+
+/data[1]/state[3]/city[1]/@type = 'city' > true
 /data[1]/state[3]/city[1]/@capital = 'yes' > true
+
+/data[1]/state[3]/city[2]/@type = 'city' > true
 /data[1]/state[3]/city[2]/@capital = 'yes' > false
 ```
 
@@ -146,11 +156,11 @@ Finally, the last step (`name`) is applied to each working reference, resulting 
 
 which would produce an error if referenced alone, IE:
 
-`<output value="/data/state[@population > 1000]/city[@capital = 'yes']/name"/>`
+`<output value="/data/state[@population > 1000]/city[@type='city'][@capital = 'yes']/name"/>`
 
 but can be used with an expression like
 
-`<output value="join(", ", /data/state[@population > 1000]/city[@capital = 'yes']/name)"/>`
+`<output value="join(", ", /data/state[@population > 1000]/city[@type='city'][@capital = 'yes']/name)"/>`
 
 to produce
 
