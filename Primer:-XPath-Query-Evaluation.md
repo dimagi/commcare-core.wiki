@@ -68,7 +68,12 @@ against a sample body
 </data>
 ```
 
-we start at the root (`/`), and look for matches. Since we find one (`data`), we continue processing. 
+we start at the root (`/`), and look for matches. Since we find one (`data`), we continue processing with just that node as our working set
+
+```
+/data[1]/
+```
+
 
 ### state
 
