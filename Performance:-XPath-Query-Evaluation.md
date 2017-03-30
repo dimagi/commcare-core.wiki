@@ -100,6 +100,84 @@ which it matched however it can, along with any predicates which *could not* be 
 
 If any predicates remain to be evaluated, the evaluation context filters the current working set that is provided linearly by those predicates and then proceeds to the next step as usual.
 
+One quite notable consideration to make regarding this structure is that the order of the predicates can be important.
+
+Assume for instance that the engine is able to optimize both the `[@case_type='patient']` and the `[@status='open']` predicate in the `<casedb>` for instance, but not a third predicate `[unoptimized = 'yes']`. 
+
+If those predicates were provided in the expression 
+
+`instance('casedb')/casedb/case[@case_type='patient'][@status='open'][unoptimized = 'yes']/value`
+
+the engine would be able to optimize the first two in a constant time lookup, and then proceed to do a linear scan over Open Patient cases to evaluate which meet the `[unoptimized = 'yes']` condition.
+
+If, however, the predicates were provided in the expression
+
+`instance('casedb')/casedb/case[unoptimized = 'yes'][@case_type='patient'][@status='open']/value`
+
+The latter two optimizations would not be effective, since a linear scan is performed in the first filter.
+
+If the non-optimized filter appears in the middle 
+
+`instance('casedb')/casedb/case[@case_type='patient'][unoptimized = 'yes'][@status='open']/value`
+
+The `@case_type` optimization triggers, but `@status` is processed with the same linear scan as `[unoptimized = 'yes']`.
+
 ## Basic optimizations
 
+### Key/Value Set Optimizations
 
+The most basic optimizations in the engine identify key/value pair matches which can be accomplished through an indexed lookup. 
+
+These lookups **must** be in the format 
+
+`[MODEL_KEY = XPATH_VALUE_EXPRESSION]`
+
+Where `MODEL_KEY` is a single reference to an indexed value on the requested model, and `XPATH_VALUE_EXPRESSION` is evaluated to produce a lookup into that index.
+
+#### Performance:
+
+Generally speaking the performance of key/value queries should be logarithmic to the size of their dataset (as is consistent with a dB index), and each query will execute a single DB request.
+
+#### Models and keys supporting Key/Value Lookups:
+
+`casedb/case`
+* `@case_type`
+* `@status`
+* `@case_id`
+* `index/INDEX_NAME` 
+
+`ledgerdb/ledger`
+* `@entity-id`
+
+Indexed Fixtures
+* Named indexes as provided by the `<schema>` block
+
+Example:
+
+`instance('casedb')/casedb/case[ @case_id = /data/selected_case/id ]/output_value`
+
+### Multi-Key Optimizations
+
+In the case database, any keys other than `index/*` can actually be combined into a single request instead of a request per-predicate. This both saves a DB query, and also prevents the need to read two large query response sets from the db, requiring only the ids of cases which meet both conditions to be returned.
+
+This is only currently meaningful on expressions of the following pattern (pairing `@case_type` and `@status`)
+
+`
+instance('casedb')/casedb/case[@case_type='patient'][@status='open']
+`
+
+but is a primary optimization of the system, as that pattern is followed in most of the high-volume contexts used by apps
+
+### Set Member Optimizations
+
+A set member optimization matches an key value to one of a *set* of potential matching values. This is currently implemented for Case indexes (IE: `index/*`) which sometimes used in contexts where the index needs to be matched to one of many values. 
+
+This optimization follows the pattern
+
+`[selected('value_one value_two value_three', index/*)]`
+
+or 
+
+`[selected(/path/to/space_separated_list, index/*)]`
+
+where the second argument is a valid key (currently only case indexes are supported), and the first argument is a space separated set of strings of which the index may be one.
