@@ -113,8 +113,12 @@ Then the engine identifies which of the candidate references is compatible with 
 Once all candidate references are evaluated, we move on to the next step with our current working set
 
 ```
+Current Working Set:
 /data[1]/state[1]/
 /data[1]/state[3]/
+
+Remaining query to evaluate:
+city[@type='city'][@capital = 'yes']/name
 ```
 
 We'll evaluate each remaining step in the reference (`city[@type='city'][@capital = 'yes']/name`) against this working set. If it any point it is empty, an empty nodeset is returned and evaluation stops.
@@ -150,11 +154,15 @@ Predicates are evaluated depth-first and only if the previous predicate passed f
 /data[1]/state[3]/city[2]/@capital = 'yes' > false
 ```
 
-returning the resulting working nodeset of 
+moving forward with the resulting working nodeset below
 
 ```
+Current Working Set:
 /data[1]/state[1]/city[2]
 /data[1]/state[3]/city[1]
+
+Remaining query to evaluate:
+name
 ```
 
 ### name
