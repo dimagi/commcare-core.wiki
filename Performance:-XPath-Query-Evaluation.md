@@ -182,6 +182,6 @@ or
 
 where the second argument is a valid key (currently only case indexes are supported), and the first argument is a space separated set of strings of which the index may be one.
 
-## Query Planning
+## Advanced Optimizations: Query Planner
 
 There are more complex situations which are optimized by the engine, and generally speaking future additions and changes will be shifted into the [Query Planner](https://github.com/dimagi/commcare-core/wiki/Performance:-Query-Planner), including backporting the existing optimizations into that system.
