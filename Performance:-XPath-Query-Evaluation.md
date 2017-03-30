@@ -63,11 +63,43 @@ After a fairly simple index optimization, the query
 
 `instance('casedb')/case[@case_type='patient'][patient_status = 'new']`
 
-can eliminate required reads for the first predicate, but the remaining query will require a fetch for a potentially large, divided set of remaining case records.
+can eliminate required reads for the first predicate, but the remaining query will still require a fetch for a potentially large, divided set of remaining case records.
 
 ## Optimization Structure
 
 The primary entry point for optimizations occurs in virtual instances at the **root** level.
 
-When evaluating 
+Along with other optimizations which occur along the way (opportunistic caching, etc), the majority of complexity in the performance code occurs when the evaluation context is about to expand the **child** step of a query against a **root** level element. 
+
+For example:
+```
+Current Working Set:
+instance('casedb')/casedb[1]/
+
+Remaining query to evaluate:
+case[@case_type='patient'][@status='open'][is_enrolled='yes']/case_name
+```
+
+Before the evaluation context asks each member of the working set for all "candidate" children to evaluate for processing, it provides the element referenced by the current fully qualified reference the opportunity to instead provide a list of children (in the form of their 'multiplicity', or their child index in a fully qualified reference) which match one or more of the queries.
+
+In this example the Evaluation Context informs the `casedb` root node that it is looking for which of the node's children are named `case` and match the predicate set `[@case_type='patient'][@status='open']`, to which the node would reply with a set of fully qualified references 
+
+```
+Current Working Set:
+instance('casedb')/casedb[1]/case[23]/
+instance('casedb')/casedb[1]/case[24]/
+instance('casedb')/casedb[1]/case[30]/
+instance('casedb')/casedb[1]/case[42]/
+instance('casedb')/casedb[1]/case[49]/
+
+Remaining query to evaluate:
+[is_enrolled='yes']/case_name
+```
+
+which it matched however it can, along with any predicates which *could not* be optimized.
+
+If any predicates remain to be evaluated, the evaluation context filters the current working set that is provided linearly by those predicates and then proceeds to the next step as usual.
+
+## Basic optimizations
+
 
