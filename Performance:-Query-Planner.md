@@ -107,7 +107,7 @@ Keeps a very, small-N cache of models requested super frequently to improve perf
 
 #### Case Group Cache
 
-When handlers or models perform a lookup optimization that returns a large enough set of case ID's (IE: something like `[@case_type = 'patient']` -> `[0, 23, 43, 50]), that set of cases is provided to the CaseGroup cache. This cache can be retrieved again instead of performing the same lookup.
+When handlers or models perform a lookup optimization that returns a large enough set of case ID's (IE: something like `[@case_type = 'patient']` -> `[0, 23, 43, 50]`), that set of cases is provided to the CaseGroup cache. This cache can be retrieved again instead of performing the same lookup.
 
 Additionally, when the case database child model receives a request to inflate a case which is in that group (IE: `db_row: 23` -> `<case>` tree), and needs to load the requisite case object from storage, the platform (on Android, Web Apps, and other SQL backed platforms) will load all matching cases from that group (or some portion of it) at once in order to minimize db requests.
 
@@ -118,13 +118,29 @@ count(db()/case[@case_type = 'patient'][@case_type='open'][enrolled='true'])
 
 -------------
 
+Step 0:
+
+Handled:
+db()/
+
+Current Working Set:
+db()/
+
+Next:
+case[@case_type = 'patient'][@case_type='open']
+
+Context:
+Scope: 1
+Cache:
+-------------
+
 Step 1:
 
 Handled:
 db()/case[@case_type = 'patient'][@case_type='open']
 
 Result (200 matching cases):
-[0, 10, 15, 20,....]
+[0, 10, 15, 20,...]
 
 Current Working Set:
 > db()/case[0]
@@ -135,9 +151,9 @@ db()/case[20]
 Context:
 Scope: 200
 Cache:
-CaseGroupCache:
-groups: [case_patient_open => (0, 10, 15, 20...)]
-cached_cases => Empty
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...)]
+    cached_cases => Empty
 
 -------------
 
@@ -154,8 +170,7 @@ Inflate case[0] ('Query' step in the virtual instance)
 5. retrieve all records (case_0, case_10, case_15, case_20) from DB and store in cached cases
 6. return case_0
 7. inflate case[0]
-
-db()/case[0]/enrolled = 'yes' => true
+8. db()/case[0]/enrolled = 'yes' => true
 
 Current Working Set:
 db()/case[0] => true
@@ -166,9 +181,9 @@ db()/case[20]
 Context:
 Scope: 200
 Cache:
-CaseGroupCache:
-groups: [case_patient_open => (0, 10, 15, 20...)]
-cached_cases => [0 -> case_0, 10 -> case_10, 15 -> case_15, 20 -> case_20...)]
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...)]
+    cached_cases => [0 -> case_0, 10 -> case_10, 15 -> case_15, 20 -> case_20...)]
 
 Step 3:
 
@@ -180,8 +195,7 @@ Inflate case[10] ('Query' step in the virtual instance)
 2. case_10 is in CaseGroupCache.cases
 6. return case_10
 7. inflate case[10]
-
-db()/case[10]/enrolled = 'yes' => false
+8. db()/case[10]/enrolled = 'yes' => false
 
 Current Working Set:
 db()/case[0] => true
@@ -192,9 +206,9 @@ db()/case[20]
 Context:
 Scope: 200
 Cache:
-CaseGroupCache:
-groups: [case_patient_open => (0, 10, 15, 20...)]
-cached_cases => [0 -> case_0, 10 -> case_10, 15 -> case_15, 20 -> case_20...)]
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...)]
+    cached_cases => [0 -> case_0, 10 -> case_10, 15 -> case_15, 20 -> case_20...)]
 
 ... repeat for all members of working set
 ```
