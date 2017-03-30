@@ -68,7 +68,7 @@ Inside of a detail, a config makes a request for
 
 `instance('casedb')/casedb/case[@case_id = '2kfk23432mf24tt']/case_name`
 
-The **root** identifies that it hasn't been primed, and queries the database for just the ID's of all elements and loads a new child object for each. 
+The **root** identifies that it hasn't been primed, and queries the database for just the ID's of all elements and loads a new child object for each. The child objects are not the full element (like a `<case>`) they are placeholders that track that the Nth child of the `<casedb>` root match up to some virtual node and can load that node on demand.
 
 ```
 Session
