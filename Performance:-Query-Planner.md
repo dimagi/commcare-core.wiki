@@ -247,7 +247,7 @@ when `current()` is `db()/case[0]`, the transformation would simply evaluate
 
 `db()/case[@case_id = current()/index/parent]`
  
-By performing `parent` index lookup at the db level for record `0` to get the parent case (say, `1`), and letting the handler proceed with
+By performing a `parent` index lookup at the db level for record `0` to get the parent case (say, `1`), and letting the handler proceed with
 
 `db()/case[1]/filter`
 
@@ -258,6 +258,7 @@ rather than
 * doing a db lookup to match the case by string id
 * reading the `filter` property from that inflated case reference
 
+### Bulk Transforms
 
 ## Implementation Limitations
 
