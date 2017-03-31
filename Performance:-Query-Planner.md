@@ -213,13 +213,45 @@ Cache:
 ... repeat for all members of working set
 ```
 
-## Query Sets
+## Query Set Lookups
 
-Another powerful, but complex, query handler provides the capacity to break down nested queries when 
+Another powerful, but complex, query handler provides the capacity to break down nested queries in ways that avoids retrieving intermediate data from storage. This implementation is currently only implemented with case queries.
+
+The Model Query Lookup Handler scans over a predicate set when profiles are collected to see if it is possible to express the output of a predicate as a simple transform to model that was passed to it.
+
+An example of such a transform would be 
+
+`db()/c[@case_id = current()/index/parent]`
+
+Since the `/index/parent` step is indexed independently, and the @case_id match is indexed independently, there's no reason to evaluate the db lookups for either component. 
+
+Instead the expression is captured as a ModelQueryLookup profile, which is evaluated based on the transformation from one case (represented by `current()`) to another (the parent of that case).
+
+For a more concrete example consider the process of filtering patient cases by a parent case property.
+
+`db()/case[@case_type = 'patient'][@case_type='open'][ db()/case[@case_id = current()/index/parent]/filter = 'yes']`
+
+After the initial evaluation `[@case_type = 'patient'][@case_type='open']` (as seen in examples above), the engine will proceed with a linear scan of matching open patients. 
+
+The engine also provides a cue to the context about the `current` query set, which is to say, the working set of references which are being evaluated (IE: `[0, 5, 10, 15, ...]`). None of those case objects have been fetched from the database yet, but the context knows what their ids will be.
+
+When evaluating the internal predicate
+
+`db()/case[@case_id = current()/index/parent]/filter = 'yes'`
+
+the query set handler identifies that `@case_id = current()/index/parent` can be expressed as a transformation, whereby the id of the case pointed to by the `parent` index of the case represented by the current working reference is retrieved, rather than 
+
+* retrieving the current case 
+* reading its parent value
+* doing a db lookup to match the case by string id
+* reading the `filter` property from that inflated case reference
+
 
 
 
 ## Implementation Limitations
+
+Currently the model set matcher won't provide a set transform/lookup for predicates which transform matches to `index/*`, which could be done with some more static analysis.
 
 The QueryContext or Planner should be providing / tracking significantly more "tuning" information on the current platform. The limits for "bulk" execution were collected heuristically and could be improved on some platforms.
 
