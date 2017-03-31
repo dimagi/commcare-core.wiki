@@ -239,15 +239,23 @@ The engine also provides a cue to the context about the `current` query set, whi
 
 When evaluating the internal predicate
 
-`db()/case[@case_id = current()/index/parent]/filter = 'yes'`
+`c/filter = 'yes'`
 
 the query set handler identifies that `@case_id = current()/index/parent` can be expressed as a transformation.
 
-when `current()` is `db()/case[0]`, the transformation would simply evaluate
+```
+"@case_id ="  <- Identity Lookup
+current()     <- Model Set [current]
+/index/parent <- Index Transform [parent]
 
-`db()/case[@case_id = current()/index/parent]`
+[Identity Lookup of (Model Set-> Index Transform)] = Model Set
+```
+
+So for the first reference evaluated, `current()` is `db()/case[0]`, the transformation would simply evaluate
+
+`db()/case[Identity(Index Transform(Model Set[current[0]]->parent)]`
  
-By performing a `parent` index lookup at the db level for record `0` to get the parent case (say, `1`), and letting the handler proceed with
+By performing a `parent` index lookup at the db level for case record `0` to get the parent case (say, case `1`), and letting the handler proceed with
 
 `db()/case[1]/filter`
 
@@ -258,11 +266,375 @@ rather than
 * doing a db lookup to match the case by string id
 * reading the `filter` property from that inflated case reference
 
-### Bulk Transforms
+Model transforms like this let the queryset lookup handler avoid a significant amount of intermediate inflation and lookups.
+
+Additionally, model transforms chain effectively. So if the example above was doubly nested as a grandparent reference, the query set matcher would be able to identify a two-part transform to the set.
+
+Essentially the output of 
+
+`db()/case[@case_id = current()/index/parent]`
+
+is itself the base of a model set lookup, so it is applicable to transform.
+
+### Structure
+
+The general parse structure of a model set is
+```
+[@case_id = {model set}\{transform}]
+```
+
+where `{model set}` is either recursively defined by that structure or matches
+
+`current()`
+
+Eventually this work can/should be extended to include model sets which match the other key/value patterns, IE:
+
+```
+[index\* = {model set}\{transform}]
+```
+
+```
+[selected({model set}\{transform}, index\*]
+
+```
+
+both of which could fairly easily be extended in the current code, but have not yet been included.
+
+### Bulk Query Set Transforms
+
+The other major improvement gained from query set lookups is similar to the **case group cache** optimization above.
+
+When we are processing model set transforms, we still need to use a db lookup to transform a case reference (row `0`) to its index case (row `1`). While doing these lookups purely at the ID level is more efficient than loading and reading the instance elements, it's still an individual lookup.
+
+Since the inputs to query sets are already primed, however, it's possible for us to perform the transform for every member of a query set to another in a single DB operation, which is a massive performance improvement in situations involving hundreds or thousands of referenced cases.
+
+Returning to the earlier example, the structure of a query set lookup is quite similar to the structure of a **case group cache** lookup
+
+```
+Query:
+`db()/case[@case_type = 'patient'][@case_type='open'][ db()/case[@case_id = current()/index/parent]/filter = 'yes']`
+-------------
+
+Step 0:
+
+Handled:
+db()/
+
+Current Working Set:
+db()/
+
+Next:
+[@case_type = 'patient'][@case_type='open'][ db()/case[@case_id = current()/index/parent]/filter = 'yes']
+
+Context:
+Scope: 1
+Cache:
+-------------
+
+Step 1:
+
+Handled:
+[@case_type = 'patient'][@case_type='open']
+
+Result (200 matching cases):
+[0, 10, 15, 20,...]
+
+Current Working Set:
+db()/case[0]
+db()/case[10]
+db()/case[15]
+db()/case[20]
+...
+Context:
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...)]
+    cached_cases => Empty
+  Model Sets Cache:
+    caches: [current_case: (0, 10, 15, 20....)]
+
+-------------
+
+Step 2:
+
+Linear scan through working set:
+db()/case[0] -> [ db()/case[@case_id = current()/index/parent]/filter = 'yes']
+
+Evaluating:
+db()/case[...inner query...]
+
+Recursive Case Query Triggered to match interior of [] -> Step 2.0
+
+Current Working Set:
+>db()/case[0]
+db()/case[10]
+db()/case[15]
+db()/case[20]
+...
+Context:
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...)]
+    cached_cases => Empty
+  Model Sets Cache:
+    caches: [current_case: (0, 10, 15, 20....)]
+
+-------------
+
+Step 2.0
+
+Query:
+case[@case_id = current()/index/parent]
+
+Working Set: 
+db()/
+
+Context:
+Current: db()/case[0]
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...)]
+    cached_cases => Empty
+  Model Sets Cache:
+    caches: [current_case: (0, 10, 15, 20....)]
+
+-------------
+
+Step 2.1
+
+Predicate Processed:
+case[ModelSetQueryProfile]
+
+ModelSetQueryProfile
+  Model Set Transform(current_i_parent)
+    ModelSet (current_case)
+
+
+Working Set: 
+db()/
+
+Context:
+Current: db()/case[0]
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...)]
+    cached_cases => Empty
+  Model Sets Cache:
+    caches: [current_case: (0, 10, 15, 20....)]
+
+-------------
+
+Step 2.2
+
+Predicate Evaluated:
+case[ModelSetQueryProfile] => 1
+
+Process
+1. Model Set Transform input: 0
+2. Model Set Transform checks for cache (current_i_parent), no cache exists.
+3. Model Set Transform dispatches request to Model Set for set body.
+4. Model Set checks for body (current_case) and returns: (0, 10, 15, 20....)
+5. Model Set Transform queries DB against body (0, 10, 15, 20....), gets transform map (0->1, 10->11, 15->16, 20-21,...)
+6. Model Set Transform caches map (0->1, 10->11, 15->16, 20-21,...) and model set body (1, 11, 16, 21,...)
+6.1 Model Set Transform reports (1, 11, 16, 21,...) to Case Group Result Cache
+7. Model Set Transform checks map for input 0
+8. Model Set Transform returns transformed id 1
+
+Recursive Step Ends.
+
+Final Nodeset: 
+db()/case[1]
+
+Context:
+Current: db()/case[0]
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...),
+             case_patient_open_i_parent => (1, 11, 16, 21,...)]
+    cached_cases => Empty
+  Model Sets Cache:
+    caches: [current_case: body(0, 10, 15, 20....),
+             current_i_parent: map(0->1, 10->11, 15->16, 20->21....), body(1, 11, 16, 21)]
+
+-------------
+
+Step 3: 
+
+Evaluated:
+db()/case[0] -> [ db()/case[1]/filter = 'yes'] -> true
+
+db()/case[1] inflated from storage, triggering case group bulk fetch for case_patient_open_i_parent
+
+Next: 
+db()/case[10] 
+
+Current Working Set:
+db()/case[0] => true
+> db()/case[10]
+db()/case[15]
+db()/case[20]
+...
+Context:
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...),
+             case_patient_open_i_parent => (1, 11, 16, 21,...)]
+    cached_cases => [1 -> case_1, 11 -> case_11, 16 -> case_16, 21 -> case_21...)]
+  Model Sets Cache:
+    caches: [current_case: body(0, 10, 15, 20....),
+             current_i_parent: map(0->1, 10->11, 15->16, 20->21....), body(1, 11, 16, 21)]
+
+Step 4:
+
+Linear scan through working set:
+db()/case[10- -> [ db()/case[@case_id = current()/index/parent]/filter = 'yes']
+
+Evaluating:
+db()/case[...inner query...]
+
+Recursive Case Query Triggered to match interior of [] -> Step 4.0
+
+Current Working Set:
+>db()/case[0]
+> db()/case[10]
+db()/case[15]
+db()/case[20]
+...
+Context:
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...),
+             case_patient_open_i_parent => (1, 11, 16, 21,...)]
+    cached_cases => [1 -> case_1, 11 -> case_11, 16 -> case_16, 21 -> case_21...)]
+  Model Sets Cache:
+    caches: [current_case: body(0, 10, 15, 20....),
+             current_i_parent: map(0->1, 10->11, 15->16, 20->21....), body(1, 11, 16, 21)]
+
+-------------
+
+Step 4.0
+
+Query:
+case[@case_id = current()/index/parent]
+
+Working Set: 
+db()/
+
+Context:0
+Current: db()/case[10]
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...),
+             case_patient_open_i_parent => (1, 11, 16, 21,...)]
+    cached_cases => [0 -> case_1, 11 -> case_11, 16 -> case_16, 21 -> case_21...)]
+  Model Sets Cache:
+    caches: [current_case: body(0, 10, 15, 20....),
+             current_i_parent: map(0->1, 10->11, 15->16, 20->21....), body(1, 11, 16, 21)]
+
+-------------
+
+Step 4.1
+
+Predicate Processed:
+case[ModelSetQueryProfile]
+
+ModelSetQueryProfile
+  Model Set Transform(current_i_parent)
+    ModelSet (current_case)
+
+
+Working Set: 
+db()/
+
+Context:
+Current: db()/case[10]
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...),
+             case_patient_open_i_parent => (1, 11, 16, 21,...)]
+    cached_cases => [1 -> case_11, 11 -> case_11, 16 -> case_16, 21 -> case_21...)]
+  Model Sets Cache:
+    caches: [current_case: body(0, 10, 15, 20....),
+             current_i_parent: map(0->1, 10->11, 15->16, 20->21....), body(1, 11, 16, 21)]
+
+-------------
+
+Step 4.2
+
+Predicate Evaluated:
+case[ModelSetQueryProfile] => 11
+
+Process
+1. Model Set Transform input: 10
+2. Model Set Transform checks for cache (current_i_parent), cache exists.
+3. Model Set Transform retrieves cached value (10->11)
+8. Model Set Transform returns transformed id 11
+
+Recursive Step Ends.
+
+Final Nodeset: 
+db()/case[11]
+
+Context:
+Current: db()/case[10]
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...),
+             case_patient_open_i_parent => (1, 11, 16, 21,...)]
+    cached_cases => Empty
+  Model Sets Cache:
+    caches: [current_case: body(0, 10, 15, 20....),
+             current_i_parent: map(0->1, 10->11, 15->16, 20->21....), body(1, 11, 16, 21)]
+
+-------------
+
+Step 5: 
+
+Evaluated:
+db()/case[10] -> [ db()/case[11]/filter = 'yes'] -> false
+
+db()/case[10] inflated from storage by retrieving case from cached_cases.
+
+Next: 
+db()/case[15] 
+
+Current Working Set:
+db()/case[0] => true
+[removed[ db()/case[10] => false
+> db()/case[15]
+db()/case[20]
+...
+Context:
+Scope: 200
+Cache:
+  CaseGroupCache:
+    groups: [case_patient_open => (0, 10, 15, 20...),
+             case_patient_open_i_parent => (1, 11, 16, 21,...)]
+    cached_cases => [1 -> case_11, 11 -> case_11, 16 -> case_16, 21 -> case_21...)]
+  Model Sets Cache:
+    caches: [current_case: body(0, 10, 15, 20....),
+             current_i_parent: map(0->1, 10->11, 15->16, 20->21....), body(1, 11, 16, 21)]
+
+
+
+... repeat for all members of working set
+```
 
 ## Implementation Limitations
 
 Currently the model set matcher won't provide a set transform/lookup for predicates which transform matches to `index/*`, which could be done with some more static analysis.
+
+The model query set matcher also doesn't match across model boundaries (between cases and fixtures, say), and currently is only implemented for cases, although it would be easy to extend that pattern.
 
 The QueryContext or Planner should be providing / tracking significantly more "tuning" information on the current platform. The limits for "bulk" execution were collected heuristically and could be improved on some platforms.
 
