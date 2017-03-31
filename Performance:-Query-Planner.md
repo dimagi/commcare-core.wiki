@@ -227,6 +227,8 @@ Since the `/index/parent` step is indexed independently, and the @case_id match 
 
 Instead the expression is captured as a ModelQueryLookup profile, which is evaluated based on the transformation from one case (represented by `current()`) to another (the parent of that case).
 
+### Example 
+
 For a more concrete example consider the process of filtering patient cases by a parent case property.
 
 `db()/case[@case_type = 'patient'][@case_type='open'][ db()/case[@case_id = current()/index/parent]/filter = 'yes']`
@@ -239,14 +241,22 @@ When evaluating the internal predicate
 
 `db()/case[@case_id = current()/index/parent]/filter = 'yes'`
 
-the query set handler identifies that `@case_id = current()/index/parent` can be expressed as a transformation, whereby the id of the case pointed to by the `parent` index of the case represented by the current working reference is retrieved, rather than 
+the query set handler identifies that `@case_id = current()/index/parent` can be expressed as a transformation.
 
-* retrieving the current case 
-* reading its parent value
+when `current()` is `db()/case[0]`, the transformation would simply evaluate
+
+`db()/case[@case_id = current()/index/parent]`
+ 
+By performing `parent` index lookup at the db level for record `0` to get the parent case (say, `1`), and letting the handler proceed with
+
+`db()/case[1]/filter`
+
+rather than 
+
+* retrieving the current case and inflate the `<case>` reference
+* reading its `index/parent` value
 * doing a db lookup to match the case by string id
 * reading the `filter` property from that inflated case reference
-
-
 
 
 ## Implementation Limitations
