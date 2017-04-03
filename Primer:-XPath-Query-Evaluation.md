@@ -121,7 +121,7 @@ Remaining query to evaluate:
 city[@type='city'][@capital = 'yes']/name
 ```
 
-We'll evaluate each remaining step in the reference (`city[@type='city'][@capital = 'yes']/name`) against this working set. If it any point it is empty, an empty nodeset is returned and evaluation stops.
+We'll evaluate each remaining step in the reference (`city[@type='city'][@capital = 'yes']/name`) against this working set. If at any point it is empty, an empty nodeset is returned and evaluation stops.
 
 ### city
 
