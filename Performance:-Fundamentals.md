@@ -26,7 +26,7 @@ A few aspects of how CommCare performs operations are useful to consider as the 
 
 #### Record Retrieval, Deserialization, and Inflation
 
-CommCare hosts most of its internal database records as row with a set of column-level indexed metadata along with a "blob" of bytes that represent the full record. 
+CommCare hosts most of its internal database records as rows with a set of column-level indexed metadata along with a "blob" of bytes that represent the full record. 
 
 A **case** for instance, is stored as
 
