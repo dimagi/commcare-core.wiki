@@ -133,6 +133,7 @@ Supported properties:
          * This will draw the text "freezing" and "boiling" at the 0 and 100 mark on the y axis, respectively.
    * x-labels-time-format: Format for displaying time-based labels. This must be a string recognizable to D3 (see [https://github.com/mbostock/d3/wiki/Time-Formatting](https://github.com/mbostock/d3/wiki/Time-Formatting)). Defaults to "%Y-%m-%d." Relevant only for time graphs, and only if x-labels is a single number (or x-labels is unspecified).
 * show-axes: defaults to true
+* show-data-labels: defaults to false. If true, each point or bar in each data series (see `is-data`) will have its value displayed in text right above it.
 * show-grid: defaults to true
 * show-legend: defaults to false
 * stack: If true, multiple series will be displayed as stacked bars, rather than bars next to each other. Defaults to false.
