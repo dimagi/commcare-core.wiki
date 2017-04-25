@@ -1,39 +1,39 @@
-CommCare, CommCare ODK, and OpenDataKit.collect are open source projects and sre available under the Apache 2.0 license.
+CommCare and CommCare Android are open source projects and are available under the Apache 2.0 license.
 
 In order to submit patches, contributors must sign an agreement, in which they give over their copyright to the foundation that manages the licensing of the project. These agreements are available for [Individuals](https:*docs.google.com/a/dimagi.com/forms/d/1LjN0KQxVzzT9eluCM8Kg-jIHesixs4Xk03YKqMSBaik/edit) and [Corporations](https:*docs.google.com/forms/d/1B0sQ1rMAtmf5GENvGCZHlztK-kJmcivxCXE7V3feYS0/viewform). Agreements are required before patches are approved.
 
-All new code submitted to the CommCare/CommCare ODK/OpenDataKit.collect project must be code reviewed and approved by the project's core committers. The process is as follows. (Note that this is written for the commcare repository, but the process is the same for the commcare-odk and opendatakit.collect repositories).
+All new code submitted to the CommCare/CommCare Android project must be code reviewed and approved by the project's core committers. The process is as follows. (Note that this is written for the commcare-core repository, but the process is the same for the commcare-android repository).
 
 **Outdated, should be updated to reflect git**
 
-1. A developer clones http:*bitbucket.org/commcare/commcare or http://bitbucket.org/commcare/commcare-odk or http:*bitbucket.org/commcare/opendatakit.collect and makes changes to the code base.
+1. A developer clones https://github.com/dimagi/commcare-core or https://github.com/dimagi/commcare-android and makes changes to the code base.
 
-* cloning trunk: `hg clone http://bitbucket.org/commcare/commcare;`
+* cloning trunk: `git clone https://github.com/dimagi/commcare-core;`
 
 * editing files: `vi MyClass.java;`
 
-* adding useful message: `hg commit -m "Changing MyClass";`
+* adding useful message: `git commit -m "Changing MyClass";`
 
 2. Once the developer finished development, they must prepare the code for review. If there are new files, you must merge and commit the changes. If there are conflicts, they must be resolved.
 
-* ensuring latest files from trunk: `hg pull http://bitbucket.org/commcare/commcare;`
+* ensuring latest files from trunk: `git clonehttps://github.com/dimagi/commcare-core;`
                                                
-* if there are new files, merge and commit changes: `hg merge tip; hg commit -m "Merging new files";`
+* if there are new files, merge and commit changes: `git merge; git commit -m "Merging new files";`
 
 * if there are conflicts, edit the files and resolve:
 ```
 vi MyClass.java;
-hg resolve -m MyClass.java;
-hg commit -m "Resolving conflicts";
+git resolve -m MyClass.java;
+git commit -m "Resolving conflicts";
 ```
 
-3. Push the patch to http://bitbucket.org/commcare/commcare. It must be a singular revision on the 'default' branch and you must try to create a remote head. For reasons explained below, your code will be automatically rejected if you do not follow these rules.
+3. Push the patch to https://github.com/dimagi/commcare-core. It must be a singular revision on the 'master' branch and you must try to create a remote head. For reasons explained below, your code will be automatically rejected if you do not follow these rules.
 
-Assuming repo is up to date, create remote head and push only one revision: `hg push -f -r default http://bitbucket.org/commcare/commcare`
+Assuming repo is up to date, create remote head and push only one revision: `git push -f -r default https://github.com/dimagi/commcare-core`
 
     Ensure you are up to date. You must merge with the latest code from trunk before submission. 
 
-    Use the 'default' branch. This is Mercurial best practice and it prevents trunk from being polluted. 
+    Use the 'master' branch. This is Git best practice and it prevents trunk from being polluted. 
 
     Create remote heads. Every patch currently under review is a separate head in this repository so patches do not block. Use the -f switch on the command line or the force push checkbox in TortoiseHg. 
 
