@@ -1,6 +1,7 @@
 ## Change Log
 * CommCare 2.12 - Added the concept of "extension" indices affecting syncing
 * CommCare 2.35 - Added new optional parameters `device_id`, `user_id` to the sync request to facilitate edge cases
+* CommCare 2.38 - OpenRosa Request header should now default to 2.1 to enable the receipt of multiple indexed fixtures.
 
 ### Server Device Communication Modes
 
