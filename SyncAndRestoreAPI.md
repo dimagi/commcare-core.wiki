@@ -168,3 +168,12 @@ Compatible servers should provide a URL which can be be queried with a GET reque
 | `user_id` | The ID of the restoring user. Helpful for resolving ambiguity | yes|
 
 The server should respond with an XML payload as specified in the [[OpenRosaRequest API|https://bitbucket.org/javarosa/javarosa/wiki/OpenRosaRequest]] with the appropriate transactions for the sync action. 
+
+CommCare recognizes the following OpenRosaRequest versions, provided as an `X-OpenRosa-Version` header in HTTP requests
+
+| X-OpenRosa-Version | Description | Default as Of |
+| 1.0 | Base sync semantics | 2.0 |
+| 2.0 | Signals that the device can process Asynchronous responses | 2.29 |
+| 2.1 | Minor release to signal CommCare 2.38 or above  | 2.38 |
+
+
