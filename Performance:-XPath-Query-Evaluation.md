@@ -144,6 +144,7 @@ Generally speaking the performance of key/value queries should be logarithmic to
 * `@case_type`
 * `@status`
 * `@case_id`
+* `@owner_id` <- Since 2.36
 * `index/INDEX_NAME` 
 
 `ledgerdb/ledger`
