@@ -1,7 +1,5 @@
 **NOTE:** This is a preliminary spec in-planning and shouldn't be considered live in any version of the platform.
 
-# Test
-
 A form can support a very limited capacity to perform a live HTTP request for a value and inject that response into the form. This spec/example will demonstrate what components are associated with the request and how they work.
 
 This support is structured as a partial implementation of the XForms 1.1 spec, and the implemented elements match that specification.
