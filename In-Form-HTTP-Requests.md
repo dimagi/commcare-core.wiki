@@ -52,7 +52,9 @@ When `/data/request_params` is used as the reference for the request, the url st
 
 ## Submission Definition
 
-The structure of the request will need to be encoded in the XForm's `<model>` as a `<submission>` element. Only the following submission structure is currently supported (dynamic parameters are defined with empty bodies)
+The structure of the request will need to be encoded in the XForm's `<model>` as a `<submission>` element. This element does not encode a specific action, but rather provides a template of an action which will be performed on request.
+
+Only the following submission structure is currently supported (dynamic parameters are defined with empty bodies)
 
 ```
 <submission id="" resource="" ref="" targetref="" method="get" replace="text" mode="synchronous" />
