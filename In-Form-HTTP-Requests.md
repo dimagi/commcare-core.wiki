@@ -4,7 +4,7 @@ A form can support a very limited capacity to perform a live HTTP request for a 
 
 This support is structured as a partial implementation of the XForms 1.1 spec, and the implemented elements match that specification.
 
-# Endpoint Requirements
+## Endpoint Requirement and HTTP Request Details
 
 The only compatible endpoint and response format currently supported is an HTTP GET request which returns a raw text response. For our example, we will assume that the endpoint is defined as 
 
@@ -14,9 +14,25 @@ and that the response is the flat value
 
 `server_response`
 
-CommCare will provide whatever authentication is requested from the currently logged in user.
+### Authentication
 
-# Parameters
+CommCare will provide whatever authentication is requested using the credentials of the currently logged in user.
+
+### Request Structure Details
+
+The HTTP timeout is unspecified by the XForm specification, and will rely on the default timeout used by the platform.
+
+### Response details
+
+The response must contain a valid XML text value which can be set as the value of the target ref. If the response contains text which would be invalid as the body of an XML text value (like an un-escaped `<`), it will be treated as an error in the outcomes below.
+
+### Outcomes
+
+A 200 response containing a valid string will result in the request completing its lifecycle and setting the value in the form.
+
+Any other response, error, or other outcome will result in the triggering event completing with *no* other side effects (no values set, no additional events produced). This means that forms must be capable of functioning without input from the request/response layer.
+
+## Parameters
 
 The request can support providing HTTP URL Parameters. In order to do so, the parameters (name/value) must be provided as child elements of an instance element in the form.
 
@@ -34,7 +50,7 @@ Example:
 When `/data/request_params` is used as the reference for the request, the url string requested will be
 `https://example.com/request?param1=value1&param2=value2`
 
-# Submission Definition
+## Submission Definition
 
 The structure of the request will need to be encoded in the XForm's `<model>` as a `<submission>` element. Only the following submission structure is currently supported (dynamic parameters are defined with empty bodies)
 
@@ -55,7 +71,7 @@ For our example, the submission definition will be:
 <submission id="http_request_id" method="get" resource="https://example.com/request" ref="/data/request_params" replace="text" targetref="/data/landing_for_response" mode="synchronous" />
 
 ```
-# Event Structure
+## Event Structure
 
 The `<submission>` template is not an action in the form, and thus one must be provided to trigger the HTTP request. 
 
@@ -76,7 +92,7 @@ Example:
 
 # End-to-End Example and Lifecycle Description
 
-Example XForm:
+## Example XForm
 ```
 <html>
   <model>
@@ -104,6 +120,19 @@ Example XForm:
   </body>
 </html>
 ```
+
+## Timing and Event Flow
+
+1. Form Opened
+1. Event: `xforms-ready` fired for form
+1. Action: `send` triggered by event
+ * `send` action retrieves `<submission>` template based on ID `http_request_id`
+ * `/data/request_params` looked up, child nodes evaluated
+ * HTTP Request opened for: `https://example.com/request?param1=value1&param2=value2`
+ * 200 Response returned
+ * Response Body parsed, result text `server_response` is read a the response
+ * targetref `/data/landing_for_response` is evaluated
+ * `<landing_for_response>` element is populated with the value: `<landing_for_response>server_response</landing_for_response>`
 
 
 
