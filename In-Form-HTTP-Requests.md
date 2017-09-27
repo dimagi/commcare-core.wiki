@@ -134,7 +134,7 @@ Example:
     1. HTTP Request opened for: `https://example.com/request?param1=value1&param2=value2`
     1. 200 Response returned
     1. Response Body parsed, result text `server_response` is read a the response
-    1. targetref `/data/landing_for_response` is evaluated
+    1. The targetref element `/data/landing_for_response` is identified in the form
     1. `<landing_for_response>` element is populated with the value: `<landing_for_response>server_response</landing_for_response>`
 1. Form Initialized
 1. First question displayed with prompt "The server responded with server_response"
