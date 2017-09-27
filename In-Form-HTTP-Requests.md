@@ -123,7 +123,8 @@ Example:
 
 ## Timing and Event Flow
 
-1. Form Opened
+### Successful Request
+1. Form Opened. Form initialization starts
 1. Event: `xforms-ready` fired for form
 1. Action: `send` triggered by event
     1. `send` action retrieves `<submission>` template based on ID `http_request_id`
@@ -133,6 +134,17 @@ Example:
     1. Response Body parsed, result text `server_response` is read a the response
     1. targetref `/data/landing_for_response` is evaluated
     1. `<landing_for_response>` element is populated with the value: `<landing_for_response>server_response</landing_for_response>`
+1. Form Initialized
+1. First question displayed with prompt "The server responded with server_response"
 
-
-
+### Failed Request
+1. Form Opened. Form initialization starts
+1. Event: `xforms-ready` fired for form
+1. Action: `send` triggered by event
+    1. `send` action retrieves `<submission>` template based on ID `http_request_id`
+    1. `/data/request_params` looked up, child nodes evaluated
+    1. HTTP Request opened for: `https://example.com/request?param1=value1&param2=value2`
+    1. Request times out
+    1. `send` action is aborted. No form values are changed
+1. Form Initialized
+1. First question displayed with prompt "The server responded with "
