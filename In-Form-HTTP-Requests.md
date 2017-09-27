@@ -4,6 +4,10 @@ A form can support a very limited capacity to perform a live HTTP request for a 
 
 This support is structured as a partial implementation of the XForms 1.1 spec, and the implemented elements match that specification.
 
+## Support Expectations
+
+This spec defines the expectation of how platforms which support HTTP requests will function. On platforms where no HTTP request support is available, the expectation will be that `<send>` actions are simply no-ops, which matches the current output on a supported system where the request fails.
+
 ## Endpoint Requirement and HTTP Request Details
 
 The only compatible endpoint and response format currently supported is an HTTP GET request which returns a raw text response. For our example, we will assume that the endpoint is defined as 
