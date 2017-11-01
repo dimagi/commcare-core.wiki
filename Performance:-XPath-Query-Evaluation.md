@@ -132,6 +132,10 @@ These lookups **must** be in the format
 
 `[MODEL_KEY = XPATH_VALUE_EXPRESSION]`
 
+or
+
+`[MODEL_KEY != XPATH_VALUE_EXPRESSION]`
+
 Where `MODEL_KEY` is a single reference to an indexed value on the requested model, and `XPATH_VALUE_EXPRESSION` is evaluated to produce a lookup into that index.
 
 #### Performance:
