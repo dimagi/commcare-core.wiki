@@ -127,17 +127,17 @@ would require a setup like
 ```
 nodeset:
 instance('locations')/locations/location[@type = 'client'][count(
-    instance('casedb')/casedb/case[@case_type = 'voucher'][location_assigned = current()/@id]
+    instance('casedb')/casedb/case[@case_type = 'invoice'][location_assigned = current()/@id]
                                                                 ) > 0]
 
 Location:
 ./name
 
 Open Invoices:
-count(instance('casedb')/casedb/case[@case_type = 'voucher'][location_assigned = current()/@id])
+count(instance('casedb')/casedb/case[@case_type = 'invoice'][location_assigned = current()/@id])
 
 Total Amount:
-sum(instance('casedb')/casedb/case[@case_type = 'voucher'][location_assigned = current()/@id]/total)
+sum(instance('casedb')/casedb/case[@case_type = 'invoice'][location_assigned = current()/@id]/total)
 ```
 
 Which breaks down to be quite repetitive (and thus easy to commit mistakes on), and also being very, very difficult to optimize, since the app needs to count assigned locations in 3 different places. Each of those counts requires a full walk of the voucher set.
@@ -146,7 +146,7 @@ In the new paradigm this could be expressed as
 
 ```
 nodeset:
-instance('casedb')/casedb/case[@case_type = 'voucher']
+instance('casedb')/casedb/case[@case_type = 'invoice']
 
 reduction step:
    group-by: ./location_assigned
@@ -163,6 +163,9 @@ $count
 Total Amount:
 $total
 ```
+
+This process only requires a linear walk that is as large as the set of invoices cases.
+
 
 ### Implementation Notes/Usage Details
 
