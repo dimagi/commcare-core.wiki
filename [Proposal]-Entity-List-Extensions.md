@@ -108,17 +108,75 @@ In the first example, `$total_amount` is provided for a given `reduction_id` by 
 
 In the second example, the `first_invoice_due` value is set to the smallest date value for any of the cases matching the `reduction_id` meet the condition. 
 
+#### Full Example
+
+Imagine a set of cases exists of type `invoice`, where each invoice is recorded against a potentially large list of locations, which are represented by a fixture.
+
+A reasonable task would be to show a list of locations with a count of invoices open against them where only locations with open invoices are included, such as
+
+```
+Location | Open Invoices | Total Amount
+---------------------------------------
+Central  |             3 |         $120
+West     |             1 |         $100
+North    |             2 |          $80
+```
+
+would require a setup like
+
+```
+nodeset:
+instance('locations')/locations/location[@type = 'client'][count(
+    instance('casedb')/casedb/case[@case_type = 'voucher'][location_assigned = current()/@id]
+                                                                ) > 0]
+
+Location:
+./name
+
+Open Invoices:
+count(instance('casedb')/casedb/case[@case_type = 'voucher'][location_assigned = current()/@id])
+
+Total Amount:
+sum(instance('casedb')/casedb/case[@case_type = 'voucher'][location_assigned = current()/@id]/total)
+```
+
+Which breaks down to be quite repetitive (and thus easy to commit mistakes on), and also being very, very difficult to optimize, since the app needs to count assigned locations in 3 different places. Each of those counts requires a full walk of the voucher set.
+
+In the new paradigm this could be expressed as
+
+```
+nodeset:
+instance('casedb')/casedb/case[@case_type = 'voucher']
+
+reduction step:
+   group-by: ./location_assigned
+   folds:
+     count: count + 1
+     total: total + ./amount
+
+Location:
+instance('locations')/locations/location[@id = $reduction_id]/name
+
+Open Invoices:
+$count
+
+Total Amount:
+$total
+```
+
 ### Implementation Notes/Usage Details
 
 Since the full list will need to be evaluated at least one time before each folded variable is set, this format will require at least two passes over the full list of values. One pass which occurs over the full `input[]` nodeset to produce the folded variables, and then another over the elements of the nodeset which represent their unique `reduction_id`.
 
 The `<reduce>` block variables will **only** be available within their own `fold` function, or to the entity item itself  (<field> and <variable> tags) after the reduce step has completed, they cannot be referenced in their intermediate state by the other variable definitions during the reduce step.
 
-Since it is very likely that there will be a transform from the `reduction_id` to another set of models (Say, mapping a list of child cases to a set of parent cases), after the `reduce` step completes, it is essential for platform implementations to register `current()/$reduction_id` as a model set.
+Since it is very likely that there will be a transform from the `reduction_id` to another set of models (Say, mapping a list of child cases to a set of parent cases), after the `reduce` step completes, it is essential for platform implementations to register `$reduction_id` as a model set.
 
 ## Commentary
 
 CS: Currently the most important issue here is that we're moving to a world where we have *better* static assumptions about what data is represented by <datum> selections, and this potentially gets us further away. In HQ for instance we'd likely define the nodeset in the short term as a case select over children, but the output case would end up being a parent case, which would be super confusing, and likely needs to be accounted for somewhere in the data structure.
+
+CS: We probably need to allow for a **filter** over the reduced set transform in this, but it's unclear precisely where it is best applied. Probably after reduction, but potentially would be relevant before :/
 
 ### Performance
 
