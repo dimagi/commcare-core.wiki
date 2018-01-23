@@ -31,26 +31,20 @@ The list of expected headers to be included in an OpenRosa response (regardless 
 When a response is issued from an OpenRosa server, the format of the response payload will often be defined by the specific API (Form List, for instance). However, APIs which are fundamentally transactional (user registration, form submission, etc) all contain similar semantics. As such, they will utilize a shared XML Envelope of the format
 
 {{{
-#!xml
-
      <OpenRosaResponse xmlns="http://openrosa.org/http/response" items=""> <!-- items: Optional number of how many payloads are included in this envelope -->
          <message nature=""/>                                              <!-- 0 or 1: message payload to be displayed to the user. Nature is an optional tag to group messages by type -->
          <*/>                                                              <!-- 0 or many: additional payloads to be parsed per platform-->
      </OpenRosaResponse>
-
 }}}
 
 For Example:
 
 {{{
-#!xml
-
     <OpenRosaResponse xmlns="http://openrosa.org/http/response" items="3">
         <message nature="submit_success">Some message to be displayed to the user</message>
         <Registration xmlns="http://example.org/user/registration"/> <!-- optional -->
         <!--... Some platform specific response ...-->
     </OpenRosaResponse>
-
 }}}
 
 API's using this response can then include their namespaced payload inside of the response. This response should be handled in a unified way on the client, regardless of the specific submission. IE: Any time an OpenRosa response envelope is received, any of its payloads should be parsed properly. 
@@ -64,8 +58,6 @@ The {{{message}}} component of a response envelope should be returned (if possib
 As an example, if a server submits 4 xforms, and receives the responses
 
 {{{
-#!xml
-
     <OpenRosaResponse xmlns="http://openrosa.org/http/response">
         <message nature="submit_success">Thanks, you've submitted 4 forms today </message>
 ...
