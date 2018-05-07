@@ -131,6 +131,12 @@ Supported properties:
          * This will draw the labels "1", "3", and "5" at those points on the y axis.
       * <text id="y-labels"><value>{ "0": "freezing", "100": "boiling" }</value></text>
          * This will draw the text "freezing" and "boiling" at the 0 and 100 mark on the y axis, respectively.
+   * Configuring labels can get complicated quickly. Suggestions:
+      * Test out your JSON in an [online validator](https://jsonlint.com/) before entering it in CommCare.
+      * You can use XPath calculations for labels, but remember that ultimately your calculation needs to produce a string value that is a legal JSON expression. This leads to calculations that are heavy on `concat`. For example:
+      * Imagine you wanted to set three labels: 0, 10, and a random number between 0 and 10.
+      * You'd want to use the array format, ultimately generating something like `[0, 3.432987, 10]` for the graph, but using the `random()` function to generate the middle number.
+      * To do this, you can use `concat` and `random` to generate the string: `concat('[0, ', random() * 10, ', 10]')`
    * x-labels-time-format: Format for displaying time-based labels. This must be a string recognizable to D3 (see [https://github.com/mbostock/d3/wiki/Time-Formatting](https://github.com/mbostock/d3/wiki/Time-Formatting)). Defaults to "%Y-%m-%d." Relevant only for time graphs, and only if x-labels is a single number (or x-labels is unspecified).
 * show-axes: defaults to true
 * show-data-labels: defaults to false. If true, each point or bar in each data series (see `is-data`) will have its value displayed in text right above it.
