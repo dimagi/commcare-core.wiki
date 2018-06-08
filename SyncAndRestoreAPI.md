@@ -98,13 +98,13 @@ When the next synchronization action occurs, the user will submit **u<sub>t<sub>
 
 **c<sub>l<sub>N</sub></sub>** (The set of cases that the user should have after the last sync, N)
 
-+
+\+
 
 **c<sub>l<sub>d_N</sub></sub>** (The set of cases that were changed only by the user in transactions tagged by **u<sub>t<sub>N</sub></sub>**)
 
 ]
 
-+
+\+
 
 **c<sub>l<sub>N+1</sub></sub>** (The set of cases which were modified by the server and need to be updated on the phone)
 
