@@ -7,5 +7,9 @@ CommCare submissions should contain additional headers with requests
 | Header                     | Value                | Details                                                                    |
 |----------------------------|----------------------|----------------------------------------------------------------------------|
 | `X-OpenRosa-Version`         | `3.0`                  |                                                                            |
-| `X-CommCareHQ-LastSyncToken | Last Successful Sync | Outlined [Here](https://github.com/dimagi/commcare-core/wiki/SyncAndRestoreAPI`) |
+| `X-CommCareHQ-LastSyncToken` | Last Successful Sync | Outlined [Here](https://github.com/dimagi/commcare-core/wiki/SyncAndRestoreAPI) |
 | `x-openrosa-deviceid`        | current device id    | Unique identifier for the physical device underneath the runtime           |
+
+## Responses
+
+Form submission requests can have 
