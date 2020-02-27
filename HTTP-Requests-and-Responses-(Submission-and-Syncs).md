@@ -41,4 +41,4 @@ The body of the HTTP response must contain a JSON document with two elements
 }
 ```
 
-Upon receiving a `406` response, the should first attempt to retrieve a message from the localization engine matching the translation key provided from `error` and present that message in the appropriate locale. If no such translation exists, the app should present the raw `default_response` to the user.
+Upon receiving a `406` response, the app should first attempt to retrieve a message from the localization engine matching the translation key provided from `error` and present that message in the appropriate locale. If no such translation exists, the app should present the raw `default_response` to the user.
