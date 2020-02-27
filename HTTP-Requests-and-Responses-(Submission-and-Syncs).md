@@ -14,16 +14,30 @@ CommCare submissions should contain additional headers with requests
 
 ## Semantic Response Codes
 
-CommCare servers will issue special response codes to indicate action should be taken on device. This table outlines expected response codes and how the device should manage the response.
+CommCare servers will issue special response codes to indicate action should be taken on the client. This table outlines expected response codes and how the client should manage the response.
 
 | Code                     | API                | Meaning / Details                                                                    |
 |----------------------------|----------------------|----------------------------------------------------------------------------|
-| `202` | Sync | Triggers the Asynchronous Restore process |
-| `412` | Sync | An incremental sync is not possible. The device should perform a non-incremental sync and clear the local state before applying the payload. |
-| `422` | Form Submission | The submitted form payload is invalid and cannot be processed by the server. The device should **not** attempt to send again. An OpenRosaResponse message with the nature `processing_failure` will describe the issue. |
-| [`429`](#rate-limiting) | Multiple | Rate Limiting: The server is not currently accepting this type of request from this specific device or user |
+| [`202`](#asynchronous-restore) | Sync | A Sync response is being calculated, and the request should be retried after a delay |
+| `412` | Sync | An incremental sync is not possible. The client should perform a non-incremental sync and clear the local state before applying the payload. |
+| `422` | Form Submission | The submitted form payload is invalid and cannot be processed by the server. The client should **not** attempt to send this form again. An OpenRosaResponse message with the nature `processing_failure` will describe the issue. |
+| [`429`](#rate-limiting) | Multiple | Rate Limiting: The server is not currently accepting this type of request from this specific client or user |
 | [`503`](#rate-limiting) | Multiple | Rate Limiting: The server is over capacity and not currently accepting this type of request |
 | [`406`](#user-actionable-errors) | Multiple | The server cannot complete the request issued, and the user needs to take a direct action based on a message provided |
+
+## Asynchronous Restore
+
+When the server provides a `202` response to a sync request, it is signaling that the sync payload is being processed, and that the request should be retried later to retrieve the full response or measure progress on its generation.
+
+Async `202` restore responses should contain an HTTP Header `Retry-After` with an integer value describing amount of time (in seconds) that the client should wait before re-submitting the request. This time internal doesn't signal when the server anticipates a response being available, but simply when the client should check in on whether it is.
+
+The body of a `202` response can contain an OpenRosaResponse with a transaction to signal progress in preparing the sync data
+
+```
+     <Sync xmlns="http://commcarehq.org/sync">
+           <progress done="55" total="10000"/>
+     </Sync>
+```
 
 ## Rate Limiting
 
