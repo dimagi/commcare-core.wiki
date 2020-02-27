@@ -31,12 +31,16 @@ When the server provides a `202` response to a sync request, it is signaling tha
 
 Async `202` restore responses should contain an HTTP Header `Retry-After` with an integer value describing amount of time (in seconds) that the client should wait before re-submitting the request. This time internal doesn't signal when the server anticipates a response being available, but simply when the client should check in on whether it is.
 
-The body of a `202` response can contain an OpenRosaResponse with a transaction to signal progress in preparing the sync data
+If a `202` response includes a body, it should contain an OpenRosaResponse. That response should be parsed for a transaction to signal progress in preparing the sync data
 
 ```
+<?xml version="1.0" encoding="UTF-8"?> 
+<OpenRosaResponse xmlns="http://openrosa.org/http/response"> 
+     <message nature="ota_restore_pending">Optional restore message</message>
      <Sync xmlns="http://commcarehq.org/sync">
            <progress done="55" total="10000"/>
      </Sync>
+</OpenRosaResponse>
 ```
 
 ## Rate Limiting
