@@ -29,7 +29,7 @@ CommCare servers will issue special response codes to indicate action should be 
 
 When the server provides a `202` response to a sync request, it is signaling that the sync payload is being processed, and that the request should be retried later to retrieve the full response or measure progress on its generation.
 
-Async `202` restore responses should contain an HTTP Header `Retry-After` with an integer value describing amount of time (in seconds) that the client should wait before re-submitting the request. This time internal doesn't signal when the server anticipates a response being available, but simply when the client should check in on whether it is.
+Async `202` restore responses should contain an HTTP Header `Retry-After` with an integer value describing amount of time (in seconds) that the client should wait before re-submitting the request. This time internal doesn't signal when the server anticipates a response being available, but simply when the client should next poll.
 
 If a `202` response includes a body, it should contain an OpenRosaResponse. That response should be parsed for a transaction to signal progress in preparing the sync data
 
