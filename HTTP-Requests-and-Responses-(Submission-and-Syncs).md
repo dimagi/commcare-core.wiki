@@ -49,7 +49,7 @@ Under periods of high load, or due to abnormal volumes of traffic from individua
 
 ## User Actionable Errors
 
-Some requests may be unavailable due to actions that need to be taken by a user before they can succeed. For example, if a user's project space is inactive when they attempt to sync. In these cases, the server can respond with a `406` response code to signal that the user should explicitly be given a message.
+Some requests may be unavailable due to actions that need to be taken by a user before they can succeed. If, for example, a user's project space is inactive when a sync request is received, that request cannot be processed until the space is reactivated on the server. In these cases, the server can respond with a `406` response code to signal that the user should explicitly be given a message.
 
 The body of the HTTP response must contain a JSON document with two elements
 ```
