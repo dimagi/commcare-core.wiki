@@ -142,10 +142,10 @@ Supported properties:
 * show-data-labels: defaults to false. If true, each point or bar in each data series (see `is-data`) will have its value displayed in text right above it.
 * show-grid: defaults to true
 * show-legend: defaults to false
-* stack: If true, multiple series will be displayed as stacked bars, rather than bars next to each other. Defaults to false.
 * var-foo: You can define suite variables, as described in the [[suite definition|Suite20]]. A key like "var-foo" will define the variable $foo, which will then be available within the graph. Note that variables may *not* depend on each other, but standard configuration elements may depend on variables.
 * Bar graph configuration
    * bar-orientation: "horizontal" or "vertical", defaults to "horizontal"
+   * stack: If true, multiple series will be displayed as stacked bars, rather than bars next to each other. Defaults to false.
 
 ### Annotations
 
