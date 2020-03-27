@@ -127,8 +127,8 @@ The payload to be returned by the server to tag the current sync with a sync tok
 
 Special care should be taken when processing case attachments [[as outlined on the appropriate API page|CaseAttachmentAPI]]
 
-#### (optional) Hash State Confirmation
-A device can additionally request a confirmation from a server about the what the current set **c<sub>u<sub>l</sub></sub>** should be when it is requesting a sync. It does so by producing a digest of the current live cases on the phone and submitting it to be verified on the server.
+#### Hash State Confirmation
+A device additionally requests a confirmation from a server about the what the current set **c<sub>u<sub>l</sub></sub>** should be when it is requesting a sync. It does so by producing a digest of the current live cases on the phone and submitting it to be verified on the server.
 
 The digest is computed by first establishing a consistent set **c<sub>u<sub>l</sub></sub>** on the device by purging any cases from the phone which are not live. 
 
