@@ -6,7 +6,7 @@ Platforms are welcome to process tuning blocks at any time after receiving them.
 
 ```xml
 
-<tuning>
+<tuning xmlns="http://commcarehq.org/tuning/v1">
     <case case_type="">        <!--- 0 or More: information about a case model
                                      @case_type - Optional -->
         <index property=""/>   <!--- 0 or More: Provides an indication that the id'd property will be frequently used to filter data, and should ideally be optimized for lookups in the platform --->
