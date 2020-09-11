@@ -21,6 +21,8 @@ Suites define the menus, navigation, display, etc. for CommCare. (everything exc
 [[CaseXML2.0|https://github.com/dimagi/commcare/wiki/casexml20]]
 This describes how to store data and pass it between forms over time.
 
+**[[CommCare XForms|https://dimagi.github.io/xform-spec]]**
+
 **[[XForms|http://bitbucket.org/javarosa/javarosa/wiki/buildxforms]]** (from the JavaRosa wiki)
 
 **[[Skeleton XML|Skeleton]]** These skeleton files can be dropped into your 'resources' folder to configure a barebones CommCare application. Think 'hello world'.
