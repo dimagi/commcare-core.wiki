@@ -1,6 +1,8 @@
 # Case Attachment API
 
-New in CommCare 2.5 is the notion attaching binary data to cases. The complex part about these attachments is that binary data must be made available in different ways depending on context. This doc explains the standard contract for a client and server to register and share these attachments.
+## Note: This API was not adopted beyond testing, and is currently unsupported.
+
+Beta in CommCare 2.5 is the notion attaching binary data to cases. The complex part about these attachments is that binary data must be made available in different ways depending on context. This doc explains the standard contract for a client and server to register and share these attachments.
 
 ## Background
 
