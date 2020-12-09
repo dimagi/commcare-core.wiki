@@ -449,7 +449,7 @@ Tags:
   * query: (0 or more) The storage-instance attribute is where the xml data instance returned is stored. If `template="case"` is present, the resulting instance will be expected to follow the [casedb instance structure](https://github.com/dimagi/commcare-core/wiki/casedb#casedb-instance-structure). Launches an activity on the Android side, to collect the param data from the user.
     * data: (0 or more) Way to include data from session into query request
     * prompt: (0 or more) String data; to be collected from user and attached, as url query params, to query request
-      * @default: [Since 2.52] XPath expression which will provide a default value for the user before entering a prompt manually.
+      * @default: (0 or 1) [Since 2.52] XPath expression which will provide a default value for the user before entering a prompt manually.
       * display: defines text to show user when asking for query param inputs
   * datum: (0 or more) In this case used for selecting a case from the query result.
 * stack: (0 or more) Session stack operations to be performed upon completion of this request action. Stack operations are run against the current stack _before_ it is released, and the next frame (if any) is executed.
