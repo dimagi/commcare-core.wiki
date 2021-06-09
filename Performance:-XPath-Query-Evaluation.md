@@ -149,7 +149,10 @@ Generally speaking the performance of key/value queries should be logarithmic to
 * `@status`
 * `@case_id`
 * `@owner_id` <- Since 2.36
-* `index/INDEX_NAME` 
+* `index/INDEX_NAME`
+* `@external_id`
+* `@state` <- Only in formplayer
+* `@category` <- Only in formplayer`
 
 `ledgerdb/ledger`
 * `@entity-id`
