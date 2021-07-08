@@ -440,6 +440,8 @@ e.g.
 
 #### Query Datum
 
+*Since CommCare 2.29*
+
 Inside of a session's step declarations, an app can define a query step to perform a synchronous get request to a remote server, and inject the results into a custom instance which will persist for the remainder of the session. 
 
 When executing a CommCare Session, a query step should present a set of prompts to the user to enter search parameters and provide a trigger to then execute a query request with the included data and place the response payload into a virtual instance before proceeding to the next step.
