@@ -415,7 +415,7 @@ Fixtures which are not user specific can be included straight in the suite file.
 
 *Since CommCare 2.29*
 
-A `remote-request` node is similar in structure to an `<entry>` node. It defines a user path which ends in a POST request to a server with data collected during the session. This is used for synchronous search and case claiming.
+A `remote-request` node defines a session template in the same format as an `<entry>` node. Rather than defining a session path with ends in form entry, however, it defines a user path which ends in a POST request to a server with data collected during the session. This is used for synchronous search and case claiming.
 
 e.g.
 
