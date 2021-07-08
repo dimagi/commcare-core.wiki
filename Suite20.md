@@ -34,7 +34,7 @@ Suites contain definitions for the following high level data types:
 
 In depth specifications for some elements:
 * [Stack](#stack)
-* [Actions](#actions)
+* [Action](#action)
 * [Query Datum](#query-datum)
 
 #### The Session
