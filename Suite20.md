@@ -31,6 +31,7 @@ Suites contain definitions for the following high level data types:
 * [Menus](#menu)
 * [Fixtures](#fixtures)
 * [Remote Requests](#remote-request)
+* [Query Datum](#query-datum)
 
 
 #### The Session
@@ -199,6 +200,7 @@ These resources would be available at their respective URIs:
         <datum              <!----------- 0 or More. A specific item to collect --> 
         id=""               <!----------- Required: The id if this item, will be the element name in the session instance. Should be unique per entity type. --> 
         function=""/>       <!----------- Required: An XPath expression which will be evaluated to produce the value of this datum.-->
+        <query/>            <!----------- 0 or More. A query for additional instance data for the session. See specification below --> 
     </session>
     <stack/>                <!----------- (Since 2.9) Arbitrarily Many: Session stack operations to be performed upon completion of this form (see stack specification). Stack operations are run against the current stack _before_ it is released, and the next frame (if any) is executed. -->
     <assertions>            <!----------- (Since 2.9) 0 or 1. A list of assertions to be tested before form entry begins -->
@@ -412,56 +414,67 @@ Fixtures which are not user specific can be included straight in the suite file.
 
 *Since CommCare 2.29*
 
-A `remote-request` node is similar in structure to an `<entry>` node. It is used for synchronous search and case claiming.
+A `remote-request` node is similar in structure to an `<entry>` node. It defines a user path which ends in a POST request to a server with data collected during the session. This is used for synchronous search and case claiming.
 
 e.g.
 
 ```xml
     <remote-request>
-        <post url="" relevant="">
-            <data key="" ref="some session based xpath expr"/>
+        <post url="" relevant="">     <!----------- (Exactly 1) - Defines the post request that will execute when the path is completed
+                                                                  @url - Exactly 1 - The POST endpoint to be used
+                                                                  @relevant - At Most 1 - an xpath expression that is evaluated before performing the post request. If it evaluates to false, the request is not made. -->
+
+            <data key="" ref=""/>     <!----------- (0 or more) - key value pairs to be included as POST data
+                                                                  @key- Exactly 1 - String literal key value
+                                                                  @ref - Exactly 1 - XPath expression which will be evaluated to calculate the value -->
         </post>
-        <instance/>
-        <command id="...">
+        <instance/>                   <!----------- As per the <entry> specification -->
+        <command id="...">            <!----------- As per the <entry> specification -->
             <display/>
         </command>
-        <session>
-            <query url="some url" storage-instance="some_easy_to_reference_id" template="case" default_search="false">
-                <data key="some_key" ref="session-based xpath ref"/>
-                <prompt key="some_key" input="input_type" default="xpath expression">
-                   <display/>
-                   <itemset/>
-                </prompt>
-            </query>
-            <datum/>
-        </session>
-        <stack/>
+        <session/>                    <!----------- As per the <entry> specification, note the <query> datum definition below which is common in remote-requests -->
+        <stack/>                      <!----------- As per the <entry> specification -->
     </remote-request>
 ```
 
-Tags:
+#### Query Datum
 
-* post: (Exactly 1) Defines post request that modifies state on the server. Used for case claiming, where data will uniquely identify the case to be claimed. The `relevant` attribute is an xpath expression that is evaluated before performing the post request. If it evaluates to false, the request is not made.
-  * data: (0 or more) way to add key-value data to the body of the post request. Reference is contextualized in terms of the session evaluation context.
-* instance: (0 or more) Instances which will be referenced by the session while selecting data.
-* command: id parameter refers to the module whose case list features the synchronous search dialog.
-  * display: (Exactly 1) A Display unit element for text and media in entry/menu blocks. NOTE: not used for ICDS feature, since that will be accessible via a case list action, but left in for potential uses.
-* session: (0 or 1) Data which must be collected or determined before a synchronous request action can be entered.
-  * query: (0 or more) The storage-instance attribute is where the xml data instance returned is stored. If `template="case"` is present, the resulting instance will be expected to follow the [casedb instance structure](https://github.com/dimagi/commcare-core/wiki/casedb#casedb-instance-structure). Launches an activity on the Android side, to collect the param data from the user. If `default_search` is set to true, we do an auto search and directly shows search results to user without asking for any inputs.
-    * data: (0 or more) Way to include data from session into query request
-    * prompt: (0 or more) String data; to be collected from user and attached, as url query params, to query request
-      * @key: Key against which the field value would be added in the query request
-      * @default: (0 or 1) [Since 2.52] XPath expression which will provide a default value for the user before entering a prompt manually.
-      * @input: defines the type of input field to be shown on UI for the current prompt. If no input is specified we treat the input field as a free text input field. Applicable input types can be - 
-           * select: Provides a multi-select checkbox widget with choices defined by the nested 'itemset' node. Adds the selected choice values to the query request parameters. Available on CommCare 2.51 onwards
-           * select1: Provides a single-select dropdown widget with choices defined by the nested 'itemset' node. Only available on Web Apps for now. Adds the selected choice value to the query request parameters.
-           * daterange: Allows user to select a range of date for the field. Adds the selected range in format '__range__startDate__endDate' to the query request parameters. Only available on Web Apps for now.
-           * address: A geocoder widget that allows user to select an address to query with. Only available on Web Apps for now.
-      * display: defines text to show user when asking for query param inputs
-      * itemset: defines choices available for a input of type 'select' or 'select1'
-  * datum: (0 or more) In this case used for selecting a case from the query result.
-* stack: (0 or more) Session stack operations to be performed upon completion of this request action. Stack operations are run against the current stack _before_ it is released, and the next frame (if any) is executed.
+Inside of a session's step declarations, an app can define a query step to perform a synchronous get request to a remote server, and inject the results into a custom instance which will persist for the remainder of the session. 
 
+When executing a CommCare Session, a query step should present a set of prompts to the user to enter search parameters and provide a trigger to then execute a query request with the included data and place the response payload into a virtual instance before proceeding to the next step.
+
+Query steps are most commonly used in `<remote-request>` sessions, but can be included in any session path.
+
+Currently this is used to support searching for remote cases to claim with a remote request.
+
+```xml
+            <query 
+                   url=""                   <!----------- required - The URL endpoint for the GET query request -->
+                   storage-instance=""      <!----------- required - The id of the Virtual Session Instance where the result of the request can be queried -->
+                   template=""              <!----------- optional - The ID of an instance template to use for the results to optimize performance. Only 'case' is currently supported -->
+                   default_search="">       <!----------- optional - One of ('true', 'false'). If true, when the session navigates to the query step, it should be performed immediately (using the <data> values and default prompt values) without requiring user input. If a user navigates backwards into a query step, though, they should then be presented with the input prompts -->
+
+                  <data key="" ref=""/>     <!----------- (0 or more) - key value pair for a parameters which will always be included in the search regardless of user input
+                                                                        @key - required - String literal key value
+                                                                        @ref - required - XPath expression which will be evaluated to calculate the value -->
+  
+                  <prompt                   <!----------- (0 or more) - key value pairs for parameters for the search whose value should be provided by user input -->
+                          key=""            <!----------- required - String literal key value -->
+                          input=""          <!----------- optional - A cue for the UI to provide the user with a widget to facilitate input. If not provided, the user should enter a value as a raw string.
+                                                                     Supported inputs:
+                                                                     select (Since CommCare 2.51) -  Provides a multi-select checkbox widget with choices defined by the nested 'itemset' node. Adds the selected choice values to the query request parameters. 
+                                                                     select1 - Provides a single-select dropdown widget with choices defined by the nested 'itemset' node. Adds the selected choice value to the query request parameters.
+                                                                     daterange - Allows user to select a range of date for the field. Adds the selected range in format '__range__startDate__endDate' to the query request parameters.
+                                                                     address - A geocoder widget that allows user to select an address to query with. -->
+
+                          default="">       <!----------- optional - An XPath expression which should be executed before prompts are displayed to the user to pre-populate a value for the prompt -->
+
+                           <display/>       <!-- (Exactly 1) - Label for the prompt. Standard display block as defined in entry elements -->
+                           <itemset/>       <!-- (At Most 1) - If the prompt is a select or select1 input, defines the choices to be used. Follows the XForm itemset definition -->
+                  </prompt>
+            </query>
+```
+Note - Different platforms may have different support for input widgets. If an input widget isn't supported, the user will be presented with a raw input text field. 
 
 ### Life Cycle
 
