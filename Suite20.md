@@ -31,8 +31,9 @@ Suites contain definitions for the following high level data types:
 * [Menus](#menu)
 * [Fixtures](#fixtures)
 * [Remote Requests](#remote-request)
-* [Query Datum](#query-datum)
 
+In depth specifications for some elements:
+* [Query Datum](#query-datum)
 
 #### The Session
 
