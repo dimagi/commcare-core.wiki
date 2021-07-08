@@ -450,11 +450,12 @@ Tags:
   * query: (0 or more) The storage-instance attribute is where the xml data instance returned is stored. If `template="case"` is present, the resulting instance will be expected to follow the [casedb instance structure](https://github.com/dimagi/commcare-core/wiki/casedb#casedb-instance-structure). Launches an activity on the Android side, to collect the param data from the user. If `default_search` is set to true, we do an auto search and directly shows search results to user without asking for any inputs.
     * data: (0 or more) Way to include data from session into query request
     * prompt: (0 or more) String data; to be collected from user and attached, as url query params, to query request
+      * @key: Key against which the field value would be added in the query request
       * @default: (0 or 1) [Since 2.52] XPath expression which will provide a default value for the user before entering a prompt manually.
       * @input: defines the type of input field to be shown on UI for the current prompt. If no input is specified we treat the input field as a free text input field. Applicable input types can be - 
-           * select: Provides a multi-select checkbox widget with choices defined by the nested 'itemset' node. Available on CommCare 2.51 onwards
-           * select1: Provides a single-select dropdown widget with choices defined by the nested 'itemset' node. Only available on Web Apps for now.
-           * daterange: Allows user to select a range of date for the field. Only available on Web Apps for now.
+           * select: Provides a multi-select checkbox widget with choices defined by the nested 'itemset' node. Adds the selected choice values to the query request parameters. Available on CommCare 2.51 onwards
+           * select1: Provides a single-select dropdown widget with choices defined by the nested 'itemset' node. Only available on Web Apps for now. Adds the selected choice value to the query request parameters.
+           * daterange: Allows user to select a range of date for the field. Adds the selected range in format '__range__startDate__endDate' to the query request parameters. Only available on Web Apps for now.
            * address: A geocoder widget that allows user to select an address to query with. Only available on Web Apps for now.
       * display: defines text to show user when asking for query param inputs
       * itemset: defines choices available for a input of type 'select' or 'select1'
