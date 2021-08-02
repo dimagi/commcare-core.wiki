@@ -415,7 +415,7 @@ Fixtures which are not user specific can be included straight in the suite file.
 
 #### Remote-Request
 
-Refer the [Remote Request documentation](https://github.com/dimagi/commcare-core/wiki/Suite20#detail)
+Refer the [Remote Request documentation](https://github.com/dimagi/commcare-core/wiki/Remote-Request-Query-and-Post#suite-file-specification)
 
 ### Life Cycle
 
