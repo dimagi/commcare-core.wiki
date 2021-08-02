@@ -2,6 +2,8 @@ Since CommCare 2.29
 
 A remote-request node defines a session template in the same format as an <entry> node. Rather than defining a session path with ends in form entry, however, it defines a user path which ends in a POST request to a server with data collected during the session. This is used for synchronous search and case claiming.
 
+### Suite File Specification
+
 e.g.
 
     <remote-request>
@@ -59,3 +61,9 @@ Currently this is used to support searching for remote cases to claim with a rem
                   </prompt>
             </query>
 Note - Different platforms may have different support for input widgets. If an input widget isn't supported, the user will be presented with a raw input text field.
+
+
+### Remote Request Workflow
+
+Remote request is a 2 part workflow including a Query and a Post request with user selction from results. We first show the user query prompts using the <query> definition allowing the user to input values for query prompts and trigger a search using those prompts from UI. The query request is a http request to the url formed by appending the user inputs as query parameters to the given @url in <query> block. Results from this query request are then showed to the user using the [detail](https://github.com/dimagi/commcare-core/wiki/Suite20#detail) definition specified by session datum in the <remote-request>. The user selection from these results is stored into the session datum to be used in the Post Request.Once the Query workflow completes with a user selection, the engine fires a post request with the session datum collected in query workflow. 
+
