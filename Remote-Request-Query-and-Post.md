@@ -50,7 +50,9 @@ Currently this is used to support searching for remote cases to claim with a rem
                                                                      daterange - Allows user to select a range of date for the field. Adds the selected range in format '__range__startDate__endDate' to the query request parameters.
                                                                      address - A geocoder widget that allows user to select an address to query with. -->
 
-                          default="">       <!----------- optional - An XPath expression which should be executed before prompts are displayed to the user to pre-populate a value for the prompt -->
+                          default=""       <!----------- optional - An XPath expression which should be executed before prompts are displayed to the user to pre-populate a value for the prompt -->
+                          receive=""       <!----------- optional - Used in combination with a geocoder widget to retain a specific value like state or city from the geocoder result -->
+                          hidden="">       <!----------- optional - Boolean value to hide a prompt from UI -->
 
                            <display/>       <!-- (Exactly 1) - Label for the prompt. Standard display block as defined in entry elements -->
                            <itemset/>       <!-- (At Most 1) - If the prompt is a select or select1 input, defines the choices to be used. Follows the XForm itemset definition -->
