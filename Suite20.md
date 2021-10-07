@@ -31,6 +31,7 @@ Suites contain definitions for the following high level data types:
 * [Menus](#menu)
 * [Fixtures](#fixtures)
 * [Remote Requests](#remote-request)
+* [Endpoints](#endpoints)
 
 In depth specifications for some elements:
 * [Stack](#stack)
@@ -480,6 +481,17 @@ Currently this is used to support searching for remote cases to claim with a rem
 Note - Different platforms may have different support for input widgets. If an input widget isn't supported, the user will be presented with a raw input text field.
 
 You can read more about configuring different remote-request workflows over [here](https://github.com/dimagi/commcare-core/wiki/Remote-Request-Query-and-Post#suite-file-specification)
+
+#### Endpoints
+
+An endpoint defines a session state definition for a particular screen in the CommCare app. It's generally used to skip to a particular screen in the CommCare app without needing to know anything about the internal session state associated by the endpoint. Endpoint support was added in CommCare 2.51. 
+
+````
+<endpoint id="">                     <!----------- id is a unique ID for this endpoint -->
+    <argument id=""/>                <!----------- 0 or more. Defines the values an endpoint expects as inputs which can be further referenced in the stack block below with a $id syntax -->
+    <stack/>                         <!----------- Stack manipulations that should be fired upon the endpoint launch --> 
+</endpoint>
+````
 
 ### Life Cycle
 
