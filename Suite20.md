@@ -199,6 +199,9 @@ These resources would be available at their respective URIs:
         value=""            <!----------- Required: Once an element from the nodeset is chosen, this value is a relative path to the indexed nodeset which defines the value to be placed into the session datum -->
         detail-select=""    <!----------- Required: the ID of a <detail> which will structure the screen for selecting the items from the nodeset -->
         detail-confirm=""   <!----------- Optional: the ID of a <detail> which will structure the screen for displaying a selected item for confirmation. If not present, no detail screen will be shown and the item selection will occur immediately -->
+        detail-persistent=""    <!----------- Optional: the ID of a <detail> which defines a small display of the selected entity on screen persistently after it is selected -->
+        detail-inline=""   <!----------- Optional: the ID of a "confirm" styled <detail> which can be invoked from a persistent detail to provide more context about the selected entity -->
+
         autoselect="" />    <!----------- Optional: If set to true, this datum will have the property that, when the session is waiting for a selection from this datum's nodeset, and there is exactly 1 available case in the nodeset, that 1 case will be auto-selected and the user will not see the entity select screen -->
 
         <datum              <!----------- 0 or More. A specific item to collect --> 
