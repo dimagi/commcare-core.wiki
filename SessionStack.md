@@ -227,3 +227,26 @@ and when you trigger the action you are taken to the `child-registration-form`, 
  - If a rewind is processed, subsequent stack frame steps and operations will be disregarded.
  - mark/rewinds can occur in `create` stack operations but will just get simplified out at the time that the `create` is processed.
  - `rewind`s will find the nearest `mark`. Hence, you can have more than one more `mark`, in the case that you want to `rewind` more than once.
+
+### Jump
+The `jump` stack directive notifies CommCare that the user should be redirected to a specific URL. The URL is presumed to be a smart link into another CommCare application, although this is not currently enforced.
+
+Jumps upend navigation, so if one is present in a stack frame, a platform shouldn’t expect to have any navigation steps afterwards. On a browser, this means that a jump should be implemented as a redirect rather than, say, loading a separate tab.
+
+Jump directives have a single `url` child element specifying the destination. The `url` element contains a <text> element whose output is  the destination. This provides a convenient mechanism for templating arguments into the url:
+```
+<jump>
+  <url>
+    <text>
+      <xpath function="concat('http://india.commcarehq.org/a/', $domain, '/app/v1/123/followup/', '?case_id=', $case_id)">
+        <variable name="domain">
+          <xpath function="instance('casedb')/casedb/case[@case_id=instance('commcaresession')/session/data/case_id]/commcare_project"/>
+        </variable>
+        <variable name="case_id">
+          <xpath function="instance('commcaresession')/session/data/case_id"/>
+        </variable>
+      </xpath>
+    </text>
+  </url>
+</jump>
+```
