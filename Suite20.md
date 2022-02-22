@@ -443,7 +443,9 @@ e.g.
         <session/>                    <!----------- As per the <entry> specification, note the <query> datum definition below which is common in remote-requests -->
         <stack/>                      <!----------- As per the <entry> specification -->
     </remote-request>
-Query Datum
+
+#### Query Datum
+
 Since CommCare 2.29
 
 Inside of a session's step declarations, an app can define a query step to perform a synchronous get request to a remote server, and inject the response payload into a virtual instance which will persist for the remainder of the session.
