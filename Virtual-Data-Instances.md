@@ -19,7 +19,8 @@ This virtual instance represents the cases selected on a case list screen that a
 
 ````
 
-and is defined as `<instance id="selected_cases" src="jr://instance/selected_cases"/>`
+and with the corresponsding instance connector defined as - 
+`<instance id="selected_cases" src="jr://instance/selected_cases"/>`
 
 The `value` nodes above represents the selected cases on the case list screen and `@id` is the id of datum that the case list screen represents. 
 
@@ -37,7 +38,8 @@ This instance represents the search data entered by user on the case search scre
 </input>
 ````
 
-and is defined as `<instance id="search-input" src="jr://instance/search_input"/>`
+The instance connector for this instance is defined as -
+`<instance id="search-input" src="jr://instance/search_input"/>`
 
 The `field` nodes here represent user input for every [query datum](https://github.com/dimagi/commcare-core/wiki/Suite20#query-datum) prompt on the case search screen with `@name` corresponding to the query prompts `key` attributes.
 
