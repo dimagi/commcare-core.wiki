@@ -4,8 +4,8 @@ There are certain data instances that CommCare makes available in the CommCare S
 
 CommCare currently supply 2 distinct types of virtual instances -
 
-1. Selected Cases Instance
-2. Case Search Input Instance
+1. [Selected Cases Instance](https://github.com/dimagi/commcare-core/wiki/Virtual-Data-Instances#selected-cases-instance)
+2. [Search Input Instance](https://github.com/dimagi/commcare-core/wiki/Virtual-Data-Instances#search-input-instance)
 
 ### Selected Cases Instance
 
@@ -25,7 +25,7 @@ The `value` nodes above represents the selected cases on the case list screen an
 
 CommCare makes the selected cases instance available in the session when the user confirms the selection on a multi-select case list screen. This instance can then be referenced in the subsequent screens as long as the session is alive and doesn't end.
 
-### Case Search Input Instance
+### Search Input Instance
 
 This instance represents the search data entered by user on the case search screen and has following xml structure - 
 
