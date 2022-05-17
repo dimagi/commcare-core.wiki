@@ -43,4 +43,6 @@ The instance connector for this instance is defined as -
 
 The `field` nodes here represent user input for every [query datum](https://github.com/dimagi/commcare-core/wiki/Suite20#query-datum) prompt on the case search screen with `@name` corresponding to the query prompts `key` attributes.
 
-CommCare forms this instance as soon as user gets to any case search screen in the session. As soon as user inputs any of the case search fields, CommCare updates the field value in the search input instance. This instance is also retained during the whole CommCare session lifecycle and can be referenced in the subsequent screens of the session. 
+CommCare forms this instance as soon as user gets to any case search screen in the session. As soon as user inputs any of the case search fields, CommCare updates the correspnding field value in the search input instance making this instance useful in cases when you want to calculate a search input field based on the value of some other search input. For eg. you can filter the list of cities based on the value entered for the state field by making use if this instance in a Xpath query. 
+
+ This instance is also retained during the whole CommCare session lifecycle and can be referenced in the subsequent screens of the session. 
