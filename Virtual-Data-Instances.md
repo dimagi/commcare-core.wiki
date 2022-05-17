@@ -2,7 +2,7 @@ There are certain data instances that CommCare makes available in the CommCare S
 
 ### Types of Virtual Instances
 
-CommCare currently supply 2 distinct types of virtual instances -
+CommCare currently supports 2 distinct types of virtual instances -
 
 1. [Selected Cases Instance](https://github.com/dimagi/commcare-core/wiki/Virtual-Data-Instances#selected-cases-instance)
 2. [Search Input Instance](https://github.com/dimagi/commcare-core/wiki/Virtual-Data-Instances#search-input-instance)
