@@ -485,7 +485,9 @@ Currently this is used to support searching for remote cases to claim with a rem
             </query>
 Note - Different platforms may have different support for input widgets. If an input widget isn't supported, the user will be presented with a raw input text field.
 
-You can read more about configuring different remote-request workflows over [here](https://github.com/dimagi/commcare-core/wiki/Remote-Request-Query-and-Post#suite-file-specification)
+You can read more about configuring different remote-request workflows over [here](https://github.com/dimagi/commcare-core/wiki/Remote-Request-Query-and-Post-Configurations). 
+
+CommCare converts the user input for the query prompts defined by the 'remote-request' into a [search-input instance](https://github.com/dimagi/commcare-core/wiki/Virtual-Data-Instances#search-input-instance) at runtime that can be used to reference any of the user entered values for these prompts. 
 
 #### Endpoints
 
