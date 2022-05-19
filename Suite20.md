@@ -204,9 +204,19 @@ These resources would be available at their respective URIs:
 
         autoselect="" />    <!----------- Optional: If set to true, this datum will have the property that, when the session is waiting for a selection from this datum's nodeset, and there is exactly 1 available case in the nodeset, that 1 case will be auto-selected and the user will not see the entity select screen -->
 
+        <instance-datum     <!----------- 0 or More. Set of items to collect from the given nodeset using a single multi-select screen -->
+        id=""               <!----------- Required: The id if this item, will be the element name in the session instance. Should be unique per entity type. --> 
+        nodeset=""          <!----------- Required: An XPath expression which defines a set of nodes which are the basis of values to be selected. -->
+        value=""            <!----------- Required: Once elements from the nodeset is chosen, this value is a relative path to the indexed nodeset which defines the values to be placed into the session datum -->
+        detail-select=""    <!----------- Required: the ID of a <detail> which will structure the screen for selecting the items from the nodeset -->
+        detail-confirm=""   <!----------- Optional: the ID of a <detail> which will structure the screen for displaying a selected item for confirmation. If not present, no detail screen will be shown and the item selection will occur immediately -->
+        detail-persistent=""    <!----------- Optional: the ID of a <detail> which defines a small display of the selected entity on screen persistently after it is selected -->
+        detail-inline=""   <!----------- Optional: the ID of a "confirm" styled <detail> which can be invoked from a persistent detail to provide more context about the selected entity -->
+        autoselect="" />    <!----------- Optional: If set to true, this datum will have the property that, when the session is waiting for a selection from this datum's nodeset, and there is exactly 1 available case in the nodeset, that 1 case will be auto-selected and the user will not see the entity select screen -->
+
         <datum              <!----------- 0 or More. A specific item to collect --> 
         id=""               <!----------- Required: The id if this item, will be the element name in the session instance. Should be unique per entity type. --> 
-        function=""/>       <!----------- Required: An XPath expression which will be evaluated to produce the value of this datum.-->
+        function=""/>       <!----------- Required: An XPath expression which will be evaluated to produce the value of this datum.-->  
         <query/>            <!----------- 0 or More. A query for additional instance data for the session. See specification below --> 
     </session>
     <stack/>                <!----------- (Since 2.9) Arbitrarily Many: Session stack operations to be performed upon completion of this form (see stack specification). Stack operations are run against the current stack _before_ it is released, and the next frame (if any) is executed. -->
