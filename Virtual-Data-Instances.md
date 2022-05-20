@@ -1,15 +1,17 @@
-There are certain data instances that CommCare makes available in the CommCare Session based on the user input in the session. These dynamic instances are referred as "Virtual" data instances inside CommCare. The primary use case of these virtual instances is to make more complicated user input available in a structured form that can be queried with the help of Xpath functions.
+There are certain data instances that CommCare makes available in the CommCare Session based on the user input in the session. These dynamic instances are referred as "Virtual" data instances inside CommCare. The primary use case of these virtual instances is to make more complicated user input available in a structured form that can be queried with the help of Xpath expressions.
 
 ### Types of Virtual Instances
 
 CommCare currently supports 2 distinct types of virtual instances -
 
-1. [Selected Cases Instance](https://github.com/dimagi/commcare-core/wiki/Virtual-Data-Instances#selected-cases-instance)
+1. [Selected Entities Instance](https://github.com/dimagi/commcare-core/wiki/Virtual-Data-Instances#selected-entities-instance)
 2. [Search Input Instance](https://github.com/dimagi/commcare-core/wiki/Virtual-Data-Instances#search-input-instance)
 
-### Selected Cases Instance
+### Selected Entities Instance
 
-This virtual instance represents the cases selected on a case list screen that allows user to select multiple cases at once into the session. This instance has following xml structure - 
+This virtual instance represents the entities selected on a entity list screen backed by a [instance-datum](https://github.com/dimagi/formplayer/wiki/Multi-Select-Case-Lists#instance-datum) that allows the user to select multiple entities at once into the session.
+
+This instance has following xml structure - 
 
 ````
 <results id="selected_cases">
@@ -20,11 +22,11 @@ This virtual instance represents the cases selected on a case list screen that a
 ````
 
 and with the corresponsding instance connector defined as - 
-`<instance id="selected_cases" src="jr://instance/selected-cases"/>`
+`<instance id="selected_cases" src="jr://instance/selected-entities"/>`
 
-The `value` nodes above represents the selected cases on the case list screen and `@id` is the id of datum that the case list screen represents. 
+The `value` nodes above represents the selected entities on the entity list screen and `@id` is the id of instance-datum that the multi-select entitty list screen represents. 
 
-CommCare makes the selected cases instance available in the session when the user confirms the selection on a multi-select case list screen. This instance can then be referenced in the subsequent screens as long as the session is alive and doesn't end.
+When user makes a selection on a multi-select entity list screen, CommCare stores this selection in the form of `selected-entities` instance along with the stack frame step that satifies the value for the instance-datum in the session. Therefore the lifecycle of the instance is tied to the lifecycle of the corresponding step in the stack frame and it's accessible as long as the stack frame step is there in the session. 
 
 ### Search Input Instance
 
