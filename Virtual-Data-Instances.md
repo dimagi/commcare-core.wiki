@@ -26,7 +26,7 @@ and with the corresponsding instance connector defined as -
 
 The `value` nodes above represents the selected entities on the entity list screen and `@id` is the id of instance-datum that the multi-select entitty list screen represents. 
 
-When user makes a selection on a multi-select entity list screen, CommCare represents this selection in the form of `selected-entities` instance. This instance is then stored in memory along with the stack frame step that satifies the value for the instance-datum in the session. Therefore the lifecycle of the instance is tied to the lifecycle of the corresponding step in the stack frame and it's accessible as long as the stack frame step is there in the session. 
+When user makes a selection on a multi-select entity list screen, CommCare represents this selection in the form of `selected-entities` instance. This instance is then stored in memory along with the stack frame step of type `SessionFrame.STATE_MULTIPLE_DATUM_VAL` that satifies the value for the instance-datum in the session. Therefore the lifecycle of the instance is tied to the lifecycle of the corresponding step in the stack frame and it's accessible as long as the stack frame step is there in the session. 
 
 ### Search Input Instance
 
