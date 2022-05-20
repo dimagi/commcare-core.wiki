@@ -47,4 +47,4 @@ The `field` nodes here represent user input for every [query datum](https://gith
 
 CommCare forms this instance as soon as user gets to any case search screen in the session. As soon as user inputs any of the case search fields, CommCare updates the correspnding field value in the search input instance making this instance useful in cases when you want to calculate a search input field based on the value of some other search input. For eg. you can filter the list of cities based on the value entered for the state field by making use if this instance in a Xpath query. 
 
- This instance is also retained during the whole CommCare session lifecycle and can be referenced in the subsequent screens of the session. 
+Similar to Selected Entities instance, this instance is coupled with the stack frame step satisfying the value for the "query datum" in the session and is alive as long as the corresponding query datum step is part of the session. 
