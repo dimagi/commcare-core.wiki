@@ -389,20 +389,28 @@ For an outline of using Stack operations, see [[the documentation page|SessionSt
 
 ```xml
 
-<stack>                            <!----------- stack is a wrapper for executing a potential set of stack operations -->
-    <create id="" if="">           <!----------- 0 or More : Creates and pushes a frame onto the stack. This operation will only be run if the if condition (if one is present) evaluates to true, and if no frame exists with the provided id. The elements will be added to the frame in order (if relevant). -->
-         <datum id="" value=""/>   <!----------- 0 or More : Adds a datum with to the session frame. 
-                                                                    @id - Exactly One. The id of the datum
+<stack>                              <!----------- stack is a wrapper for executing a potential set of stack operations -->
+    <create id="" if="">             <!----------- 0 or More : Creates and pushes a frame onto the stack. This operation will only be run if the if condition (if one is present) evaluates to true, and if no frame exists with the provided id. The elements will be added to the frame in order (if relevant). -->
+         <datum id="" value=""/>     <!----------- 0 or More : Adds a datum with to the session frame. 
+                                                                    @id - required - The id of the datum
+                                                                    @value - optional - Required if the element does not have a single non-empty text value -->
+         <query id="" value="">      <!----------- 0 or More : Adds a query datum to the session frame.
+                                                                    @id - required - The id of the Virtual Session Instance where the result of the request can be queried.
+                                                                    @value - required - The URL endpoint for the GET query request
+
+             <data key="" ref=""/>   <!----------- 0 or More : key value pair for a parameters which will always be included in the search regardless of user input
+                                                                    @key - required - String literal key value
+                                                                    @ref - required - XPath expression which will be evaluated to calculate the value -->
+         </query>
+         <command value=""/>         <!----------- 0 or More : Adds a command with to the session frame. 
                                                                     @value - At most one. Required if the element does not have a single non-empty text value -->
-         <command value=""/>       <!----------- 0 or More : Adds a command with to the session frame. 
-                                                                    @value - At most one. Required if the element does not have a single non-empty text value -->
-         <mark/>                  <!----------- 0 or More : marks a point to rewind to. When it is added to a stack frame the current needed datum for that frame is computed and stored with it -->
-         <rewind value=""/>       <!----------- 0 or More : when encountered all steps in between it and the nearest 'mark' above it will be cleared and the needed datum at the mark will be set to the value -->
+         <mark/>                     <!----------- 0 or More : marks a point to rewind to. When it is added to a stack frame the current needed datum for that frame is computed and stored with it -->
+         <rewind value=""/>          <!----------- 0 or More : when encountered all steps in between it and the nearest 'mark' above it will be cleared and the needed datum at the mark will be set to the value -->
     </create>
 
-    <push if=""/>                  <!----------- 0 or More :(Since 2.13) Adds values onto the current session frame. Supports the same children as create. -->
+    <push if=""/>                    <!----------- 0 or More :(Since 2.13) Adds values onto the current session frame. Supports the same children as create. -->
 
-    <clear frame="" if=""/>        <!----------- 0 or More. Removes a frame from the stack if it exists.
+    <clear frame="" if=""/>          <!----------- 0 or More. Removes a frame from the stack if it exists.
                                                  @frame - The ID of the frame to be removed. -->
 </stack>
 ```
