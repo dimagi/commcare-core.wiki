@@ -396,7 +396,7 @@ For an outline of using Stack operations, see [[the documentation page|SessionSt
                                                                     @value - optional - Required if the element does not have a single non-empty text value -->
          <query id="" value="">      <!----------- 0 or More : Adds a query datum to the session frame.
                                                                     @id - required - The id of the Virtual Session Instance where the result of the request can be queried.
-                                                                    @value - required - The URL endpoint for the GET query request
+                                                                    @value - required - The URL endpoint for the GET query request -->
 
              <data key="" ref=""/>   <!----------- 0 or More : key value pair for a parameters which will always be included in the search regardless of user input
                                                                     @key - required - String literal key value
@@ -406,6 +406,11 @@ For an outline of using Stack operations, see [[the documentation page|SessionSt
                                                                     @value - At most one. Required if the element does not have a single non-empty text value -->
          <mark/>                     <!----------- 0 or More : marks a point to rewind to. When it is added to a stack frame the current needed datum for that frame is computed and stored with it -->
          <rewind value=""/>          <!----------- 0 or More : when encountered all steps in between it and the nearest 'mark' above it will be cleared and the needed datum at the mark will be set to the value -->
+         <jump id="">                <!----------- 0 or 1 : when encountered the user should be redirected to a specific URL -->
+             <url>
+                 <text/>
+             </url>
+         </jump>
     </create>
 
     <push if=""/>                    <!----------- 0 or More :(Since 2.13) Adds values onto the current session frame. Supports the same children as create. -->
@@ -415,7 +420,9 @@ For an outline of using Stack operations, see [[the documentation page|SessionSt
 </stack>
 ```
 
-`mark`/`rewind` added as of CommCare 2.31. More examples of how mark and rewind [found here](https://github.com/dimagi/commcare-core/wiki/SessionStack#mark-and-rewind).
+`mark`/`rewind` added as of CommCare 2.31. More examples of mark and rewind [found here](https://github.com/dimagi/commcare-core/wiki/SessionStack#mark-and-rewind).
+
+`query`/`jump` added as of CommCare 2.53. More details on jump [found here](https://github.com/dimagi/commcare-core/wiki/SessionStack#jump).
 
 #### Action
 
