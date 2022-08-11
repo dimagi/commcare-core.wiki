@@ -75,6 +75,9 @@ The XML definition of a profile document is as follows
             <registration/>                   <!-- 0 or 1 : The XMLNS of an xform which will be used to collect user details. Must be installed by a suite -->
             <logo/>                           <!-- 0 or 1 : A jr:// reference to an image which should be displayed on the login page -->
         </user >
+        <dependencies active="true">          <!-- 0 or 1 : Specifies any dependencies on external android applications that must be present on device before user can use this application -->
+            <android_package id="org.commcare.test"/> <!-- 0 or more : Describes individual android package dependency with id being the android package id for the external android package -->
+        </dependencies>
     </features>
     <suite>                                   <!-- 0 or More: Suites which should be installed and their version -->
             <resource/>                       <!-- 1 or More: Location/authority of the resource for the suite definition -->
