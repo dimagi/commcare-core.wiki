@@ -486,7 +486,9 @@ Currently this is used to support searching for remote cases to claim with a rem
                    storage-instance=""      <!----------- required - The id of the Virtual Session Instance where the result of the request can be queried -->
                    template=""              <!----------- optional - The ID of an instance template to use for the results to optimize performance. Only 'case' is currently supported -->
                    default_search="">       <!----------- optional - One of ('true', 'false'). If true, when the session navigates to the query step, it should be performed immediately (using the <data> values) without requiring user input. -->
-
+                  <title>                                                    <!----------- Optional. Title for the search screen. -->
+                      <text/>
+                  </title>  
                   <data key="" ref=""/>     <!----------- (0 or more) - key value pair for a parameters which will always be included in the search regardless of user input
                                                                         @key - required - String literal key value
                                                                         @ref - required - XPath expression which will be evaluated to calculate the value -->
