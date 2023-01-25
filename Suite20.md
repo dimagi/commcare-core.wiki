@@ -489,7 +489,10 @@ Currently this is used to support searching for remote cases to claim with a rem
                    default_search="">       <!----------- optional - One of ('true', 'false'). If true, when the session navigates to the query step, it should be performed immediately (using the <data> values) without requiring user input. -->
                   <title>                   <!----------- optional - Title for the search screen. -->
                       <text/>
-                  </title>  
+                  </title>
+                  <description>                   <!----------- optional - Description/sub-heading for the search screen. -->
+                      <text/>
+                  </description>
                   <data key="" ref=""/>     <!----------- (0 or more) - key value pair for a parameters which will always be included in the search regardless of user input
                                                                         @key - required - String literal key value
                                                                         @ref - required - XPath expression which will be evaluated to calculate the value -->
@@ -502,13 +505,22 @@ Currently this is used to support searching for remote cases to claim with a rem
                                                                      select1 - Provides a single-select dropdown widget with choices defined by the nested 'itemset' node. Adds the selected choice value to the query request parameters.
                                                                      daterange - Allows user to select a range of date for the field. Adds the selected range in format '__range__startDate__endDate' to the query request parameters.
                                                                      address - A geocoder widget that allows user to select an address to query with. -->
-
+                          appearance="".   <!----------- optional - Additional cue for the UI to provide the user with a widget to facilitate input. The only supported value for this at the moment is "barcode_scan" which adds a barcode scan UI element to input the prompt value from.
                           default=""       <!----------- optional - An XPath expression which should be executed before prompts are displayed to the user to pre-populate a value for the prompt -->
                           receive=""       <!----------- optional - Used in combination with a geocoder widget to retain a specific value like state or city from the geocoder result -->
-                          hidden="">       <!----------- optional - Boolean value to hide a prompt from UI -->
-
-                           <display/>       <!-- (Exactly 1) - Label for the prompt. Standard display block as defined in entry elements -->
-                           <itemset/>       <!-- (At Most 1) - If the prompt is a select or select1 input, defines the choices to be used. Follows the XForm itemset definition -->
+                          hidden=""        <!----------- optional - Boolean value to hide a prompt from UI -->
+                      allow_blank_value="" <!----------- optional - Boolean value that specify whether to accept empty input in the prompt -->
+                          exclude="">      <!----------- optional - An XPath condition to exclude the prompt's value from search url -->                       
+                           <display/>       <!---- (Exactly 1) - Label for the prompt. Standard display block as defined in entry elements -->
+                           <itemset/>       <!---- (At Most 1) - If the prompt is a select or select1 input, defines the choices to be used. Follows the XForm itemset definition -->
+                           <validation      <!---- (At Most 1) - Specifies a validation condition that engine should run on user's input -->
+                                      test=""> <!-- Xpath condition to validate -->
+                                         <text/> <!-- a custom error message to show in case of validation failing on input  -->
+                           </validation>
+                           <required      <!---- (At Most 1) - Specifies an XPath condition to specify whether the input for the prompt is required to be able to search. User should not be able to able to execute case search without specifying a value for required prompts -->
+                                      test=""> <!-- Xpath condition to evaluate whether the prompt is required  -->
+                                         <text/> <!-- a custom error message to show in case a required input is not supplied by the user  -->
+                           </required>
                   </prompt>
             </query>
 Note - Different platforms may have different support for input widgets. If an input widget isn't supported, the user will be presented with a raw input text field.
