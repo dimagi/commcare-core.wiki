@@ -1,6 +1,6 @@
 ## Pre-Requisites
 
-Much of this writeup won't make sense without having read the [Virtual Instances](https://github.com/dimagi/commcare-core/wiki/Performance:-Virtual-Instances) document and having an understanding of how those instances work.
+Much of this writeup won't make sense without having read the [External Instances](https://github.com/dimagi/commcare-core/wiki/Performance:-External-Data-Instances) document and having an understanding of how those instances work.
 
 It is also generally useful to understand what an XPath filter (predicate) expression is (like `/data/weights[@scale = 'kg']`)) at a high level, and specifically understanding the notion of the evaluation context (IE: That inside of the predicate expression you are referring to a relative, nested evaluation frame).
 
