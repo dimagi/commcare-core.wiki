@@ -288,7 +288,7 @@ A **Display** element is essentially a holder for both a text element and a medi
 
 ```
 
-**Form:** The form for a header or template may be either `image` or `audio`. Templates may also have the form `graph`, which them requires specifying a [[graph configuration|graphs]].
+**Form:** The form for a header or template may be `image` or `audio`. Templates may also have the form `graph`, which then requires specifying a [[graph configuration|graphs]], or `markdown`.
 
 **Nested details:** Details may contain either a list of fields or a list of child details (not both fields and child details). The example above shows a detail containing a list of fields. The example below shows a detail containing child details. Child details each follow the same format as above, except that they do not require an id and they may not contain child details themselves, only fields.
 
