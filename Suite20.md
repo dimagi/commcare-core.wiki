@@ -493,6 +493,9 @@ Currently this is used to support searching for remote cases to claim with a rem
                   <description>                   <!----------- optional - Description/sub-heading for the search screen. -->
                       <text/>
                   </description>
+                  <results-title>                   <!----------- optional - Title for search results. -->
+                      <text/>
+                  </results-title>
                   <data key="" ref=""/>     <!----------- (0 or more) - key value pair for a parameters which will always be included in the search regardless of user input
                                                                         @key - required - String literal key value
                                                                         @ref - required - XPath expression which will be evaluated to calculate the value -->
