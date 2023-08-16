@@ -493,9 +493,6 @@ Currently this is used to support searching for remote cases to claim with a rem
                   <description>                   <!----------- optional - Description/sub-heading for the search screen. -->
                       <text/>
                   </description>
-                  <results-title>                   <!----------- optional - Title for search results. -->
-                      <text/>
-                  </results-title>
                   <data key="" ref=""/>     <!----------- (0 or more) - key value pair for a parameters which will always be included in the search regardless of user input
                                                                         @key - required - String literal key value
                                                                         @ref - required - XPath expression which will be evaluated to calculate the value -->
@@ -538,7 +535,9 @@ An endpoint defines a session state definition for a particular screen in the Co
 
 ````
 <endpoint id="">                     <!----------- id is a unique ID for this endpoint -->
-    <argument id=""/>                <!----------- 0 or more. Defines the values an endpoint expects as inputs which can be further referenced in the stack block below with a $id syntax -->
+    <argument id=""               <!----------- 0 or more. Defines the values an endpoint expects as inputs which can be further referenced in the stack block below with a $id syntax -->
+              instance-id=""         <!-----------  Optional, set to process the endpoint argument into a virtual instance with this instance-id
+              instance-src=""/>      <!-----------  Optional, set to process the endpoint argument into a virtual instance with this instance reference
     <stack/>                         <!----------- Stack manipulations that should be fired upon the endpoint launch --> 
 </endpoint>
 ````
