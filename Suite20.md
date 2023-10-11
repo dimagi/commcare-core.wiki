@@ -68,7 +68,6 @@ Text nodes are used in multiple definitions to label text for an element. This i
 Since all of these elements need to be supported, there is a fairly rich text definition capability which utilizes the XPath query language. The essential definition follows this format
 
 ```xml
-
 <text>                     <!----------- Exactly one. Will be present wherever text can be defined. Contains a sequential list of string elements to be concatenated to form the text body.-->
     <xpath function="">   <!------------ 0 or More. An xpath function whose result is a string. References a data model if used in a context where one exists. -->
         <variable name=""/> <!------------ 0 or More. Variable for the localized string. Variable elements can support any child elements that <body> can. -->
@@ -102,7 +101,6 @@ Since all of these elements need to be supported, there is a fairly rich text de
 Resource definitions are declarative. This means that upon completely installing a suite, the resource definition *will be true*. This mechanism allows for suites to define that remote resources should be cached or locally stored.
 
 ```xml
-
 <resource id="" version="" descriptor=""> <!----------- A resource which needs to be present and managed for this suite to be functional. 
                                                         Version should be a monotonically increasing integer, type should be one of the set of (xform, locale, suite). 
                                                         (Since 2.9) - Descriptor should be a plaintext description of this resource that can be used in error messages and other user facing text.-->
@@ -131,7 +129,6 @@ Individual resource types use this definition to describe themselves
 <user-restore>                           <!----------- (Since 2.31) -->
     <resource/>
 </user-restore>
-
 ```
 
 #### Media
@@ -140,7 +137,6 @@ Individual resource types use this definition to describe themselves
 Media resources are used to describe the location of media files which need to be present in the local context in order to properly function. These files are accessed using javarosa URI's in the format `jr://media/`. Each media declaration block defines a set of resource files against a relative local root. 
 
 ```xml
-
 <media path="">                          <!----------- path is an optional attribute -->
     <resource id="" version="">          <!----------- 1 or more -->
         <location authority="">          <!----------- At Least One. A location where this resource can be retrieved. -->
@@ -153,7 +149,6 @@ Media resources are used to describe the location of media files which need to b
 The path defines a step on the URI so that the same filename can be used for different media files. For instance
 
 ```xml
-
 <media path="en">
     <resource id="intro" version="1">
         <location authority="remote">./english/intro.mp3</location>
@@ -227,7 +222,6 @@ These resources would be available at their respective URIs:
         </assert>
     </assertions>
 </entry>
-
 ```
 
 
@@ -235,21 +229,18 @@ These resources would be available at their respective URIs:
 A **Display** element is essentially a holder for both a text element and a media component that is used in entry's and menu blocks
 
 ```xml
-     <display>
-	      <text form="" />                        <!-- One for each value of 'form' - The text to be displayed for this element. @form should either be not present or one of "image", "audio", or "badge". "badge" indicates that the text is intended to be displayed within a module badge; a text element of this form should not evaluate to more than 2 characters, or else it will get cut off in order to fit. -->
-      </display>
+<display>
+    <text form="" />                        <!-- One for each value of 'form' - The text to be displayed for this element. @form should either be not present or one of "image", "audio", or "badge". "badge" indicates that the text is intended to be displayed within a module badge; a text element of this form should not evaluate to more than 2 characters, or else it will get cut off in order to fit. -->
+</display>
 ```
 
 ##### Deprecated Display
 ```xml
-     <display>
-	      <text/>                                 <!-- Exactly One - The text to be displayed for this element -->
-	      <media image="" audio=""/>              <!-- At Most One - The jr:// URI's for media to display along with this item. Images and Audio are supported.-->
-      </display>
-
+<display>
+    <text/>                                 <!-- Exactly One - The text to be displayed for this element -->
+    <media image="" audio=""/>              <!-- At Most One - The jr:// URI's for media to display along with this item. Images and Audio are supported.-->
+</display>
 ```
-
-
 
 #### Detail
 
@@ -318,30 +309,30 @@ A **Display** element is essentially a holder for both a text element and a medi
 **CommCareODK Only**: An alternate Detail format is available in Case Lists that describes how to display an entity in a grid rather than in the standard row format. This spec shares much with the Detail spec described above. If any of the <grid> blocks are present in the <detail> block, CommCareODK will attempt to render the detail as a grid.
 
 ```xml
-	 <detail>      						<!-- As above -->
-	     <field>
-	       <style 						
-			   horz-align='' 			<!-- @horz-align: one of left, center, or right determining where content is placed horizontally in its grid -->
-			   vert-align='' 			<!-- @vert-align: one of top, center, bottom determining where content is placed vertically in its grid -->
-			   font-size=''> 			<!-- @font-size: one of small, medium, large, xlarge determining the size of the text -->
-	       	<grid 						<!-- Describes the grid blocks this entity should take up. There are 6 rows and 12 columns by default.	-->
-				grid-height="2" 		<!-- @grid-height: how many rows vertically this grid entry should take up -->
-				grid-width="4" 			<!-- @grid-width: how many columns horizontally this grid entry should take up -->
-				grid-x="0" 				<!-- @grid-x: as described above, the zero indexed starting X location of the grid entry -->
-				grid-y="0"/> 			<!-- @grid-y: as described above, the zero indexed starting Y location of the grid entry -->
-	        </style>
-	       <header>              		<!-- As above -->
-	         <text>
-	           <locale id="m1.case_short.case_name_1.header"/>
-	         </text>
-	       </header>
-	       <template>  					<!-- As above -->
-	         <text>
-	           <xpath function="case_name"/>
-	         </text>
-	       </template>
-	     </field>
-	 </detail>
+<detail>      						<!-- As above -->
+    <field>
+      <style 						
+	   horz-align='' 			<!-- @horz-align: one of left, center, or right determining where content is placed horizontally in its grid -->
+	   vert-align='' 			<!-- @vert-align: one of top, center, bottom determining where content is placed vertically in its grid -->
+	   font-size=''> 			<!-- @font-size: one of small, medium, large, xlarge determining the size of the text -->
+      	<grid 						<!-- Describes the grid blocks this entity should take up. There are 6 rows and 12 columns by default.	-->
+		grid-height="2" 		<!-- @grid-height: how many rows vertically this grid entry should take up -->
+		grid-width="4" 			<!-- @grid-width: how many columns horizontally this grid entry should take up -->
+		grid-x="0" 				<!-- @grid-x: as described above, the zero indexed starting X location of the grid entry -->
+		grid-y="0"/> 			<!-- @grid-y: as described above, the zero indexed starting Y location of the grid entry -->
+       </style>
+      <header>              		<!-- As above -->
+        <text>
+          <locale id="m1.case_short.case_name_1.header"/>
+        </text>
+      </header>
+      <template>  					<!-- As above -->
+        <text>
+          <xpath function="case_name"/>
+        </text>
+      </template>
+    </field>
+</detail>
 ```
 
 #### Detail - Adding Lookup to Case List
@@ -432,10 +423,10 @@ For an outline of using Stack operations, see [[the documentation page|SessionSt
 Action definitions provide a mechanism for manipulating the user's workflow and stack directly based on user input.
 
 ```xml
-    <action relevant="" >  <!-- relevant (introduced in 2.30) is an optional xpath expression which evaluates whether the action should be displayed. -->
-        <display/>  <!-- Standard display block as defined in entry elements -->
-        <stack/>    <!-- Stack manipulations that should be fired upon the user choosing the action -->
-    </action>
+<action relevant="" >  <!-- relevant (introduced in 2.30) is an optional xpath expression which evaluates whether the action should be displayed. -->
+    <display/>  <!-- Standard display block as defined in entry elements -->
+    <stack/>    <!-- Stack manipulations that should be fired upon the user choosing the action -->
+</action>
 ```
 
 #### Fixtures
@@ -453,22 +444,25 @@ A remote-request node defines a session template in the same format as an <entry
 
 e.g.
 
-    <remote-request>
-        <post url="" relevant="">     <!----------- (Exactly 1) - Defines the post request that will execute when the path is completed
-                                                                  @url - Exactly 1 - The POST endpoint to be used
-                                                                  @relevant - At Most 1 - an xpath expression that is evaluated before performing the post request. If it evaluates to false, the request is not made. -->
-
-            <data key="" ref=""/>     <!----------- (0 or more) - key value pairs to be included as POST data
-                                                                  @key- Exactly 1 - String literal key value
-                                                                  @ref - Exactly 1 - XPath expression which will be evaluated to calculate the value -->
-        </post>
-        <instance/>                   <!----------- As per the <entry> specification -->
-        <command id="...">            <!----------- As per the <entry> specification -->
-            <display/>
-        </command>
-        <session/>                    <!----------- As per the <entry> specification, note the <query> datum definition below which is common in remote-requests -->
-        <stack/>                      <!----------- As per the <entry> specification -->
-    </remote-request>
+```xml
+<remote-request>
+    <post url="" relevant="">     <!----------- (Exactly 1) - Defines the post request that will execute when the path is completed
+                                                              @url - Exactly 1 - The POST endpoint to be used
+                                                              @relevant - At Most 1 - an xpath expression that is evaluated before performing the post request. If it evaluates to false, the request is not made. -->
+        <data                     <!----------- (0 or more) - key value pairs to be included as POST data -->
+              key=""              <!----------- Exactly 1 - String literal key value  -->
+              ref=""              <!----------- Exactly 1 - XPath expression which will be evaluated to calculate the value -->
+              nodeset=""          <!----------- (optional) - An XPath expression which defines a set of nodes which are the basis of values to be selected by @ref -->
+              exclude=""/>        <!----------- (optional) - Any XPath expression used to determine if the value or current node should be included -->                      
+    </post>
+    <instance/>                   <!----------- As per the <entry> specification -->
+    <command id="...">            <!----------- As per the <entry> specification -->
+        <display/>
+    </command>
+    <session/>                    <!----------- As per the <entry> specification, note the <query> datum definition below which is common in remote-requests -->
+    <stack/>                      <!----------- As per the <entry> specification -->
+</remote-request>
+```
 
 #### Query Datum
 
@@ -482,47 +476,57 @@ Query steps are most commonly used in <remote-request> sessions, but can be incl
 
 Currently this is used to support searching for remote cases to claim with a remote request.
 
-            <query 
-                   url=""                   <!----------- required - The URL endpoint for the GET query request -->
-                   storage-instance=""      <!----------- required - The id of the Virtual Session Instance where the result of the request can be queried -->
-                   template=""              <!----------- optional - The ID of an instance template to use for the results to optimize performance. Only 'case' is currently supported -->
-                   default_search="">       <!----------- optional - One of ('true', 'false'). If true, when the session navigates to the query step, it should be performed immediately (using the <data> values) without requiring user input. -->
-                  <title>                   <!----------- optional - Title for the search screen. -->
-                      <text/>
-                  </title>
-                  <description>                   <!----------- optional - Description/sub-heading for the search screen. -->
-                      <text/>
-                  </description>
-                  <data key="" ref=""/>     <!----------- (0 or more) - key value pair for a parameters which will always be included in the search regardless of user input
-                                                                        @key - required - String literal key value
-                                                                        @ref - required - XPath expression which will be evaluated to calculate the value -->
-  
-                  <prompt                   <!----------- (0 or more) - key value pairs for parameters for the search whose value should be provided by user input -->
-                          key=""            <!----------- required - String literal key value -->
-                          input=""          <!----------- optional - A cue for the UI to provide the user with a widget to facilitate input. If not provided, the user should enter a value as a raw string.
-                                                                     Supported inputs:
-                                                                     select (Since CommCare 2.51) -  Provides a multi-select checkbox widget with choices defined by the nested 'itemset' node. Adds the selected choice values to the query request parameters. 
-                                                                     select1 - Provides a single-select dropdown widget with choices defined by the nested 'itemset' node. Adds the selected choice value to the query request parameters.
-                                                                     daterange - Allows user to select a range of date for the field. Adds the selected range in format '__range__startDate__endDate' to the query request parameters.
-                                                                     address - A geocoder widget that allows user to select an address to query with. -->
-                          appearance="".   <!----------- optional - Additional cue for the UI to provide the user with a widget to facilitate input. The only supported value for this at the moment is "barcode_scan" which adds a barcode scan UI element to input the prompt value from.
-                          default=""       <!----------- optional - An XPath expression which should be executed before prompts are displayed to the user to pre-populate a value for the prompt -->
-                          receive=""       <!----------- optional - Used in combination with a geocoder widget to retain a specific value like state or city from the geocoder result -->
-                          hidden=""        <!----------- optional - Boolean value to hide a prompt from UI -->
-                      allow_blank_value="" <!----------- optional - Boolean value that specify whether to accept empty input in the prompt -->
-                          exclude="">      <!----------- optional - An XPath condition to exclude the prompt's value from search url -->                       
-                           <display/>       <!---- (Exactly 1) - Label for the prompt. Standard display block as defined in entry elements -->
-                           <itemset/>       <!---- (At Most 1) - If the prompt is a select or select1 input, defines the choices to be used. Follows the XForm itemset definition -->
-                           <validation      <!---- (At Most 1) - Specifies a validation condition that engine should run on user's input -->
-                                      test=""> <!-- Xpath condition to validate -->
-                                         <text/> <!-- a custom error message to show in case of validation failing on input  -->
-                           </validation>
-                           <required      <!---- (At Most 1) - Specifies an XPath condition to specify whether the input for the prompt is required to be able to search. User should not be able to able to execute case search without specifying a value for required prompts -->
-                                      test=""> <!-- Xpath condition to evaluate whether the prompt is required  -->
-                                         <text/> <!-- a custom error message to show in case a required input is not supplied by the user  -->
-                           </required>
-                  </prompt>
-            </query>
+```xml
+<query 
+    url=""                   <!----------- required - The URL endpoint for the GET query request -->
+    storage-instance=""      <!----------- required - The id of the Virtual Session Instance where the result of the request can be queried -->
+    template=""              <!----------- optional - The ID of an instance template to use for the results to optimize performance. Only 'case' is currently supported -->
+    default_search="">       <!----------- optional - One of ('true', 'false'). If true, when the session navigates to the query step, it should be performed immediately (using the <data> values) without requiring user input. -->
+    
+    <title>                  <!----------- optional - Title for the search screen. -->
+        <text/>
+    </title>
+    
+    <description>            <!----------- optional - Description/sub-heading for the search screen. -->
+        <text/>
+    </description>
+    
+    <data                    <!--------- (0 or more) - key value pairs to be included as POST data -->
+        key=""               <!--------- Exactly 1 - String literal key value  -->
+        ref=""               <!--------- Exactly 1 - XPath expression which will be evaluated to calculate the value -->
+        nodeset=""           <!--------- (optional) - An XPath expression which defines a set of nodes which are the basis of values to be selected by @ref -->
+        exclude=""/>         <!--------- (optional) - Any XPath expression used to determine if the value or current node should be included -->
+    
+    <prompt                  <!----------- (0 or more) - key value pairs for parameters for the search whose value should be provided by user input -->
+        key=""               <!----------- required - String literal key value -->
+        input=""             <!----------- optional - A cue for the UI to provide the user with a widget to facilitate input. If not provided, the user should enter a value as a raw string.
+                                                   Supported inputs:
+                                                   select (Since CommCare 2.51) -  Provides a multi-select checkbox widget with choices defined by the nested 'itemset' node. Adds the selected choice values to the query request parameters. 
+                                                   select1 - Provides a single-select dropdown widget with choices defined by the nested 'itemset' node. Adds the selected choice value to the query request parameters.
+                                                   daterange - Allows user to select a range of date for the field. Adds the selected range in format '__range__startDate__endDate' to the query request parameters.
+                                                   address - A geocoder widget that allows user to select an address to query with. -->
+        appearance="".               <!----------- optional - Additional cue for the UI to provide the user with a widget to facilitate input. The only supported value for this at the moment is "barcode_scan" which adds a barcode scan UI element to input the prompt value from.
+        default=""                   <!----------- optional - An XPath expression which should be executed before prompts are displayed to the user to pre-populate a value for the prompt -->
+        receive=""                   <!----------- optional - Used in combination with a geocoder widget to retain a specific value like state or city from the geocoder result -->
+        hidden=""                    <!----------- optional - Boolean value to hide a prompt from UI -->
+        allow_blank_value=""         <!----------- optional - Boolean value that specify whether to accept empty input in the prompt -->
+        exclude="">                  <!----------- optional - An XPath condition to exclude the prompt's value from search url -->                       
+            
+            <display/>               <!---- (Exactly 1) - Label for the prompt. Standard display block as defined in entry elements -->
+            <itemset/>               <!---- (At Most 1) - If the prompt is a select or select1 input, defines the choices to be used. Follows the XForm itemset definition -->
+            <validation test="">     <!---- (At Most 1) - Specifies a validation condition that engine should run on user's input
+                                                          @test - Xpath condition to validate -->
+                <text/>              <!-- a custom error message to show in case of validation failing on input  -->
+            </validation>
+            
+            <required test="">       <!---- (At Most 1) - Specifies an XPath condition to specify whether the input for the prompt is required to be able to search.
+                                                          User should not be able to able to execute case search without specifying a value for required prompts
+                                                          @test - Xpath condition to evaluate whether the prompt is required  -->
+                <text/>              <!-- a custom error message to show in case a required input is not supplied by the user  -->
+            </required>
+    </prompt>
+</query>
+```
 Note - Different platforms may have different support for input widgets. If an input widget isn't supported, the user will be presented with a raw input text field.
 
 You can read more about configuring different remote-request workflows over [here](https://github.com/dimagi/commcare-core/wiki/Remote-Request-Query-and-Post-Configurations). 
@@ -533,14 +537,14 @@ CommCare converts the user input for the query prompts defined by the 'remote-re
 
 An endpoint defines a session state definition for a particular screen in the CommCare app. It's generally used to skip to a particular screen in the CommCare app without needing to know anything about the internal session state associated by the endpoint. Endpoint support was added in CommCare 2.51. 
 
-````
+```xml
 <endpoint id="">                     <!----------- id is a unique ID for this endpoint -->
     <argument id=""               <!----------- 0 or more. Defines the values an endpoint expects as inputs which can be further referenced in the stack block below with a $id syntax -->
               instance-id=""         <!-----------  Optional, set to process the endpoint argument into a virtual instance with this instance-id
               instance-src=""/>      <!-----------  Optional, set to process the endpoint argument into a virtual instance with this instance reference
     <stack/>                         <!----------- Stack manipulations that should be fired upon the endpoint launch --> 
 </endpoint>
-````
+```
 
 ### Life Cycle
 
