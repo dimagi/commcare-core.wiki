@@ -274,6 +274,7 @@ A **Display** element is essentially a holder for both a text element and a medi
                                                                            @direction is one of (ascending, descending) for the default sorting. direction is optional. ascending will be assumed by default
                                                                            @type is optional and is one of (int, string, double) and will perform the appropriate comparison for that datatype. Note that care should be taken to ensure that the sort text returns a value which can be cast to this datatype.
                                                                            @blanks (Since 2.35) is optional and is one of (first, last). This specifies where nodes for which the sort property is empty should appear in the list -->
+      <endpoint_action endpoint_id="" background="true"/>             <!----------- (Since 2.54) optional action to trigger that links to a session endpoint defined in the suite file using "@endpoint_id". @background specify whether the action needs to be in background without taking user away from the current screen -->   
     </field>
 </detail>
 
