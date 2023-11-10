@@ -332,6 +332,8 @@ A **Display** element is essentially a holder for both a text element and a medi
           <xpath function="case_name"/>
         </text>
       </template>
+      <group function="string(index/parent)" header-rows="2" /> <!-- 1. Only relevant for short detail. Defines how the entity will be grouped.
+                                                                  @header-rows: Integer indicating how many rows of the grid to use as the group header. Min 1. -->
     </field>
 </detail>
 ```
