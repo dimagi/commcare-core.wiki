@@ -264,7 +264,7 @@ A **Display** element is essentially a holder for both a text element and a medi
     <focus function=""/>                                               <!----------- At Most One. Provides an xpath function that defines the element that should be focused upon when this detail is being used to display a nodeset list. -->
     <action/>                                                          <!----------- At Most One. (see spec below) An action defines a full stack operation that can be completed from inside of the detail screen. This can be used to perform tasks like registration in the same workflow as select. -->
     <field sort="" relevant="">                                        <!----------- 1 or More. sort is one of (default) and specifies the default sort order and is obsolete, the sort element should be used instead. relevant (introduced in 2.14) is an optional xpath calculation. If provided, this field will be ignored whenever it evaluates to false.-->
-        <style font-size="" horz-align="" vert-align="" css-id="">     <!----------- Optional. Style attributes are only  applied if a <grid> element is present.-->
+        <style font-size="" horz-align="" vert-align="" css-id="" show-border='false'>     <!----------- Optional. Style attributes are only  applied if a <grid> element is present.-->
             <grid grid-x="" grid-y="" grid-width="" grid-height=""/>   <!----------- Optional. If a grid element is specified in any field, all other fields in the detail are expected to contain a <grid> element as well. If a detail uses <grid> specifications, it is laid out in a special way; the space which the detail takes up is treated as a grid that is 12 units across and a custom number of units down (determined by the largest value of @grid-y of any field in the detail), with (0,0) being the top left corner. Each field is then placed such that its top left corner is at coordinate (@grid-x,@grid-y), taking up @grid-width units across and @grid-height units down from that point. -->
         </style>
         <header form="" width=""><text/></header>                      <!----------- Exactly One. The header to be used to describe the field. Form is an optional hint which provides a hint for whether rich media should be displayed based on <text> returning a URI. Width is an optional hint for how much of the screen should be consumed by this field in percent or in pixels: "50%", "115", etc.-->
@@ -315,7 +315,8 @@ A **Display** element is essentially a holder for both a text element and a medi
       <style 						
 	   horz-align='' 			<!-- @horz-align: one of left, center, or right determining where content is placed horizontally in its grid -->
 	   vert-align='' 			<!-- @vert-align: one of top, center, bottom determining where content is placed vertically in its grid -->
-	   font-size=''> 			<!-- @font-size: one of small, medium, large, xlarge determining the size of the text -->
+	   font-size='' 			<!-- @font-size: one of small, medium, large, xlarge determining the size of the text -->
+	   show-border='true'>			<!-- @show-border: whether to show a border around the field or not. Also affects the padding and margin of all the fields in the tile. -->
       	<grid 						<!-- Describes the grid blocks this entity should take up. There are 6 rows and 12 columns by default.	-->
 		grid-height="2" 		<!-- @grid-height: how many rows vertically this grid entry should take up -->
 		grid-width="4" 			<!-- @grid-width: how many columns horizontally this grid entry should take up -->
