@@ -501,6 +501,11 @@ Currently this is used to support searching for remote cases to claim with a rem
         nodeset=""           <!--------- (optional) - An XPath expression which defines a set of nodes which are the basis of values to be selected by @ref -->
         exclude=""/>         <!--------- (optional) - Any XPath expression used to determine if the value or current node should be included -->
     
+    <group                   <!----------- (0 or more) - Defines group for prompt elements-->
+        key="">              <!----------- required - String literal key value that a prompt's group_key matches to-->
+            <display/>       <!----------- (Exactly 1) - Label for the group. Standard display block as defined in entry elements -->
+    </group>
+
     <prompt                  <!----------- (0 or more) - key value pairs for parameters for the search whose value should be provided by user input -->
         key=""               <!----------- required - String literal key value -->
         input=""             <!----------- optional - A cue for the UI to provide the user with a widget to facilitate input. If not provided, the user should enter a value as a raw string.
@@ -514,7 +519,8 @@ Currently this is used to support searching for remote cases to claim with a rem
         receive=""                   <!----------- optional - Used in combination with a geocoder widget to retain a specific value like state or city from the geocoder result -->
         hidden=""                    <!----------- optional - Boolean value to hide a prompt from UI -->
         allow_blank_value=""         <!----------- optional - Boolean value that specify whether to accept empty input in the prompt -->
-        exclude="">                  <!----------- optional - An XPath condition to exclude the prompt's value from search url -->                       
+        exclude=""                   <!----------- optional - An XPath condition to exclude the prompt's value from search url -->
+        group_key="">                <!----------- optional - String value that matches to the key of a group element and to determine grouping of prompts-->                       
             
             <display/>               <!---- (Exactly 1) - Label for the prompt. Standard display block as defined in entry elements -->
             <itemset/>               <!---- (At Most 1) - If the prompt is a select or select1 input, defines the choices to be used. Follows the XForm itemset definition -->
