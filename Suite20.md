@@ -277,6 +277,7 @@ A **Display** element is essentially a holder for both a text element and a medi
         <endpoint_action endpoint_id="" background="true"/>            <!----------- (Since 2.54) optional action to trigger that links to a session endpoint defined in the suite file using "@endpoint_id". @background specify whether the action needs to be in background without taking user away from the current screen -->
         <alt_text><text/></alt_text>                                   <!----------- (Since 2.54) Optional element to specify accessible alt text for case list icons and clickable icons, relevant when template form is "enum-image" or "clickable-icon". -->
     </field>
+    <select_text><text/></select_text>                                 <!----------- (Since 2.54) Optional element to customize the text displayed in the button for selecting cases in a multi-select case list (by default the button displays "Continue"). -->
 </detail>
 
 ```
