@@ -12,7 +12,8 @@ The CommCare session contains two blocks of data, one which is statically struct
         <deviceid/>             <!-- The unique ID for the entering device -->
         <username/>             <!-- The username of the user entering data -->
         <userid/>               <!-- The GUID of the user entering data -->
-        <appversion/>           <!-- The identifier for the software application version performing form entry-->
+        <appversion/>           <!-- The identifier for the software application version performing form entry -->
+        <window_width/>         <!-- The value in pixels of device screen width. To be used in menu/form display conditions --> 
     </context>
     <data>
         <*/>                    <!-- Dynamic data specified by a <datum> declaration in a suite <entry> -->
