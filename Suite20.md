@@ -252,7 +252,9 @@ A **Display** element is essentially a holder for both a text element and a medi
    id="" 
    nodeset="" 
    force-landscape=""
-   fit-across="" 
+   fit-across=""
+   cache_enabled="",        <!----------- Boolean flag to denote whether the list should be cached -->
+   lazy_loading="",         <!----------- Boolean flag to denote whether the list should be lazy loaded -->
    uniform-units=""/>                                                  <!----------- @nodeset is an optional xpath expression. If provided, it will be applied to the entry element, and then all fields in this detail will be evaluated in that context, rather than in the context of the entry element alone. @force-landscape is an option boolean. If set to true, the device screen will be forced to display in landscape mode when the entity list screen for this detail is loaded. @fit-across is an optional numeric value, which if specified will display that number of details in a single row (the default is 1). @uniform-units is an optional boolean field that only applies if this detail is being shown using <grid> specifications (see below). If so, setting uniform-units to true will indicate that the height of a single cell in the grid layout should be treated as equal to its width, rather than being computed independently. -->
     <title form="">                                                    <!----------- Exactly One. Form is optional and is only relevant if this detail has child details. In that case, form may be "image" or omitted. -->
         <text/>                                                        <!----------- Alternatively, may be a display block, as defined by entry element, to include audio and/or an image. -->
@@ -263,7 +265,11 @@ A **Display** element is essentially a holder for both a text element and a medi
     </variables>
     <focus function=""/>                                               <!----------- At Most One. Provides an xpath function that defines the element that should be focused upon when this detail is being used to display a nodeset list. -->
     <action/>                                                          <!----------- At Most One. (see spec below) An action defines a full stack operation that can be completed from inside of the detail screen. This can be used to perform tasks like registration in the same workflow as select. -->
-    <field sort="" relevant="">                                        <!----------- 1 or More. sort is one of (default) and specifies the default sort order and is obsolete, the sort element should be used instead. relevant (introduced in 2.14) is an optional xpath calculation. If provided, this field will be ignored whenever it evaluates to false.-->
+    <field 
+     relevant=""
+     cache_enabled=""                                <!----------- Boolean flag to denote whether the field should be cached, only applicable when the detail node has cache_enabled set -->
+     lazy_loading= ""                                <!----------- Boolean flag to denote whether the field should be lazy loaded, only applicable when the detail node has lazy_loading set -->
+     sort="">                                        <!----------- 1 or More. sort is one of (default) and specifies the default sort order and is obsolete, the sort element should be used instead. relevant (introduced in 2.14) is an optional xpath calculation. If provided, this field will be ignored whenever it evaluates to false.-->
         <style font-size="" horz-align="" vert-align="" css-id="" show-border='false'>     <!----------- Optional. Style attributes are only  applied if a <grid> element is present.-->
             <grid grid-x="" grid-y="" grid-width="" grid-height=""/>   <!----------- Optional. If a grid element is specified in any field, all other fields in the detail are expected to contain a <grid> element as well. If a detail uses <grid> specifications, it is laid out in a special way; the space which the detail takes up is treated as a grid that is 12 units across and a custom number of units down (determined by the largest value of @grid-y of any field in the detail), with (0,0) being the top left corner. Each field is then placed such that its top left corner is at coordinate (@grid-x,@grid-y), taking up @grid-width units across and @grid-height units down from that point. -->
         </style>
